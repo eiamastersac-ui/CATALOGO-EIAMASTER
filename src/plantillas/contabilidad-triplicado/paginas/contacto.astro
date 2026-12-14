@@ -1,0 +1,58 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Tapa from '../componentes/Tapa.astro';
+import Medio from '../componentes/Medio.astro';
+import { servicios } from '../datos/servicios.js';
+import { marca, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Contacto | Triplicado';
+export const descripcion = 'Escribe tu consulta y quédate con una copia de lo que enviaste.';
+---
+
+<Marco pagina="contacto" aviso={false}>
+  <Tapa lomo="Contacto" titular="Escribe una vez, quédate con tu copia" frase="Lo que pongas en la hoja blanca pasa a la copia rosa, como en un talonario." clip="srv-constitucion" />
+  <section class="sec carbon" data-carbon>
+    <form class="doc hoja" novalidate>
+      <div class="doc-h"><b>Tu consulta</b><span>Original</span></div>
+      <label>Tu nombre <input name="nombre" autocomplete="name" required /></label>
+      <label>Correo <input name="correo" type="email" autocomplete="email" required /></label>
+      <label>RUC, si ya tienes <input class="num" name="ruc" inputmode="numeric" maxlength="11" /></label>
+      <label>Servicio
+        <select name="servicio">
+          <option value="Aún no lo sé">Aún no lo sé</option>
+          {servicios.map((s) => <option>{s.nombre}</option>)}
+        </select>
+      </label>
+      <label>Qué necesitas <textarea name="mensaje" rows="4" required></textarea></label>
+      <label class="check"><input type="checkbox" name="acepto" required /> <span>Acepto la <a href={ruta('politica-de-privacidad')}>política de privacidad</a></span></label>
+      <p class="error" role="alert"></p>
+      <button class="bt" type="submit">Enviar mi consulta</button>
+      <p class="nota">Formulario de muestra: todavía no envía datos a ningún lugar.</p>
+    </form>
+    <div class="doc doc-rosa copia">
+      <div class="doc-h"><b>Tu consulta</b><span>Copia del cliente</span></div>
+      <dl>
+        <div><dt>Nombre</dt><dd data-c="nombre"></dd></div>
+        <div><dt>Correo</dt><dd data-c="correo"></dd></div>
+        <div><dt>RUC</dt><dd class="num" data-c="ruc"></dd></div>
+        <div><dt>Servicio</dt><dd data-c="servicio"></dd></div>
+        <div class="largo"><dt>Mensaje</dt><dd data-c="mensaje"></dd></div>
+      </dl>
+      <div class="copia-ok" role="status" hidden>
+        <h2>Esta copia es tuya</h2>
+        <p>En el sitio real, un contador leería el original y te respondería en horario de oficina.</p>
+        <button class="bt" type="button" data-bajar>Descargar mi copia</button>
+      </div>
+    </div>
+  </section>
+  <section class="datos">
+    <div class="datos-m"><Medio clip="band-oficina" /></div>
+    <div><h2>Escríbenos</h2><p><a href={`mailto:${marca.correo}`}>{marca.correo}</a></p></div>
+    <div><h2>Visítanos</h2><p>{marca.direccion}</p></div>
+    <div><h2>Horario</h2><p>{marca.horario}</p></div>
+  </section>
+</Marco>
+
+<script>
+  import '../scripts/carbon.js';
+</script>

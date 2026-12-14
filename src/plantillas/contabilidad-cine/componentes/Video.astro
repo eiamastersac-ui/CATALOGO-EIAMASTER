@@ -1,0 +1,8 @@
+---
+ 
+import { media } from '../datos/sitio.js';
+interface Props { clip: string; alt?: string; [k: string]: unknown }
+const { clip, alt, ...resto } = Astro.props;
+---
+
+<video data-video muted loop playsinline preload="none" poster={media(`${clip}.jpg`)} src={media(`${clip}.mp4`)} aria-label={alt} aria-hidden={alt ? undefined : 'true'} {...resto}></video>

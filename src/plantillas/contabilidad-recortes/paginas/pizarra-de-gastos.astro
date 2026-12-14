@@ -1,0 +1,62 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import Pieza from '../componentes/Pieza.astro';
+import { gastos, regimenes } from '../datos/gastos.js';
+import { dibujos } from '../dibujo/gastos.js';
+import { rasga, tijera } from '../dibujo/papel.js';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Pizarra de gastos | Retazo';
+export const descripcion = 'Pega tus gastos en la pizarra y mira cuáles sustentan gasto, cuáles dan crédito fiscal y por qué, según tu régimen.';
+const et = { si: 'Sí', cond: 'Con condición', no: 'No' } as Record<string, string>;
+---
+
+<Marco pagina="pizarra-de-gastos" aviso={false}>
+  <section class="piz" data-herramienta data-pizarra>
+    <div class="piz-h">
+      <div><Volver /><h1>Pizarra de gastos</h1><p>Arrastra un papel a la pizarra o pulsa Pegar. Los sellos te dicen para qué sirve.</p></div>
+      <div class="reg"><p id="cr-reg">¿En qué régimen estás?</p><div role="group" aria-labelledby="cr-reg">{regimenes.map((r, i) => <button type="button" data-reg={r.id} aria-pressed={i === 0 ? 'true' : 'false'}>{r.t}</button>)}</div><p class="reg-d" data-regd aria-live="polite">{regimenes[0].d}</p></div>
+    </div>
+    <div class="piz-g">
+      <div class="cajon-g"><h2>Tu cajón</h2><ul data-cajon aria-label="Gastos sin pegar">
+        {gastos.map((g, i) => (
+          <li class="gasto" data-id={g.id}>
+            <div class={`g-p c-${g.color}`} style={`--corte:${tijera(i + 70, 4)}`}><svg viewBox="0 0 120 84" aria-hidden="true" set:html={dibujos[g.id as keyof typeof dibujos]} /><button class="g-n" type="button" data-ver aria-label={`Ver por qué: ${g.t}`}><b>{g.t}</b><span>S/ {g.m.toLocaleString('es-PE')}</span></button>
+              <p class="sellos" data-sellos></p></div>
+            <button class="g-b" type="button" data-mover>Pegar</button>
+          </li>
+        ))}
+      </ul></div>
+      <div class="pared-g"><h2 class="sr">Pizarra</h2><ul data-tablero aria-label="Gastos pegados en la pizarra"></ul><p class="vacia" data-vacia>Suelta aquí tus gastos</p>
+        <div class="piz-a"><button type="button" data-todos>Pegar todos</button><button type="button" data-limpia>Despegar todos</button></div></div>
+      <div class="dice" data-dice aria-live="polite" style={`--ras:${rasga(90, 'b', 12, 20)}`}>
+        <i class="cinta" aria-hidden="true"></i>
+        <h2 data-n></h2><div class="dice-v" data-v role="group" aria-label="¿Cómo fue el gasto?"></div>
+        <dl><div data-dg><dt>Sustenta gasto</dt><dd></dd></div><div data-dc><dt>Crédito fiscal</dt><dd></dd></div></dl>
+        <p data-p></p><p class="mano" data-h></p>
+      </div>
+    </div>
+    <div class="suma"><p><span>Baja tu renta</span><strong data-sg></strong></p><p><span>IGV que recuperas</span><strong data-sc></strong></p><p><span>Por confirmar</span><strong data-sx></strong></p></div>
+    <p class="nota-l">Guía orientativa con montos de ejemplo, no reemplaza la revisión de tu caso. Se basa en la Ley del Impuesto a la Renta, la Ley del IGV y el Reglamento de Comprobantes de Pago, con UIT 2026 de S/ 5,500.</p>
+  </section>
+
+  <section class="reglas">
+    <div class="reg-t"><h2>Tres preguntas antes de guardar un papel</h2><Pieza id="notas" clase="reg-p" /></div>
+    <ol><li><h3>¿Es del negocio?</h3><p>Tiene que servir para vender o para mantener la empresa andando. Lo de la casa va aparte.</p></li><li><h3>¿Está a nombre de tu RUC?</h3><p>Sin tu número de RUC y tu razón social, el papel casi nunca te sirve.</p></li><li><h3>¿Cómo lo pagaste?</h3><p>Desde S/ 2,000 o US$ 500 usa transferencia, tarjeta o cheque. En efectivo pierdes el gasto y el crédito.</p></li></ol>
+    <div class="reg-v"><Video clip="v-mesa" alt="Mano junto a una calculadora sobre un cuaderno" corte={rasga(93, 'tblr', 14, 22)} /></div>
+  </section>
+  <section class="lista-g">
+    <h2>Los diez gastos, en una lista</h2>
+    <p>Para el Régimen General o MYPE Tributario.</p>
+    <div class="tabla" tabindex="0" role="region" aria-label="Tabla de gastos"><table><thead><tr><th scope="col">Gasto</th><th scope="col">Sustenta gasto</th><th scope="col">Crédito fiscal</th><th scope="col">Por qué</th></tr></thead><tbody>
+      {gastos.flatMap((g) => g.v.map((v) => <tr><th scope="row">{g.t}<small>{v.t}</small></th><td class={`e-${v.g}`}>{et[v.g]}</td><td class={`e-${v.c}`}>{et[v.c]}</td><td>{v.porque}</td></tr>))}
+    </tbody></table></div>
+    <a class="boton" href={ruta('contacto')}>Que revisen los míos</a>
+  </section>
+</Marco>
+
+<script>
+  import '../scripts/pizarra.js';
+</script>

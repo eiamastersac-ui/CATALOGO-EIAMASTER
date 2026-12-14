@@ -1,0 +1,85 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Tapa from '../componentes/Tapa.astro';
+import Franja from '../componentes/Franja.astro';
+import Cierre from '../componentes/Cierre.astro';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Nosotros | Triplicado';
+export const descripcion = 'Qué hace y qué no hace el estudio, y quién firma cada documento.';
+
+const si = [
+  'Te avisamos con tiempo cuánto vas a pagar de impuestos.',
+  'Guardamos el sustento de cada cifra que declaramos.',
+  'Te decimos por escrito qué cubre el servicio y qué se cobra aparte.',
+  'Te devolvemos todos tus archivos si decides cambiar de contador.',
+];
+const no = [
+  'Comprar facturas ni registrar gastos que no existieron.',
+  'Presentar una declaración que no hayas visto antes.',
+  'Pedirte la Clave SOL principal: trabajamos con un usuario secundario.',
+  'Prometerte que SUNAT nunca te va a revisar.',
+];
+const firmas = [
+  { q: 'Prepara', r: 'Asistente contable', d: 'Registra, concilia y anota lo que no cuadra.' },
+  { q: 'Revisa', r: 'Contador a cargo', d: 'Compara contra el sustento y devuelve lo que no cierra.' },
+  { q: 'Firma', r: 'Contador público colegiado', d: 'Responde por el documento con su nombre y su colegiatura.' },
+];
+---
+
+<Marco pagina="nosotros">
+  <Tapa
+    lomo="Nosotros"
+    titular="Ninguna cifra sale con una sola firma"
+    frase="Una persona prepara, otra revisa y un contador colegiado firma. Toca cada casillero para ver quién responde por qué."
+  >
+    <div class="doc firma" data-firmas>
+      <div class="doc-h"><b>Declaración mensual</b><span>Hoja de control</span></div>
+      <ol>
+        {
+          firmas.map((f, i) => (
+            <li>
+              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-d={f.d}>
+                <span>{f.q}</span>
+                <svg viewBox="0 0 120 40" aria-hidden="true"><path d={['M6 28c10-26 18-26 16-4s10 8 16-6 10 14 18 4 12-10 16 0 18 6 40-8', 'M8 12c6 24 14 24 20 2s10-6 6 10 14 8 20-6 8 14 16 8 14-14 18-4 8 6 24 0', 'M6 30C20 4 34 2 30 20S14 34 34 24s18-18 22-6-6 16 10 6 14-14 20-4 10 6 28-4'][i]} /></svg>
+                <b>{f.r}</b>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+      <p aria-live="polite">{firmas[0].d}</p>
+    </div>
+  </Tapa>
+  <section class="trato">
+    <div class="trato-si">
+      <h2>A esto nos comprometemos</h2>
+      <ul>{si.map((t) => <li>{t}</li>)}</ul>
+    </div>
+    <div class="trato-no">
+      <h2>Esto no lo hacemos</h2>
+      <ul>{no.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+  <Franja piezas={['reel-contabilidad', 'band-oficina*', 'reel-libros', 'srv-estados', 'reel-renta*', 'srv-facturacion']} />
+  <section class="sec texto-largo">
+    <h2>Por qué tres copias</h2>
+    <div>
+      <p>Antes, los talonarios venían con papel carbón: la primera hoja era del cliente, la segunda de SUNAT y la tercera se quedaba en el archivo. Hoy el comprobante es electrónico, pero la pregunta es la misma: ¿dicen lo mismo las tres?</p>
+      <p>Organizamos el estudio alrededor de esa pregunta. Lo que tú ves, lo que declaramos y lo que guardamos sale de un solo registro.</p>
+      <a class="bt" href={ruta('equipo')}>Ver quién hace cada cosa</a>
+    </div>
+  </section>
+  <Cierre />
+</Marco>
+
+<script>
+  import { $, $$ } from '../scripts/util.js';
+  const f = $('[data-firmas]');
+  f.addEventListener('click', (e: Event) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    $$('button', f).forEach((x: HTMLElement) => x.setAttribute('aria-pressed', String(x === b)));
+    $('p', f).textContent = b.dataset.d;
+  });
+</script>

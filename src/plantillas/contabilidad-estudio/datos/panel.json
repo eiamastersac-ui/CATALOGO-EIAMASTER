@@ -1,0 +1,795 @@
+{
+  "cliente": "Distribuidora Andina S.A.C. (empresa de ejemplo)",
+  "sincronizado": "hace 2 min",
+  "fuente": "",
+  "integraciones": [
+    [
+      "SUNAT (clave SOL)",
+      true
+    ],
+    [
+      "Bancos",
+      true
+    ],
+    [
+      "WhatsApp",
+      false
+    ]
+  ],
+  "servicios": [
+    {
+      "nombre": "Contabilidad mensual",
+      "icono": "doc",
+      "descripcion": "Registro de compras y ventas, libros electrónicos, conciliación bancaria y cierre de cada mes.",
+      "resumen": {
+        "titulo": "Resumen de noviembre",
+        "principal": [
+          1284,
+          "movimientos bancarios revisados"
+        ],
+        "secundario": [
+          3,
+          "observaciones abiertas"
+        ],
+        "avance": 72,
+        "tiles": [
+          [
+            38,
+            "Cuentas analizadas"
+          ],
+          [
+            4,
+            "En revisión"
+          ],
+          [
+            31,
+            "Cuadradas"
+          ]
+        ]
+      },
+      "semana": {
+        "titulo": "Registro de la semana",
+        "series": [
+          [
+            "Registrados",
+            [
+              62,
+              88,
+              74,
+              96,
+              118,
+              40,
+              8
+            ]
+          ],
+          [
+            "Conciliados",
+            [
+              54,
+              70,
+              66,
+              81,
+              102,
+              35,
+              6
+            ]
+          ]
+        ],
+        "pico": "+24 %",
+        "unidad": ""
+      },
+      "mes": {
+        "titulo": "Cierre de noviembre",
+        "valor": 92,
+        "comparacion": "+12 % respecto a octubre",
+        "leyenda": [
+          "Compras",
+          "Ventas",
+          "Bancos"
+        ]
+      },
+      "pendientes": {
+        "titulo": "Pendientes de tu empresa",
+        "items": [
+          [
+            "Enviar estados de cuenta de noviembre",
+            true
+          ],
+          [
+            "Subir 6 facturas de compra que faltan",
+            false
+          ],
+          [
+            "Sustentar gastos de caja chica",
+            false
+          ],
+          [
+            "Aprobar asientos de cierre propuestos",
+            false
+          ]
+        ]
+      },
+      "automatizaciones": [
+        {
+          "icono": "bank",
+          "nombre": "Conciliación bancaria diaria",
+          "frecuencia": "Cada día 07:00",
+          "proxima": "Mañana 07:00",
+          "resultado": "1 diferencia por S/ 340.00",
+          "activa": true
+        },
+        {
+          "icono": "doc",
+          "nombre": "Cruce del registro de compras con el SIRE",
+          "frecuencia": "Cada lunes",
+          "proxima": "Lunes 08:00",
+          "resultado": "6 facturas por registrar",
+          "activa": true
+        },
+        {
+          "icono": "trend",
+          "nombre": "Antigüedad de cuentas por cobrar",
+          "frecuencia": "Mensual",
+          "proxima": "01/01/2027",
+          "resultado": "4 clientes con más de 60 días",
+          "activa": false
+        }
+      ],
+      "procesos": [
+        {
+          "nombre": "Cierre contable de noviembre 2026",
+          "estado": "En curso",
+          "hecho": 3,
+          "total": 6,
+          "detalle": "Hecho: registro de compras y ventas según el PCGE, conciliación bancaria, provisiones del mes"
+        },
+        {
+          "nombre": "Libros electrónicos de octubre (PLE)",
+          "estado": "Enviados",
+          "hecho": 4,
+          "total": 4,
+          "detalle": "Libro diario y libro mayor enviados a SUNAT el 14/11/2026, con constancia de recepción"
+        },
+        {
+          "nombre": "Inventario de activo fijo 2026",
+          "estado": "En curso",
+          "hecho": 1,
+          "total": 3,
+          "detalle": "Hecho: cruce del registro de activos con la contabilidad y la depreciación del año"
+        }
+      ],
+      "alertas": [
+        [
+          "Diferencia en conciliación del Banco A por S/ 340.00",
+          "Hoy 09:12"
+        ],
+        [
+          "Factura de compra registrada dos veces (F001-4471)",
+          "Ayer"
+        ],
+        [
+          "Gasto de caja chica sin comprobante de pago",
+          "Ayer"
+        ]
+      ],
+      "documentos": [
+        [
+          "Estados de cuenta bancarios de noviembre",
+          true
+        ],
+        [
+          "Facturas de compra que faltan",
+          false
+        ],
+        [
+          "Sustento de caja chica de noviembre",
+          false
+        ],
+        [
+          "Contratos de alquiler vigentes",
+          true
+        ]
+      ],
+      "reportes": [
+        [
+          "Estados financieros a octubre 2026",
+          "20/11/2026"
+        ],
+        [
+          "Constancia de libros electrónicos de octubre",
+          "14/11/2026"
+        ],
+        [
+          "Análisis de cuentas a noviembre (preliminar)",
+          "04/12/2026"
+        ]
+      ],
+      "registro": [
+        "extraer  estados_de_cuenta ......... 1,284 movimientos",
+        "extraer  libro_bancos .............. 1,291 asientos",
+        "conciliar  reglas: importe, fecha±2, número de operación",
+        "conciliar  1,281 partidas conciliadas automáticamente",
+        "detectar  diferencias ............... 1 (S/ 340.00)",
+        "detectar  partidas abiertas > 30 días  2",
+        "notificar  panel del cliente ......... enviado",
+        "resultado  99.8 % conciliado ✓"
+      ]
+    },
+    {
+      "nombre": "Asesoría tributaria",
+      "icono": "bank",
+      "descripcion": "IGV y renta de cada mes según el cronograma de SUNAT, detracciones, retenciones y renta anual.",
+      "resumen": {
+        "titulo": "Resumen de noviembre",
+        "principal": [
+          4010,
+          "comprobantes revisados para la declaración"
+        ],
+        "secundario": [
+          2,
+          "alertas abiertas"
+        ],
+        "avance": 58,
+        "tiles": [
+          [
+            4,
+            "Obligaciones del mes"
+          ],
+          [
+            2,
+            "En preparación"
+          ],
+          [
+            2,
+            "Al día"
+          ]
+        ]
+      },
+      "semana": {
+        "titulo": "Validación de la semana",
+        "series": [
+          [
+            "Validados",
+            [
+              180,
+              240,
+              210,
+              260,
+              300,
+              90,
+              20
+            ]
+          ],
+          [
+            "En el SIRE",
+            [
+              150,
+              220,
+              200,
+              240,
+              280,
+              80,
+              15
+            ]
+          ]
+        ],
+        "pico": "+18 %",
+        "unidad": ""
+      },
+      "mes": {
+        "titulo": "Declaración de noviembre",
+        "valor": 67,
+        "comparacion": "+8 % respecto a octubre",
+        "leyenda": [
+          "IGV",
+          "Renta",
+          "Detracciones"
+        ]
+      },
+      "pendientes": {
+        "titulo": "Pendientes de tu empresa",
+        "items": [
+          [
+            "Confirmar ventas de noviembre",
+            true
+          ],
+          [
+            "Enviar facturas de compra de noviembre",
+            true
+          ],
+          [
+            "Depositar la detracción pendiente en el Banco de la Nación",
+            false
+          ],
+          [
+            "Aprobar el IGV por pagar de noviembre: S/ 12,480.50",
+            false
+          ]
+        ]
+      },
+      "automatizaciones": [
+        {
+          "icono": "receipt",
+          "nombre": "Validación de facturas de proveedores en SUNAT",
+          "frecuencia": "Cada noche",
+          "proxima": "Hoy 23:00",
+          "resultado": "1 factura no válida",
+          "activa": true
+        },
+        {
+          "icono": "bank",
+          "nombre": "Control de detracciones por depositar",
+          "frecuencia": "Cada día 08:00",
+          "proxima": "Mañana 08:00",
+          "resultado": "1 detracción pendiente",
+          "activa": true
+        },
+        {
+          "icono": "trend",
+          "nombre": "Proyección de la renta anual 2026",
+          "frecuencia": "Mensual",
+          "proxima": "01/01/2027",
+          "resultado": "Espera el cierre de noviembre",
+          "activa": false
+        }
+      ],
+      "procesos": [
+        {
+          "nombre": "Declaración IGV-Renta de noviembre 2026",
+          "estado": "En curso",
+          "hecho": 2,
+          "total": 5,
+          "detalle": "Hecho: cruce de ventas y compras con el SIRE, validación de proveedores. Vence el 18/12/2026 (último dígito del RUC: 7)"
+        },
+        {
+          "nombre": "Declaración IGV-Renta de octubre 2026",
+          "estado": "Presentada",
+          "hecho": 5,
+          "total": 5,
+          "detalle": "Presentada el 16/11/2026 con el Formulario Virtual 621; la constancia está en Reportes"
+        },
+        {
+          "nombre": "Renta anual 2026 (Formulario Virtual 710)",
+          "estado": "En curso",
+          "hecho": 1,
+          "total": 4,
+          "detalle": "Hecho: revisión de gastos deducibles de enero a octubre. Se presenta entre marzo y abril de 2027"
+        }
+      ],
+      "alertas": [
+        [
+          "Factura de proveedor no figura como válida en SUNAT",
+          "Hoy 07:40"
+        ],
+        [
+          "Detracción pendiente de depósito (factura F002-318)",
+          "Ayer"
+        ]
+      ],
+      "documentos": [
+        [
+          "Registro de ventas de noviembre (SIRE)",
+          true
+        ],
+        [
+          "Comprobantes de retención de clientes",
+          true
+        ],
+        [
+          "Constancia de depósito de la detracción",
+          false
+        ],
+        [
+          "Ficha RUC 20XXXXXXXX7 actualizada",
+          true
+        ]
+      ],
+      "reportes": [
+        [
+          "Constancia de declaración IGV-Renta octubre 2026",
+          "16/11/2026"
+        ],
+        [
+          "IGV y renta por pagar de noviembre (borrador)",
+          "05/12/2026"
+        ]
+      ],
+      "registro": [
+        "extraer  SIRE compras de noviembre ... 1,050 comprobantes",
+        "consultar  validez en SUNAT .......... 1,050 consultas",
+        "detectar  facturas no válidas ....... 1 (F004-2290)",
+        "detectar  sujetas a detracción ...... 14 facturas",
+        "verificar  detracciones depositadas .. 13 de 14",
+        "calcular  IGV por pagar (18 %) ....... S/ 12,480.50",
+        "notificar  panel del cliente ......... enviado",
+        "resultado  99.9 % de facturas válidas ✓"
+      ]
+    },
+    {
+      "nombre": "Planillas y laboral",
+      "icono": "users",
+      "descripcion": "Planilla electrónica (T-Registro y PLAME), boletas de pago, EsSalud, AFP u ONP, CTS y gratificaciones.",
+      "resumen": {
+        "titulo": "Resumen de noviembre",
+        "principal": [
+          48,
+          "boletas de pago de noviembre"
+        ],
+        "secundario": [
+          2,
+          "alertas abiertas"
+        ],
+        "avance": 85,
+        "tiles": [
+          [
+            9,
+            "Conceptos revisados"
+          ],
+          [
+            3,
+            "En revisión"
+          ],
+          [
+            6,
+            "Conformes"
+          ]
+        ]
+      },
+      "semana": {
+        "titulo": "Revisión de la semana",
+        "series": [
+          [
+            "Marcaciones",
+            [
+              96,
+              94,
+              95,
+              92,
+              96,
+              48,
+              4
+            ]
+          ],
+          [
+            "Horas extra",
+            [
+              6,
+              4,
+              8,
+              12,
+              10,
+              4,
+              0
+            ]
+          ]
+        ],
+        "pico": "+31 %",
+        "unidad": ""
+      },
+      "mes": {
+        "titulo": "Planilla de noviembre",
+        "valor": 85,
+        "comparacion": "+5 % respecto a octubre",
+        "leyenda": [
+          "Remuneraciones",
+          "EsSalud",
+          "AFP y ONP"
+        ]
+      },
+      "pendientes": {
+        "titulo": "Pendientes de tu empresa",
+        "items": [
+          [
+            "Enviar asistencia y horas extra de noviembre",
+            true
+          ],
+          [
+            "Confirmar los ceses del mes",
+            true
+          ],
+          [
+            "Aprobar la gratificación de diciembre",
+            false
+          ],
+          [
+            "Devolver firmadas las boletas de noviembre",
+            false
+          ]
+        ]
+      },
+      "automatizaciones": [
+        {
+          "icono": "users",
+          "nombre": "Cruce del T-Registro con la planilla",
+          "frecuencia": "Cada planilla",
+          "proxima": "28/12/2026",
+          "resultado": "1 trabajador sin alta",
+          "activa": true
+        },
+        {
+          "icono": "receipt",
+          "nombre": "Recálculo de AFP, ONP y quinta categoría",
+          "frecuencia": "Mensual",
+          "proxima": "30/12/2026",
+          "resultado": "2 diferencias",
+          "activa": true
+        },
+        {
+          "icono": "shield",
+          "nombre": "Vencimiento de contratos y vacaciones",
+          "frecuencia": "Semanal",
+          "proxima": "Lunes 08:00",
+          "resultado": "3 contratos vencen en enero",
+          "activa": true
+        }
+      ],
+      "procesos": [
+        {
+          "nombre": "Gratificación de diciembre",
+          "estado": "En curso",
+          "hecho": 2,
+          "total": 4,
+          "detalle": "Hecho: cálculo por trabajador y bonificación extraordinaria. Se paga hasta el 15/12/2026"
+        },
+        {
+          "nombre": "CTS de noviembre",
+          "estado": "Depositada",
+          "hecho": 3,
+          "total": 3,
+          "detalle": "Depositada el 13/11/2026 en las cuentas CTS de los 48 trabajadores"
+        },
+        {
+          "nombre": "PLAME de noviembre",
+          "estado": "En curso",
+          "hecho": 1,
+          "total": 3,
+          "detalle": "Hecho: boletas de pago y aportes revisados. Se declara según el cronograma de SUNAT"
+        }
+      ],
+      "alertas": [
+        [
+          "Retención de quinta categoría menor a la esperada en 2 boletas",
+          "Hoy 10:05"
+        ],
+        [
+          "Trabajador nuevo sin alta en el T-Registro",
+          "Martes"
+        ]
+      ],
+      "documentos": [
+        [
+          "Asistencia y horas extra de noviembre",
+          true
+        ],
+        [
+          "Contratos de trabajo nuevos",
+          true
+        ],
+        [
+          "Registro de control de asistencia (para SUNAFIL)",
+          true
+        ],
+        [
+          "Boletas de pago firmadas",
+          false
+        ]
+      ],
+      "reportes": [
+        [
+          "Boletas de pago de noviembre",
+          "30/11/2026"
+        ],
+        [
+          "Constancia de PLAME de octubre",
+          "17/11/2026"
+        ],
+        [
+          "Constancia de depósito de CTS",
+          "13/11/2026"
+        ]
+      ],
+      "registro": [
+        "extraer  planilla de noviembre ....... 48 trabajadores",
+        "cruzar  T-Registro y cuentas de sueldo",
+        "detectar  altas pendientes .......... 1 caso",
+        "recalcular  AFP, ONP y quinta ....... 2 diferencias",
+        "calcular  EsSalud 9 % ............... S/ 6,412.32",
+        "notificar  recursos humanos ......... enviado",
+        "resultado  planilla lista para revisión del CPC ✓"
+      ]
+    },
+    {
+      "nombre": "Facturación electrónica",
+      "icono": "receipt",
+      "descripcion": "Facturas, boletas, notas de crédito y guías de remisión electrónicas, y validación de los comprobantes de tus proveedores.",
+      "resumen": {
+        "titulo": "Resumen de noviembre",
+        "principal": [
+          2960,
+          "comprobantes emitidos en noviembre"
+        ],
+        "secundario": [
+          3,
+          "alertas abiertas"
+        ],
+        "avance": 88,
+        "tiles": [
+          [
+            412,
+            "Facturas"
+          ],
+          [
+            2508,
+            "Boletas"
+          ],
+          [
+            40,
+            "Notas de crédito"
+          ]
+        ]
+      },
+      "semana": {
+        "titulo": "Emisión de la semana",
+        "series": [
+          [
+            "Emitidos",
+            [
+              98,
+              112,
+              105,
+              126,
+              140,
+              88,
+              24
+            ]
+          ],
+          [
+            "De proveedores",
+            [
+              30,
+              42,
+              38,
+              45,
+              52,
+              20,
+              6
+            ]
+          ]
+        ],
+        "pico": "+15 %",
+        "unidad": ""
+      },
+      "mes": {
+        "titulo": "Comprobantes de noviembre",
+        "valor": 88,
+        "comparacion": "+10 % respecto a octubre",
+        "leyenda": [
+          "Facturas",
+          "Boletas",
+          "Guías de remisión"
+        ]
+      },
+      "pendientes": {
+        "titulo": "Pendientes de tu empresa",
+        "items": [
+          [
+            "Enviar las series de boletas de la tienda 2",
+            true
+          ],
+          [
+            "Revisar notas de crédito por devoluciones",
+            false
+          ],
+          [
+            "Enviar datos de transportistas para las guías",
+            false
+          ],
+          [
+            "Renovar el certificado digital antes de enero",
+            false
+          ]
+        ]
+      },
+      "automatizaciones": [
+        {
+          "icono": "receipt",
+          "nombre": "Comprobantes sin enviar o rechazados por SUNAT",
+          "frecuencia": "Cada hora",
+          "proxima": "Hoy 12:00",
+          "resultado": "2 boletas sin enviar",
+          "activa": true
+        },
+        {
+          "icono": "doc",
+          "nombre": "Cruce de ventas con el registro de ventas del SIRE",
+          "frecuencia": "Semanal",
+          "proxima": "Hoy 22:00",
+          "resultado": "0 diferencias",
+          "activa": true
+        },
+        {
+          "icono": "shield",
+          "nombre": "Comunicaciones de baja pendientes",
+          "frecuencia": "Cada día",
+          "proxima": "Mañana 06:00",
+          "resultado": "1 factura por dar de baja",
+          "activa": true
+        }
+      ],
+      "procesos": [
+        {
+          "nombre": "Implementación de guías de remisión electrónicas",
+          "estado": "En curso",
+          "hecho": 4,
+          "total": 7,
+          "detalle": "Hecho: series, datos de transportistas, pruebas y capacitación del almacén"
+        },
+        {
+          "nombre": "Cuadre de ventas de noviembre",
+          "estado": "En curso",
+          "hecho": 2,
+          "total": 5,
+          "detalle": "Hecho: facturas y boletas emitidas contra el registro de ventas"
+        },
+        {
+          "nombre": "Revisión de series y correlativos 2026",
+          "estado": "Completada",
+          "hecho": 6,
+          "total": 6,
+          "detalle": "Sin saltos de numeración en facturas, boletas ni notas de crédito"
+        }
+      ],
+      "alertas": [
+        [
+          "2 boletas del 05/12 sin enviar a SUNAT",
+          "Hoy 08:30"
+        ],
+        [
+          "Nota de crédito sin factura de referencia",
+          "Ayer"
+        ],
+        [
+          "El certificado digital vence en enero",
+          "Lunes"
+        ]
+      ],
+      "documentos": [
+        [
+          "Series autorizadas por local",
+          true
+        ],
+        [
+          "Certificado digital renovado",
+          false
+        ],
+        [
+          "Datos de transportistas para guías",
+          false
+        ],
+        [
+          "Lista de precios con IGV",
+          true
+        ]
+      ],
+      "reportes": [
+        [
+          "Comprobantes emitidos en noviembre",
+          "01/12/2026"
+        ],
+        [
+          "Mapa de series y correlativos 2026",
+          "06/12/2026"
+        ]
+      ],
+      "registro": [
+        "extraer  comprobantes_emitidos ...... 2,960 documentos",
+        "consultar  estado en SUNAT .......... 2,958 aceptados",
+        "detectar  boletas sin enviar ........ 2",
+        "detectar  notas sin referencia ...... 1",
+        "cruzar  registro de ventas del SIRE . 0 diferencias",
+        "notificar  área de ventas ........... enviado",
+        "resultado  99.9 % aceptado ✓"
+      ]
+    }
+  ]
+}

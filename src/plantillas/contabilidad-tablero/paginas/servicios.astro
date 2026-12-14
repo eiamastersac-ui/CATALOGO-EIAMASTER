@@ -1,0 +1,32 @@
+---
+ 
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Volver from '../componentes/Volver.astro';
+import { servicios, perfiles } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Servicios | Doce Casillas';
+export const descripcion = 'Contabilidad, impuestos, planillas, facturación electrónica, estados financieros y constitución de empresas en Lima.';
+---
+<Marco pagina="servicios">
+  <section class="oficio" data-oficio data-herramienta>
+    <div class="oficio-c fr-azul">
+      <Volver />
+      <h1>¿En qué punto está tu empresa?</h1>
+      <div class="perfiles" role="group" aria-label="Situación de tu empresa">{perfiles.map((p) => <button type="button" data-perfil={p.s.join(' ')} aria-pressed="false">{p.t}</button>)}</div>
+    </div>
+    <div class="capas oficio-m" data-capas>{servicios.map((s, i) => <div data-capa class:list={[{ on: i === 0 }]}><Medio clip={s.clip} /></div>)}</div>
+    <div class="lista">
+      <p class="lista-r" aria-live="polite" data-res>Seis servicios. Puedes contratar uno o combinarlos.</p>
+      {servicios.map((s, i) => (
+        <article data-serv={s.id} class:list={[{ abierta: i === 0 }]}>
+          <h2><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`s-${s.id}`}><span>{s.n}</span><i aria-hidden="true"></i></button></h2>
+          <div class="plie" id={`s-${s.id}`}><div><p class="plie-f">{s.frase}</p><p>{s.x}</p><ul>{s.da.map((d) => <li>{d}</li>)}</ul><a class="boton" href={`${ruta('contacto')}?tema=${s.id}`}>Consultar este servicio</a></div></div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Marco>
+<script>
+  import '../scripts/servicios.js';
+</script>

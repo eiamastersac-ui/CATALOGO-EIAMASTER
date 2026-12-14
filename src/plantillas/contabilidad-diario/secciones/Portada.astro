@@ -1,0 +1,23 @@
+---
+import Foto from '../componentes/Foto.astro';
+import Digitos from '../componentes/Digitos.astro';
+import { media, ruta } from '../datos/sitio.js';
+const dentro = [
+  { r: 'nosotros', t: 'Encuentra cuatro errores en esta prueba', c: 'calculo', n: 2 },
+  { r: 'servicios', t: 'Seis secciones para llevar tu empresa', c: 'redaccion', n: 3 },
+  { r: 'casos-de-exito', t: 'Antes y después: desliza la portada', c: 'cuaderno', n: 4 },
+];
+---
+<section class="portada">
+  <h1 data-titular>Tu declaración ya tiene fecha y esta portada te la dice</h1>
+  <Digitos pregunta="¿En qué número termina tu RUC?" />
+  <div class="port-g">
+    <div class="port-a">
+      <p class="bajada" data-bajada aria-live="polite">Toca tu último dígito y el titular se escribe de nuevo con tu vencimiento, según el cronograma de SUNAT.</p>
+      <div class="bts"><a class="bt" href={ruta('contacto')}>Hablar con un contador</a><a class="bt claro" href={ruta('mercado')}>Ver mi calendario</a></div>
+      <p>Somos un estudio contable. Registramos tus compras y ventas, calculamos tus impuestos con días de anticipación y firmamos cada cierre.</p>
+    </div>
+    <Foto clip="montana" alt="Hombre en camisa, agotado, detrás de una montaña de papeles" pie="Un cierre sin preparar. Pasa el cursor o toca la foto para verla en color." ya />
+    <nav class="port-c" aria-label="En esta edición"><h2>En esta edición</h2>{dentro.map((x) => <a href={ruta(x.r)}><img src={media(`${x.c}.png`)} alt="" width="1280" height="800" loading="lazy" /><span>{x.t}<b>Página {x.n}</b></span></a>)}</nav>
+  </div>
+</section>

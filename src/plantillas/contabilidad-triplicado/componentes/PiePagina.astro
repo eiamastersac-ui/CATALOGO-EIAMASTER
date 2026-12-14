@@ -1,0 +1,40 @@
+---
+import { servicios } from '../datos/servicios.js';
+import { archivadores, marca, ruta } from '../datos/sitio.js';
+---
+
+<footer class="pie">
+  <div class="pie-cols">
+    <div>
+      <a class="logo" href={ruta()}><svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#ffd550" d="M10 9h20v25H10z"/><path fill="#f7a8c4" d="M5 4.500h20v25H5z"/><path fill="#fff" d="M0 0h20v25H0z"/><path stroke="#5a1236" stroke-width="2" d="M4 7h12M4 12h12M4 17h7"/></svg> {marca.nombre}</a>
+      <p>{marca.lema}. Una copia para ti, una para SUNAT y una para el archivo.</p>
+    </div>
+    <div>
+      <h3>Servicios</h3>
+      <ul>{servicios.map((s) => <li><a href={ruta(s.id)}>{s.nombre}</a></li>)}</ul>
+    </div>
+    <div>
+      <h3>Estudio</h3>
+      <ul>
+        {archivadores.filter((a) => !a.hijos && a.id !== 'contacto').map((a) => <li><a href={ruta(a.id)}>{a.t}</a></li>)}
+        <li><a href={ruta('equipo')}>Equipo</a></li>
+        <li><a href={ruta('app')}>Archivo del cliente</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul>
+        <li><a href={`mailto:${marca.correo}`}>{marca.correo}</a></li>
+        <li>{marca.direccion}</li>
+        <li>{marca.horario}</li>
+        <li><a href={ruta('contacto')}>Formulario</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie-fin">
+    <span>© 2026 {marca.nombre}. Sitio de muestra con datos de ejemplo.</span>
+    <a href={ruta('politica-de-privacidad')}>Política de privacidad</a>
+    <a href={ruta('libro-de-reclamaciones')}>Libro de reclamaciones</a>
+    <button type="button" data-pausa>Pausar los videos</button>
+  </div>
+</footer>

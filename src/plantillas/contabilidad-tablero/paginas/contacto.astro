@@ -1,0 +1,30 @@
+---
+ 
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Volver from '../componentes/Volver.astro';
+import { servicios } from '../datos/servicios.js';
+import { marca } from '../datos/sitio.js';
+export const titulo = 'Contacto | Doce Casillas';
+export const descripcion = 'Cuéntanos qué necesita tu empresa. Estudio contable en Pueblo Libre, Lima.';
+---
+<Marco pagina="contacto" aviso={false} cierre={false}>
+  <section class="habla">
+    <div class="habla-t"><Volver /><h1>Cuéntanos qué está pendiente</h1></div>
+    <div class="habla-m" data-ventana aria-hidden="true"><Medio clip="oficina" decorativo /><div class="tapas">{Array.from({ length: 12 }, () => <i></i>)}</div></div>
+    <form data-form novalidate>
+      <fieldset><legend>¿Sobre qué tema?</legend>
+        <div class="temas">{servicios.map((s) => <label><input type="radio" name="tema" value={s.n} data-id={s.id} aria-describedby="e-tema" /><span>{s.n}</span></label>)}</div>
+        <p class="err" id="e-tema" data-err="tema" role="alert"></p>
+      </fieldset>
+      <p class="campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" aria-describedby="e-nombre" /><span class="err" id="e-nombre" data-err="nombre" role="alert"></span></p>
+      <p class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" aria-describedby="e-correo" /><span class="err" id="e-correo" data-err="correo" role="alert"></span></p>
+      <p class="campo ancho"><label for="mensaje">¿Qué está pendiente?</label><textarea id="mensaje" name="mensaje" rows="3" aria-describedby="e-mensaje"></textarea><span class="err" id="e-mensaje" data-err="mensaje" role="alert"></span></p>
+      <div class="envia"><button class="boton" type="submit">Enviar consulta</button><p role="status" data-listo></p></div>
+    </form>
+  </section>
+  <section class="donde" aria-label="Dónde estamos"><h2>Pueblo Libre, Lima</h2><p>{marca.direccion}<br />{marca.horario}</p><p><a href="tel:+5110000012">{marca.telefono}</a><a href={`mailto:${marca.correo}`}>{marca.correo}</a></p></section>
+</Marco>
+<script>
+  import '../scripts/contacto.js';
+</script>

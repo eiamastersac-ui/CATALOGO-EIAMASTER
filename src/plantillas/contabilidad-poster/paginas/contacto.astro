@@ -1,0 +1,37 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import { servicios } from '../datos/servicios.js';
+import { marca } from '../datos/sitio.js';
+export const titulo = 'Contacto | Cuadra';
+export const descripcion = 'Elige una celda del horario y un contador te llama a esa hora.';
+---
+<Marco pagina="contacto" aviso={false}>
+  <section class="cita" data-cita>
+    <div class="cita-h">
+      <h1>Elige una hora y te llamamos</h1>
+      <table class="hora" data-horas aria-label="Horario disponible"></table>
+      <p class="chico">Horario de muestra: conecta aquí tu agenda real.</p>
+    </div>
+    <form novalidate data-form>
+      <p class="elegida" aria-live="polite" data-elegida>Aún no eliges hora.</p>
+      <span class="err" data-err="hora"></span>
+      <label>Tu nombre<input name="nombre" autocomplete="name" required /><span class="err" data-err="nombre"></span></label>
+      <label>Teléfono, 9 dígitos<input name="telefono" inputmode="tel" autocomplete="tel-national" required /><span class="err" data-err="telefono"></span></label>
+      <label>Correo<input type="email" name="correo" autocomplete="email" required /><span class="err" data-err="correo"></span></label>
+      <label>Tema<select name="tema">{servicios.map((s) => <option value={s.id}>{s.n}</option>)}<option value="otro">Otro tema</option></select></label>
+      <button type="submit" class="bot lleno">Reservar la llamada</button>
+      <p class="listo" role="status" data-listo></p>
+      <p class="chico">Formulario de muestra: no envía datos.</p>
+    </form>
+  </section>
+  <section class="cita-d">
+    <div class="cd-m"><Medio clip="acuerdo" /></div>
+    <p><b>{marca.direccion}</b>{marca.horario}</p>
+    <p><a href="tel:+5110000018">{marca.telefono}</a><a href={`mailto:${marca.correo}`}>{marca.correo}</a></p>
+    <div class="cd-m"><Medio clip="equipo" /></div>
+  </section>
+</Marco>
+<script>
+  import '../scripts/cita.js';
+</script>

@@ -1,0 +1,43 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import { servicios } from '../datos/servicios.js';
+import { marca } from '../datos/sitio.js';
+export const titulo = 'Contacto | Canal 621';
+export const descripcion = 'Completa la carta y cuéntanos qué necesita tu empresa.';
+---
+<Marco pagina="contacto" aviso={false}>
+  <section class="carta">
+    <h1>Escríbenos</h1>
+    <div class="foto" data-v="40"><Medio clip="empresas" /></div>
+    <form novalidate data-form>
+      <p class="frase">
+        <span class="t">Hola, soy</span>
+        <span class="c"><input name="nombre" autocomplete="name" maxlength="60" placeholder="tu nombre" aria-label="Tu nombre" aria-describedby="e-nombre" /><em id="e-nombre" data-e="nombre"></em></span>
+        <span class="t">y necesito ayuda con</span>
+        <span class="c"><select name="tema" aria-label="Servicio que necesitas" aria-describedby="e-tema"><option value="">elige un tema</option>{servicios.map((s) => <option value={s.id}>{s.nombre}</option>)}<option value="otro">algo que no sé nombrar</option></select><em id="e-tema" data-e="tema"></em></span>
+        <span class="t">Lo que pasa es que</span>
+        <span class="c ancho"><textarea name="mensaje" rows="2" maxlength="400" placeholder="cuéntalo con tus palabras" aria-label="Qué está pasando" aria-describedby="e-mensaje"></textarea><em id="e-mensaje" data-e="mensaje"></em></span>
+        <span class="t">Pueden responderme a</span>
+        <span class="c"><input name="correo" type="email" autocomplete="email" maxlength="80" placeholder="tu correo" aria-label="Tu correo" aria-describedby="e-correo" /><em id="e-correo" data-e="correo"></em></span>
+        <span class="t">Mi RUC, si ya tengo, es</span>
+        <span class="c"><input name="ruc" inputmode="numeric" maxlength="11" placeholder="11 dígitos" aria-label="RUC, opcional" aria-describedby="e-ruc" /><em id="e-ruc" data-e="ruc"></em></span>
+      </p>
+      <div class="envio"><button class="bt" type="submit">Enviar la consulta</button><p>Formulario de muestra: todavía no envía datos a ningún lugar.</p></div>
+      <p class="listo" data-listo tabindex="-1" hidden></p>
+    </form>
+  </section>
+  <section class="donde">
+    <h2 data-desliza="-4">O pasa por la oficina</h2>
+    <dl>
+      <div><dt>Dirección</dt><dd>{marca.direccion}</dd></div>
+      <div><dt>Horario</dt><dd>{marca.horario}</dd></div>
+      <div><dt>Teléfono</dt><dd><a href="tel:+5110000621">{marca.telefono}</a></dd></div>
+      <div><dt>Correo</dt><dd><a href={`mailto:${marca.correo}`}>{marca.correo}</a></dd></div>
+    </dl>
+    <div class="foto"><Medio clip="oficina" /></div>
+  </section>
+</Marco>
+<script>
+  import '../scripts/carta.js';
+</script>

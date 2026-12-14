@@ -1,0 +1,36 @@
+---
+ 
+---
+
+<section class="estreno" data-herramienta data-estreno>
+  <div class="est-t">
+    <h2>¿Cuándo vence tu declaración?</h2>
+    <p id="cf-est">Elige el último dígito de tu RUC.</p>
+    <div class="digitos" role="group" aria-labelledby="cf-est">{['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => <button type="button" data-d={d} aria-pressed="false">{d}</button>)}</div>
+    <p class="nota">Cronograma SUNAT 2026, Formulario Virtual 621. Los buenos contribuyentes tienen otra fecha.</p>
+  </div>
+  <div class="cuenta">
+    <div class="cola" aria-hidden="true"><i class="barrido"></i><b data-n>?</b></div>
+    <p aria-live="polite" data-txt>Aquí sale cuántos días te quedan.</p>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { MESL, cap, daysTo, due, fLong, grupo, nextPeriod } from '../datos/sunat.js';
+  import { $, $$, reduce } from '../scripts/util.js';
+  const raiz = $('[data-estreno]'), num = $('[data-n]', raiz), txt = $('[data-txt]', raiz), barrido = $('.barrido', raiz);
+  const botones = $$('[data-d]', raiz);
+  let tl: any;
+  botones.forEach((b) => b.addEventListener('click', () => {
+    botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const g = grupo(+b.dataset.d), p = nextPeriod(g);
+    if (p < 0) { num.textContent = '?'; txt.textContent = 'Falta cargar el cronograma del siguiente año.'; return; }
+    const f = due(p, g), n = daysTo(f);
+    txt.textContent = `${cap(fLong(f))}: ${n === 0 ? 'vence hoy' : n === 1 ? 'falta 1 día' : `faltan ${n} días`} para declarar ${MESL[p]}.`;
+    tl?.kill();
+    if (reduce) { num.textContent = String(n); return; }
+    tl = gsap.timeline();
+    [n + 3, n + 2, n + 1, n].forEach((k) => tl.call(() => { num.textContent = String(k); }).fromTo(barrido, { '--g': '0deg' }, { '--g': '360deg', duration: k === n ? 0.9 : 0.26, ease: 'none' }));
+  }));
+</script>

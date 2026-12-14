@@ -1,0 +1,67 @@
+---
+ 
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Rosca from '../componentes/Rosca.astro';
+import Video from '../componentes/Video.astro';
+import Cierre from '../secciones/Cierre.astro';
+import { PARTES } from '../datos/partes.js';
+
+export const titulo = 'Arma tu equipo | Cinco Pisos';
+export const descripcion = 'Simula cuántos trabajadores necesitas y cuánto cuesta de verdad tu planilla al mes y al año en el Perú.';
+const roles: [string, number][] = [['Vendedor', 1300], ['Asistente', 1600], ['Técnico', 2300], ['Jefa de área', 4200]];
+const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
+---
+
+<Marco pagina="arma-tu-equipo" aviso={false}>
+  <section class="sim" data-herramienta data-simulador>
+    <div class="sim-h"><Volver /><h1>Cuánto cuesta tu planilla</h1></div>
+    <noscript><p>El simulador necesita JavaScript. Si lo tienes desactivado, escríbenos y te mandamos el cálculo.</p></noscript>
+    <div class="sim-c">
+      <div class="sim-r" data-circulo>
+        <Rosca />
+        <p aria-live="polite"><span>Costo real al mes</span><b data-v="real">S/ 0</b><span data-v="sueldos"></span></p>
+      </div>
+      <p class="sim-frase" data-v="frase">Agrega trabajadores para ver el reparto.</p>
+    </div>
+    <div class="sim-m">
+      <fieldset class="sim-reg">
+        <legend>Régimen laboral de tu empresa</legend>
+        <label><input type="radio" name="reg" value="general" checked /><span>General</span></label>
+        <label><input type="radio" name="reg" value="pequena" /><span>Pequeña empresa</span></label>
+        <label><input type="radio" name="reg" value="micro" /><span>Microempresa</span></label>
+      </fieldset>
+      <div class="sim-mas" role="group" aria-label="Agregar un trabajador">
+        {roles.map(([t, s]) => <button type="button" data-rol={t} data-sueldo={s}><b>{t}</b><span>S/ {s.toLocaleString('en-US')}</span><i aria-hidden="true"></i></button>)}
+      </div>
+      <ol class="sim-lista" data-lista></ol>
+      <p class="nota" data-vacio hidden>Toca un puesto de arriba para agregar a tu primer trabajador.</p>
+      <p class="nota" data-tope role="status"></p>
+    </div>
+    <table class="sim-t">
+      <caption>De dónde sale el costo, en promedio mensual</caption>
+      <tbody>
+        {PARTES.map((p) => <tr data-f={p.k}><th scope="row"><i style={`background:${p.c}`}></i><span data-n={p.k}>{p.t}</span></th><td data-v={`t-${p.k}`}></td><td data-v={`p-${p.k}`}></td></tr>)}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="caja">
+    <div><h2>Lo que sale de tu caja cada mes</h2><p data-v="pico">Agrega trabajadores para ver qué meses pesan más.</p></div>
+    <ol data-meses>{meses.map((m) => <li><i></i><b></b><span>{m}</span></li>)}</ol>
+  </section>
+
+  <section class="sim-n">
+    <div class="sim-nv"><Video clip="equipo" alt="Cuatro personas trabajando alrededor de una mesa" /></div>
+    <div>
+      <h2>Qué cuenta este cálculo</h2>
+      <p>Es una referencia para un año completo, con sueldo fijo y trabajadores afiliados a EsSalud. Usa el sueldo mínimo de S/ 1,130. En la microempresa se considera el aporte de S/ 15 por trabajador al SIS.</p>
+      <p>No incluye horas extra, seguro de riesgo (SCTR), seguro vida ley ni utilidades. La ONP o la AFP no aparecen porque se descuentan del sueldo del trabajador, no los paga la empresa.</p>
+    </div>
+  </section>
+  <Cierre titular="Lo calculamos con tus datos reales" frase="Revisamos contratos, régimen y REMYPE antes del primer pago. Trae la lista de tu personal o solo la idea de contratar." boton="Hablar con planillas" />
+</Marco>
+
+<script>
+  import '../scripts/planilla.js';
+</script>

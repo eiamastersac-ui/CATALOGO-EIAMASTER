@@ -1,0 +1,21 @@
+---
+ 
+import Plano from '../componentes/Plano.astro';
+import Letra from '../componentes/Letra.astro';
+import { lineas } from '../datos/lineas.js';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="red-s" id="red" data-red-mapa data-ocupa>
+  <i class="parada" data-via data-via-x="izq" aria-hidden="true"></i>
+  <div class="cont">
+    <h2>Toca una línea y mira por dónde pasa</h2>
+    <div class="red-b" role="group" aria-label="Líneas">
+      {lineas.map((x) => <button type="button" data-linea={x.l} aria-pressed="false" style={`--c:${x.color}`}><Letra l={x.l} />{x.n}</button>)}
+    </div>
+    <Plano />
+    <div class="red-i" aria-live="polite">
+      <p data-red-vacio>Los círculos grandes son trasbordos: ahí un servicio necesita del otro.</p>
+      {lineas.map((x) => <div data-info={x.l} hidden><Letra l={x.l} /><p><b>{x.n}.</b> {x.c}</p><a class="bt" href={`${ruta('servicios')}#${x.id}`}>Ver sus paradas</a></div>)}
+    </div>
+  </div>
+</section>

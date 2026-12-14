@@ -1,0 +1,24 @@
+---
+ 
+import { SUNAT, MES, MESL } from '../datos/sunat.js';
+const dias = Array.from({ length: 14 }, (_, i) => i + 15);
+---
+<section class="vence" id="vence" data-vence data-herramienta>
+  <div class="vence-t">
+    <h2>¿En qué número termina tu RUC?</h2>
+    <div class="digitos" role="group" aria-label="Último dígito del RUC">{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => <button type="button" data-d={d} aria-pressed={d === 0 ? 'true' : 'false'}>{d}</button>)}</div>
+    <p class="vence-r" aria-live="polite" data-res>Estas son las fechas de declaración para un RUC que termina en 0.</p>
+  </div>
+  <ol class="calen" data-calen style={`--n:${dias.length}`}>
+    {SUNAT.map((f, p) => (
+      <li data-p={p} style={`--d:${f[0] - 15}`}>
+        <p class="cal-m"><b>{MES[(p + 1) % 12]}</b><span>por {MESL[p]}</span></p>
+        <div class="cal-c"><span class="cal-n" aria-hidden="true">{dias.map((d) => <i>{d}</i>)}</span><strong data-marca>{f[0]}</strong></div>
+      </li>
+    ))}
+  </ol>
+  <p class="nota">Declaración mensual de IGV y renta, periodos de enero a diciembre de 2026. Los buenos contribuyentes tienen otra fecha.</p>
+</section>
+<script>
+  import '../scripts/vence.js';
+</script>

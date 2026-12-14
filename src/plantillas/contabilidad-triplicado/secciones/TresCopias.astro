@@ -1,0 +1,55 @@
+---
+ 
+const copias = [
+  { c: 'blanco', t: 'La tuya', d: 'La encuentras en tu archivo con su fecha, su estado y quién la revisó.' },
+  { c: 'rosa', t: 'La de SUNAT', d: 'Va en tu declaración y en tus registros de compras y ventas. Guardamos la constancia.' },
+  { c: 'amarillo', t: 'La del archivo', d: 'Queda ordenada por mes. Si en dos años te piden el sustento, sale de aquí.' },
+];
+---
+
+<section class="sec copias">
+  <div class="copias-t">
+    <h2>Una venta, tres lugares donde tiene que cuadrar</h2>
+    <p class="frase">Si una copia dice otra cosa, lo detecta SUNAT o lo detectamos nosotros. Preferimos lo segundo.</p>
+  </div>
+  <ol class="copias-l">
+    {
+      copias.map((k) => (
+        <li>
+          <div class={`doc doc-${k.c}`} aria-hidden="true">
+            <div class="doc-h"><b>Factura electrónica</b><span class="num">F001-000482</span></div>
+            <dl class="num">
+              <div><dt>Venta</dt><dd>1,000.00</dd></div>
+              <div><dt>IGV 18 %</dt><dd>180.00</dd></div>
+              <div class="tot"><dt>Total S/</dt><dd>1,180.00</dd></div>
+            </dl>
+          </div>
+          <div class="copia-x">
+            <h3>{k.t}</h3>
+            <p>{k.d}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)', () => {
+    const docs = gsap.utils.toArray<HTMLElement>('.copias .doc');
+    const centro = docs[1];
+     
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: '.copias', start: 'top top+=70', end: '+=90%', pin: true, scrub: 0.6, invalidateOnRefresh: true },
+    });
+    docs.forEach((doc, i) => {
+      gsap.set(doc, { zIndex: 3 - i });
+      tl.from(doc, { x: () => centro.offsetLeft - doc.offsetLeft + (i - 1) * 14, y: i * 12, rotation: i * 1.5, ease: 'power2.inOut', duration: 1 }, 0);
+    });
+    tl.from('.copia-x', { autoAlpha: 0, y: 14, duration: 0.35, stagger: 0.1 }, 0.75);
+    return () => docs.forEach((d) => d.style.removeProperty('z-index'));
+  });
+</script>

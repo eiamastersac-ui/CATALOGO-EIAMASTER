@@ -1,0 +1,52 @@
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#inicio" aria-label="Partida Doble, inicio">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg>
+      <span><b>Partida Doble</b><small>Estudio contable en Lima</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#vencimientos">Vencimientos</a>
+      <a href="#planes">Planes</a>
+      <a href="#situaciones">Situaciones</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="tel" href="tel:+51999000000"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>+51 999 000 000</a>
+    <a class="btn sm" href="#contacto">Agendar<span class="sm-hide"> diagnóstico</span></a>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+  <i class="avance" id="avance" aria-hidden="true"></i>
+</header>
+
+<script>
+  // @ts-nocheck
+  import { reduce, $, $$ } from '../scripts/base.js';
+
+  const menuBtn = $('.menu-btn');
+  menuBtn.addEventListener('click', () => {
+    const open = document.body.classList.toggle('menu-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  const navLinks = $$('.nav a');
+  navLinks.forEach(a => a.addEventListener('click', () => {
+    document.body.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+  const spyObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(l => {
+        if (l.getAttribute('href') === '#' + e.target.id) l.setAttribute('aria-current', 'true');
+        else l.removeAttribute('aria-current');
+      });
+    });
+  }, {rootMargin: '-45% 0px -50% 0px'});
+  navLinks.forEach(l => { const s = $(l.getAttribute('href')); if (s) spyObserver.observe(s); });
+
+  const ruleObserver = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); ruleObserver.unobserve(e.target); }
+  }), {threshold: .5});
+  $$('.sec-head').forEach(h => reduce ? h.classList.add('seen') : ruleObserver.observe(h));
+</script>

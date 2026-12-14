@@ -1,0 +1,14 @@
+---
+ 
+import Medio from './Medio.astro';
+
+interface Props {
+  piezas: string[];
+}
+---
+
+<div class="franja">
+  <div>
+    {Astro.props.piezas.map((p) => <figure class={p.startsWith('reel') ? 'alta' : ''}><Medio clip={p.replace('*', '')} foto={p.endsWith('*')} /></figure>)}
+  </div>
+</div>

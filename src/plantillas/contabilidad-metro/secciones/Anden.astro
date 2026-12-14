@@ -1,0 +1,24 @@
+---
+ 
+import Vagon from '../componentes/Vagon.astro';
+import Letra from '../componentes/Letra.astro';
+import { lineas } from '../datos/lineas.js';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="anden" data-anden>
+  <div class="pared">
+    <div class="anden-t">
+      <h1>Seis líneas llevan tu empresa de la primera boleta a la renta anual</h1>
+      <div class="bts"><a class="bt" href={ruta('ruta')}>Planificar mi ruta<svg viewBox="0 0 24 20" width="24" aria-hidden="true"><path d="m13 1 9 9-9 9M22 10H1" fill="none" stroke="currentColor" stroke-width="3.2" /></svg></a><a class="bt claro" href="#red">Ver el plano</a></div>
+    </div>
+    <div class="cartel">
+      <p>En esta estación paran</p>
+      <ul>{lineas.map((x) => <li><a href={`${ruta('servicios')}#${x.id}`}><Letra l={x.l} />{x.n}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="tren" data-tren-grande>
+    <Vagon clip="equipo" alt="Equipo de cuatro personas reunido en una mesa" destino="Planillas" letra="C" numero="C 104" />
+    <Vagon clip="reunion" alt="Reunión de trabajo frente a una pizarra con gráficos" destino="Renta anual" letra="B" numero="B 621" punta />
+  </div>
+  <div class="borde"><i data-via data-via-x="izq"></i></div>
+</section>

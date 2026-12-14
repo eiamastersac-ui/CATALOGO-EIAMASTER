@@ -1,0 +1,32 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Foto from '../componentes/Foto.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Servicios | El Cierre';
+export const descripcion = 'Seis secciones: contabilidad mensual, impuestos, planillas, estados financieros, facturación electrónica y constitución.';
+---
+<Marco pagina="servicios">
+  <div class="hoja sum">
+    <aside class="sum-i" data-ocupa>
+      <h1>Elige tus secciones</h1>
+      <p>Marca las que necesitas y arma tu suscripción.</p>
+      <ol>{servicios.map((s) => <li><label><input type="checkbox" value={s.id} data-n={s.n} data-sus /><span class="caja" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="m3 12 7 8L22 2" fill="none" stroke="currentColor" stroke-width="4" /></svg></span><span class="sum-n">{s.n}</span></label><a href={`#${s.id}`} data-ir={s.id}>Leer<span class="oculto"> {s.n}</span></a></li>)}</ol>
+      <div class="cupon" aria-live="polite"><p data-sus-t>Todavía no marcas ninguna sección.</p><a class="bt" href={ruta('contacto')} data-sus-a>Pedir propuesta</a></div>
+    </aside>
+    <div class="arts">
+      {servicios.map((s, i) => (
+        <article id={s.id} class:list={['art', `art-${i % 3}`, { 'art-alta': s.alto }]} data-art={s.id}>
+          <h2>{s.t}</h2>
+          <Foto clip={s.clip} alt={s.alt} pie={s.pie} alto={s.alto} barrido={i === 0} />
+          <div class="art-c">{s.c.map((c) => <p>{c}</p>)}</div>
+          <div class="cuadro"><div><h3>Tú entregas</h3><ul>{s.da.map((x) => <li>{x}</li>)}</ul></div><div><h3>Tú recibes</h3><ul>{s.re.map((x) => <li>{x}</li>)}</ul></div></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Marco>
+<script>
+  import '../scripts/servicios.js';
+</script>

@@ -10,6 +10,7 @@
  * - Si falta el thumbnail o el video, cae a un placeholder sin romperse.
  */
 import type { CollectionEntry } from "astro:content";
+import { normalizar, rubroDe } from "../../lib/rubros";
 
 interface Props {
   id: string;
@@ -19,12 +20,24 @@ interface Props {
 const { id, ficha } = Astro.props;
 const href = `/plantillas/${id}/`;
 const placeholder = "/previews/_placeholder.svg";
+const rubro = rubroDe(ficha);
+const etiquetasEstilo = { simple: "Simple", formal: "Formal", moderno: "Moderno" };
+// Todo el texto en el que busca el buscador del catalogo, ya normalizado.
+const textoBusqueda = normalizar(
+  [ficha.titulo, ficha.descripcion, ficha.categoria, rubro, ficha.inspiradoEn ?? "", ...ficha.tags].join(" "),
+);
 ---
 
 <article
   class="tarjeta"
   data-categoria={ficha.categoria}
   data-tags={ficha.tags.join(" ")}
+  data-rubro={rubro}
+  data-estilo={ficha.estilo ?? ""}
+  data-buscar={textoBusqueda}
+  data-titulo={ficha.titulo}
+  data-orden={ficha.orden}
+  data-nuevo={ficha.nuevo ? "1" : "0"}
   data-preview={ficha.previewVideo ?? ""}
 >
   <a class="tarjeta__link" href={href} target="_blank" rel="noopener">
@@ -32,6 +45,13 @@ const placeholder = "/previews/_placeholder.svg";
       {
         ficha.nuevo && (
           <span class="tarjeta__badge tarjeta__badge--nuevo">Nuevo</span>
+        )
+      }
+      {
+        ficha.estilo && (
+          <span class={`tarjeta__estilo tarjeta__estilo--${ficha.estilo}`}>
+            {etiquetasEstilo[ficha.estilo]}
+          </span>
         )
       }
       <img
@@ -46,6 +66,7 @@ const placeholder = "/previews/_placeholder.svg";
     </div>
 
     <div class="tarjeta__info">
+      <p class="tarjeta__rubro">{rubro}</p>
       <h3>{ficha.titulo}</h3>
       {
         ficha.inspiradoEn && (

@@ -1,0 +1,8 @@
+---
+import { avisos } from '../datos/avisos.js';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="clas" data-clas data-ocupa>
+  <div class="clas-h"><h2>Clasificados</h2><p>Encierra con lapicero los que podrías haber escrito tú.</p><a class="bt" href={ruta('contacto')} data-clas-a><span data-clas-n>Escribir a la redacción</span></a></div>
+  <div class="clas-g">{avisos.map((a) => <button type="button" class={`cl cl-${a.g}`} aria-pressed="false" data-aviso-c={a.id}><b>{a.f}</b> {a.t}<svg viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M60 18C150-4 292 8 292 78 292 150 170 160 96 152 20 144-6 106 12 62 30 20 130 2 214 14" /></svg></button>)}</div>
+</section>

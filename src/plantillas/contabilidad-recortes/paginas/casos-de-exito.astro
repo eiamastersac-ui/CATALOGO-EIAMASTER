@@ -1,0 +1,40 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import { casos } from '../datos/casos.js';
+import { ruta } from '../datos/sitio.js';
+import { tijera } from '../dibujo/papel.js';
+
+export const titulo = 'Casos | Retazo';
+export const descripcion = 'Rasga el papel y mira cómo cambian cuatro situaciones frecuentes: antes y después de ordenar las cuentas.';
+---
+
+<Marco pagina="casos-de-exito">
+  <section class="rasgon" data-herramienta data-rasgon>
+    <div class="ra-h"><Volver /><h1>Rasga el desorden</h1><p>Cuatro situaciones frecuentes, no clientes reales. Elige una y arrastra el borde roto.</p></div>
+    <div class="ra-l" role="group" aria-label="Elegir situación">{casos.map((c, i) => <button type="button" data-caso={i} aria-pressed={i === 0 ? 'true' : 'false'} style={`--corte:${tijera(i + 160, 4)}`}>{c.t}</button>)}</div>
+    <div class="ra-e" data-escena>
+      {casos.map((c, i) => <div class="ra-c" data-c={i} hidden={i !== 0}><div class="ra-b"><Video clip={c.b} /></div><div class="ra-a"><Video clip={c.a} /></div></div>)}
+      <svg class="ra-o" data-orilla aria-hidden="true"><path fill="#fcfcf9" /></svg>
+      <span class="mano ra-1" aria-hidden="true">antes</span><span class="mano ra-2" aria-hidden="true">después</span>
+      <i class="ra-m" data-manija aria-hidden="true"><svg viewBox="0 0 44 24" width="44"><path d="M14 4 5 12l9 8M30 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="4"/></svg></i>
+      <input type="range" min="0" max="100" value="62" data-rango aria-label="Rasgar: izquierda muestra el después, derecha muestra el antes" />
+    </div>
+    <div class="ra-k"><button type="button" data-a="96">Ver el antes</button><button type="button" data-a="4">Ver el después</button></div>
+  </section>
+  <section class="ra-t">
+    {casos.map((c, i) => (
+      <article data-t={i} hidden={i !== 0}>
+        <h2>{c.t}</h2>
+        <div><h3>Cómo llega</h3><ul class="mal">{c.antes.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="ra-q"><h3>Qué hicimos</h3><p>{c.hicimos}</p><a class="boton" href={`${ruta('contacto')}?servicio=${c.servicio}`}>Estoy en algo así</a></div>
+        <div><h3>Cómo queda</h3><ul class="bien">{c.despues.map((x) => <li>{x}</li>)}</ul></div>
+      </article>
+    ))}
+  </section>
+</Marco>
+
+<script>
+  import '../scripts/rasgon.js';
+</script>

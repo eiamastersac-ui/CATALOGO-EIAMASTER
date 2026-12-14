@@ -1,0 +1,22 @@
+---
+ 
+import { media, textos } from '../datos/medios.js';
+
+interface Props {
+  clip: string;
+  foto?: boolean;
+   
+  decorativo?: boolean;
+}
+const { clip, foto = false, decorativo = false } = Astro.props;
+const alt = decorativo ? '' : ((textos as Record<string, string>)[clip] ?? '');
+const [an, al] = clip.startsWith('reel') ? [640, 800] : clip.startsWith('band') ? [1280, 720] : [640, 400];
+---
+
+{
+  foto ? (
+    <img class="medio" src={media(`${clip}-foto.jpg`)} alt={alt} width={an} height={al} loading="lazy" decoding="async" />
+  ) : (
+    <video class="medio" data-video muted loop playsinline preload="none" width={an} height={al} poster={media(`${clip}.jpg`)} src={media(`${clip}.mp4`)} aria-hidden={alt ? undefined : 'true'} aria-label={alt || undefined} />
+  )
+}

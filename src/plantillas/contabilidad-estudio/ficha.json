@@ -1,0 +1,22 @@
+{
+  "titulo": "Contabilidad, estudio con panel del cliente",
+  "categoria": "contabilidad",
+  "descripcion": "Sitio completo para un estudio contable: 18 páginas con menú, seis servicios, equipo, casos y contacto, más un sistema demo donde el cliente ve sus impuestos, planilla y vencimientos.",
+  "thumbnail": "/previews/contabilidad-estudio.jpg",
+  "tags": [
+    "contabilidad",
+    "sunat",
+    "multipagina",
+    "panel"
+  ],
+  "paleta": [
+    "#12332A",
+    "#F6F2EA",
+    "#FF9B6A",
+    "#BDEBD3"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "moderno",
+  "orden": 2
+}

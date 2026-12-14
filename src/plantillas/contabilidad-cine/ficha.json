@@ -1,0 +1,12 @@
+{
+  "titulo": "Corte Final",
+  "categoria": "contabilidad",
+  "descripcion": "Estudio contable sobrio en blanco y negro con un verde vivo: titulares enormes, video que cambia de proporción al bajar, cuenta regresiva de SUNAT y una herramienta para ordenar el cierre del mes.",
+  "thumbnail": "/previews/contabilidad-cine.jpg",
+  "tags": ["contabilidad", "multipágina", "video", "interactivo", "gsap"],
+  "paleta": ["#101010", "#ffffff", "#00a562", "#ededed"],
+  "destacada": false,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 11
+}

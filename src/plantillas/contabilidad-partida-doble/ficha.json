@@ -1,0 +1,22 @@
+{
+  "titulo": "Partida Doble, estudio contable",
+  "categoria": "contabilidad",
+  "descripcion": "Landing interactiva para estudios contables: libro diario que calcula el asiento con tu monto, vencimientos SUNAT 2026 para guardar en el calendario, selector de servicios, cotizador de planes y formulario que recoge lo elegido.",
+  "thumbnail": "/previews/contabilidad-partida-doble.jpg",
+  "tags": [
+    "contabilidad",
+    "sunat",
+    "pymes",
+    "cotizador"
+  ],
+  "paleta": [
+    "#143326",
+    "#E7F1E2",
+    "#C2261B",
+    "#FFFFFF"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 1
+}

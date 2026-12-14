@@ -1,0 +1,19 @@
+---
+ 
+import { casos } from '../datos/casos.js';
+import { media, ruta } from '../datos/sitio.js';
+---
+<section class="comandera" data-ocupa data-visor-t="Pedidos frecuentes">
+  <h2>Pedidos que nos llegan todas las semanas</h2>
+  <div class="riel" aria-hidden="true"></div>
+  <ul data-riel>
+    {casos.slice(0, 4).map((c) => (
+      <li><a class="papel" href={`${ruta('casos-de-exito')}#${c.id}`} data-cuelga>
+        <span class="mono">{c.mesa}</span>
+        <h3>{c.t}</h3>
+        <img class="termica" src={media(`${c.foto}.png`)} alt="" loading="lazy" width="230" height="230" />
+        <span class="ver">Ver cómo se resuelve</span>
+      </a></li>
+    ))}
+  </ul>
+</section>

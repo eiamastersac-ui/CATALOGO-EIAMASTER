@@ -30,6 +30,12 @@ const plantillas = defineCollection({
     destacada: z.boolean().default(false),
     // Muestra la insignia "NUEVO" en la tarjeta del catalogo.
     nuevo: z.boolean().default(false),
+    // Tono visual (opcional). Si falta, la plantilla no aparece en el filtro
+    // de estilo ni muestra la etiqueta en la tarjeta.
+    estilo: z.enum(['simple', 'formal', 'moderno']).optional(),
+    // Rubro del buscador (opcional). Si falta, se deduce de la categoria
+    // con el mapa de src/lib/rubros.ts.
+    rubro: z.string().optional(),
     // Estilo de referencia en el que se basa la plantilla.
     inspiradoEn: z.string().optional(),
     // Menor = aparece antes en la grilla.

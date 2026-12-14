@@ -1,0 +1,53 @@
+---
+ 
+import '../estilos.css';
+import '../estilos/demo.css';
+import PanelCliente from '../componentes/PanelCliente.astro';
+import { marca, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Sistema demo | Contabilidad';
+export const descripcion = 'Prueba el panel que recibe cada cliente del estudio, con datos de ejemplo y sin registro.';
+---
+
+<div class="tpl-contabilidad-estudio">
+  <main class="st-main">
+    <div class="pa" data-state="loading">
+      <div class="pa-loader" aria-live="polite">
+        <div class="pa-logo"><span class="pa-mark"></span><span class="pa-word">{marca.nombre}</span></div>
+        <div class="pa-bar"><i></i></div>
+        <ul class="pa-steps">
+          <li>Conectando con SUNAT y los bancos</li>
+          <li>Cargando automatizaciones</li>
+          <li>Revisando las últimas alertas</li>
+          <li>Preparando el panel</li>
+        </ul>
+      </div>
+
+      <div class="pa-pick">
+        <header class="pa-top">
+          <div class="pa-logo pa-logo-sm"><span class="pa-mark"></span><span>{marca.nombre}</span></div>
+          <span class="pa-chip">Sistema demo</span>
+          <a class="pa-exit" href={ruta()}>Salir de la demo</a>
+        </header>
+        <div class="pa-pick-in">
+          <h1>¿Qué área quieres ver?</h1>
+          <p class="pa-lead">
+            Elige un área y verás el panel que recibe el cliente, con datos de ejemplo de esa área. Podrás cambiarla cuando quieras.
+          </p>
+          <div class="pa-cards"></div>
+          <p class="pa-note">
+            Datos de ejemplo. En el servicio real, nuestro equipo contable configura las automatizaciones y estos números se actualizan solos.
+          </p>
+        </div>
+      </div>
+
+      <div class="pa-app"></div>
+      <div class="pa-zoom" aria-hidden="true"><span></span></div>
+    </div>
+    <PanelCliente />
+  </main>
+</div>
+
+<script>
+  import '../scripts/demo.js';
+</script>

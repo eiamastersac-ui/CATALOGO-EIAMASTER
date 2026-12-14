@@ -1,0 +1,31 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Foto from '../componentes/Foto.astro';
+import { marca } from '../datos/sitio.js';
+
+export const titulo = 'Contacto | El Cierre';
+export const descripcion = 'Cartas a la redacción: cuéntanos tu caso y un contador te responde. Si pones tu RUC, la carta sale con tu próximo vencimiento.';
+---
+<Marco pagina="contacto" aviso={false}>
+  <section class="hoja cartas" data-ocupa>
+    <h1>Cartas a la redacción</h1>
+    <form novalidate data-form>
+      <div class="campo"><label for="nombre">Firma, tu nombre</label><input id="nombre" name="nombre" autocomplete="name" aria-describedby="e-nombre" /><p class="err" id="e-nombre"></p></div>
+      <div class="campo"><label for="medio">Celular o correo</label><input id="medio" name="medio" aria-describedby="e-medio" /><p class="err" id="e-medio"></p></div>
+      <div class="campo"><label for="ruc">RUC, si ya tienes</label><input id="ruc" name="ruc" inputmode="numeric" maxlength="11" aria-describedby="e-ruc" /><p class="err" id="e-ruc" aria-live="polite"></p></div>
+      <div class="campo"><label for="mensaje">Tu carta</label><textarea id="mensaje" name="mensaje" rows="5" aria-describedby="e-mensaje" placeholder="Tengo una cafetería y no sé qué régimen me conviene."></textarea><p class="err" id="e-mensaje"></p></div>
+      <button class="bt" type="submit">Enviar la carta</button>
+      <p class="nota">Formulario de muestra: no envía datos a ningún lugar.</p>
+    </form>
+    <div class="impresa" data-impresa>
+      <div class="imp-c"><p class="folio"><span>Cartas</span><span>6</span></p>
+        <div data-carta><h2 data-l-t>Así se imprimirá tu carta</h2><p class="imp-m" data-l-m>Escribe y mira cómo se compone la columna.</p><p class="imp-f" data-l-f>Tu nombre</p><p class="imp-r" data-l-r hidden></p></div>
+        <svg class="sello" data-sello viewBox="0 0 200 120" aria-hidden="true"><circle cx="60" cy="60" r="46" /><circle cx="60" cy="60" r="32" /><path d="M104 34q12-9 24 0t24 0 24 0 24 0M106 52q12-9 24 0t24 0 24 0 22 0M106 70q12-9 24 0t24 0 24 0 22 0M104 88q12-9 24 0t24 0 24 0 24 0" /><text x="60" y="57" text-anchor="middle" data-s-d>12 dic</text><text x="60" y="76" text-anchor="middle">Lima</text></svg>
+      </div>
+      <div class="imp-l"><Foto clip="facturas" alt="Persona revisa papeles con una laptop al lado" /><address><a href={`mailto:${marca.correo}`}>{marca.correo}</a><span>{marca.direccion}</span><span>{marca.horario}</span></address></div>
+    </div>
+  </section>
+</Marco>
+<script>
+  import '../scripts/contacto.js';
+</script>

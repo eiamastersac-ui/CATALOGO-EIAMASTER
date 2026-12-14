@@ -1,0 +1,20 @@
+---
+ 
+import Volver from './Volver.astro';
+import { marca, menu, ruta } from '../datos/sitio.js';
+interface Props { pagina: string }
+const { pagina } = Astro.props;
+---
+<header class:list={['mancheta', { chica: pagina !== '' }]}>
+  <div class="oreja">{pagina === '' ? <p>{marca.lema}. Cerramos tus libros cada mes y los firmamos.</p> : <Volver />}</div>
+  <a class="nombre" href={ruta()} aria-label={`${marca.nombre}, ir a Inicio`}>{marca.nombre}</a>
+  <div class="oreja der"><p data-hoy>Lima, Perú</p></div>
+</header>
+<div class="tira">
+  <a class="tira-n" href={ruta()} aria-hidden="true" tabindex="-1">{marca.nombre}</a>
+  <a class="tira-i" href={ruta()} aria-current={pagina === '' ? 'page' : undefined}>Inicio</a>
+  <button class="tira-m" type="button" aria-expanded="false" aria-controls="menu">Secciones</button>
+  <nav id="menu" aria-label="Principal">
+    <ol>{menu.map((m, i) => <li><a href={ruta(m.id)} aria-current={m.id === pagina ? 'page' : undefined}><span>{m.t}</span><small>{m.d}</small><i aria-hidden="true">{i + 1}</i></a></li>)}</ol>
+  </nav>
+</div>

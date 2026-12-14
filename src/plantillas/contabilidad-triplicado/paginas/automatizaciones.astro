@@ -1,0 +1,71 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Tapa from '../componentes/Tapa.astro';
+import Franja from '../componentes/Franja.astro';
+import Cierre from '../componentes/Cierre.astro';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Automatizaciones | Triplicado';
+export const descripcion = 'Doce comprobantes de ejemplo que se ordenan por estado, mes o tipo, y lo que revisa siempre una persona.';
+
+const papeles = [
+  ['Papelería Ejemplo', '236.00', 'listo', 'Octubre', 'Compra'],
+  ['Cliente Norte', '4,720.00', 'listo', 'Noviembre', 'Venta'],
+  ['Transporte Ejemplo', '944.00', 'revisar', 'Noviembre', 'Compra'],
+  ['Cliente Sur', '1,180.00', 'listo', 'Octubre', 'Venta'],
+  ['Restaurante Ejemplo', '187.50', 'pedir', 'Noviembre', 'Compra'],
+  ['Cliente Centro', '8,260.00', 'revisar', 'Octubre', 'Venta'],
+  ['Internet Ejemplo', '141.60', 'listo', 'Noviembre', 'Compra'],
+  ['Ferretería Ejemplo', '590.00', 'pedir', 'Octubre', 'Compra'],
+  ['Cliente Este', '2,360.00', 'listo', 'Noviembre', 'Venta'],
+  ['Alquiler Ejemplo', '2,500.00', 'listo', 'Octubre', 'Compra'],
+  ['Cliente Oeste', '3,540.00', 'listo', 'Octubre', 'Venta'],
+  ['Combustible Ejemplo', '320.00', 'revisar', 'Noviembre', 'Compra'],
+];
+const tareas = [
+  ['Comprobantes y SIRE', 'Se descargan y se cruzan con la propuesta de SUNAT.', 'Decide qué aceptar, completar o reemplazar.'],
+  ['Validez de facturas', 'Se consulta el estado de cada comprobante recibido.', 'Pide al proveedor que corrija lo observado.'],
+  ['Conciliación bancaria', 'Se emparejan los movimientos por monto, fecha y referencia.', 'Resuelve los que no tienen pareja.'],
+  ['Vencimientos', 'Se calculan con tu RUC y se envía el aviso.', 'Confirma el monto antes de que lo recibas.'],
+  ['Planilla', 'Se calculan aportes, descuentos y beneficios.', 'Revisa ingresos, ceses y casos especiales.'],
+];
+---
+
+<Marco pagina="automatizaciones">
+  <Tapa lomo="Automatizaciones" titular="La máquina ordena, el contador decide" frase="Doce comprobantes de ejemplo llegaron revueltos. Ordénalos y mira cuáles necesitan de una persona." clip="reel-facturacion" />
+  <section class="sec clasi" data-clasificar>
+    <div class="clasi-b" role="group" aria-label="Ordenar comprobantes">
+      <button class="bt" type="button" data-por="estado">Ordenar por estado</button>
+      <button class="bt bt-linea" type="button" data-por="mes">Por mes</button>
+      <button class="bt bt-linea" type="button" data-por="tipo">Por tipo</button>
+      <button class="bt bt-linea" type="button" data-por="">Revolver</button>
+    </div>
+    <div class="clasi-m">
+      {
+        papeles.map(([n, m, e, mes, tipo], i) => (
+          <div class={`papel papel-${e}`} data-estado={e} data-mes={mes} data-tipo={tipo} data-monto={m.replace(',', '')} style={`--g:${[-5, 3, -2, 6, -4, 2, 5, -3, 4, -6, 2, -1][i]}deg`}>
+            <b>{n}</b>
+            <span class="num">{tipo} S/ {m}</span>
+          </div>
+        ))
+      }
+    </div>
+    <p class="pista" aria-live="polite">Todavía sin ordenar.</p>
+  </section>
+  <Franja piezas={['srv-facturacion', 'reel-planillas', 'srv-tributacion*', 'reel-estados', 'srv-contabilidad', 'reel-impuestos*']} />
+  <section class="quien">
+    <h2>Qué se hace solo y qué no</h2>
+    <div class="quien-t">
+      <table>
+        <thead><tr><th scope="col">Tarea</th><th scope="col">Se hace solo</th><th scope="col">Lo hace el contador</th></tr></thead>
+        <tbody>{tareas.map(([t, a, b]) => <tr><th scope="row">{t}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <a class="bt" href={ruta('app')}>Abrir un archivo de ejemplo</a>
+  </section>
+  <Cierre titular="Trae el mes más desordenado que tengas" />
+</Marco>
+
+<script>
+  import '../scripts/clasificar.js';
+</script>

@@ -1,0 +1,27 @@
+---
+ 
+import { marca, menu, ruta } from '../datos/sitio.js';
+const barras = [...'GRACIASPORTUVISITAVUELTO2026CONSERVEESTEPAPEL'].flatMap((c) => { const n = c.charCodeAt(0); return [(n % 3) + 1, (n % 2) + 1, (n % 4) + 1, ((n >> 2) % 2) + 1]; });
+let x = 0;
+const rects = barras.map((w, i) => { const r = { x, w, on: i % 2 === 0 }; x += w; return r; }).filter((r) => r.on);
+---
+<footer class="pie" data-ocupa>
+  <div class="papel pie-p">
+    <div class="pie-g">
+      <p class="grande">Gracias por tu visita</p>
+      <p>{marca.lema}.</p>
+    </div>
+    <nav aria-label="Pie"><ul>{menu.map((m) => <li><a href={ruta(m.id)}>{m.t}</a></li>)}</ul></nav>
+    <dl>
+      <div><dt>Correo</dt><dd><a href={`mailto:${marca.correo}`}>{marca.correo}</a></dd></div>
+      <div><dt>Local</dt><dd>{marca.direccion}</dd></div>
+      <div><dt>Horario</dt><dd>{marca.horario}</dd></div>
+    </dl>
+    <svg class="barras" viewBox={`0 0 ${x} 40`} preserveAspectRatio="none" aria-hidden="true">{rects.map((r) => <rect x={r.x} y="0" width={r.w} height="40" />)}</svg>
+    <div class="pie-f">
+      <button type="button" data-pausa>Pausar los videos</button>
+      <a href="#top">Subir al inicio de la cinta</a>
+      <p>Plantilla de muestra: nombre, contacto y montos son de ejemplo.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+---
+ 
+import { servicios } from '../datos/servicios.js';
+import { media, ruta } from '../datos/sitio.js';
+---
+
+<div class="st-rows fx-stagger fx-up">
+  {
+    servicios.map((s) => (
+      <div class="st-row">
+        <h3>
+          <a href={ruta(s.id)}>{s.nombre}</a>
+        </h3>
+        <p class="st-row-d">{s.resumen}</p>
+        <figure class="st-row-media">
+          <video muted loop playsinline preload="none" poster={media(`${s.clip}.jpg`)} src={media(`${s.clip}.mp4`)} />
+        </figure>
+      </div>
+    ))
+  }
+</div>

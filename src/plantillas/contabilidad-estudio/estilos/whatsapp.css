@@ -1,0 +1,16 @@
+ 
+:where(.tpl-contabilidad-estudio) .st-wa{position:fixed;right:20px;bottom:20px;z-index:94;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 14px 30px -12px rgba(14,26,22,.6);transition:transform .5s var(--st-spring),background-color .3s}
+:where(.tpl-contabilidad-estudio) .st-wa svg{width:32px;height:32px}
+:where(.tpl-contabilidad-estudio) .st-wa:hover{transform:translateY(-3px) scale(1.06);background:#1FBD5A}
+:where(.tpl-contabilidad-estudio) .st-wa:focus-visible{outline:3px solid var(--st-ink);outline-offset:3px}
+html.st-menu-abierto :where(.tpl-contabilidad-estudio) .st-wa{display:none}
+.tpl-contabilidad-estudio .st-promo{bottom:92px}
+.tpl-contabilidad-estudio .st-promo-card{max-height:calc(100dvh - 112px)}
+ 
+@media (min-width:601px) and (max-width:1560px){.tpl-contabilidad-estudio .au-foot-bottom{padding-right:76px}}
+@media (max-width:600px){
+  :where(.tpl-contabilidad-estudio) .st-wa{right:14px;bottom:14px;width:56px;height:56px}
+  .tpl-contabilidad-estudio .st-promo{bottom:82px}
+  .tpl-contabilidad-estudio .st-promo-card{max-height:calc(100dvh - 96px)}
+}
+@media (prefers-reduced-motion:reduce){:where(.tpl-contabilidad-estudio) .st-wa{transition:none}}

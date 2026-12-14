@@ -1,0 +1,83 @@
+---
+ 
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import Cierre from '../secciones/Cierre.astro';
+
+export const titulo = 'Casos | Cinco Pisos';
+export const descripcion = 'Cuatro situaciones frecuentes en una empresa peruana y los pasos para resolverlas, de la esquela de SUNAT al primer trabajador.';
+const casos = [
+  { c: 'Esquela de SUNAT', t: 'Llegó una esquela por diferencias de IGV', clip: 'papeles', alt: 'Hombre de camisa blanca y corbata rodeado de papeles', a: 'Las ventas declaradas no coinciden con los comprobantes que SUNAT tiene registrados.', p: ['Comparamos lo declarado con el SIRE y el registro de ventas.', 'Separamos errores de digitación, notas de crédito y ventas omitidas.', 'Respondemos con sustento o rectificamos dentro del plazo.'], q: 'La respuesta presentada, su cargo archivado y un control mensual para que no se repita.' },
+  { c: 'Detracciones', t: 'El saldo de detracciones crece y nadie lo usa', clip: 'monedas', alt: 'Manos que cuentan monedas junto a una libreta', a: 'Los clientes depositan cada mes y la empresa paga sus impuestos con otra cuenta.', p: ['Cruzamos cada depósito con su factura.', 'Pagamos los tributos del mes con ese saldo.', 'Si corresponde, pedimos la liberación de lo que sobra.'], q: 'Un saldo conciliado y las fechas en que se puede pedir la liberación.' },
+  { c: 'Préstamo del banco', t: 'El banco pide estados financieros y no existen', clip: 'estados', alt: 'Persona que revisa gráficos junto a una tableta', a: 'La empresa declara todos los meses, pero nunca armó un balance.', p: ['Reconstruimos saldos con bancos, comprobantes e inventario.', 'Corregimos lo que no tiene sustento y dejamos escrito el criterio.', 'Explicamos cada línea antes de la reunión con el banco.'], q: 'Estados firmados por un contador colegiado y libros listos para seguir mes a mes.' },
+  { c: 'Primer trabajador', t: 'El primer trabajador entra el lunes', clip: 'boletas', alt: 'Persona frente a una hoja de cálculo en la pantalla', a: 'La empresa nunca tuvo planilla y no sabe qué presentar ni cuánto cuesta.', p: ['Revisamos si conviene inscribirse en el REMYPE.', 'Preparamos contrato y alta en el T-Registro antes del primer día.', 'Calculamos la primera boleta y programamos el PLAME.'], q: 'Un trabajador registrado desde el primer día y un costo mensual conocido.' },
+];
+const paradas = ['Así llega', 'Paso 1', 'Paso 2', 'Paso 3', 'Así queda'];
+---
+
+<Marco pagina="casos-de-exito">
+  <section class="casos" data-casos data-herramienta>
+    <div class="casos-h"><Volver /><h1>Del problema a la solución</h1><p>Elige un caso y avanza por la línea. Son situaciones frecuentes, no clientes reales.</p></div>
+    <div class="casos-n" role="group" aria-label="Elige un caso">{casos.map((c, i) => <button type="button" data-caso={i} aria-pressed={i ? 'false' : 'true'}>{c.c}</button>)}</div>
+    <div class="linea" data-linea>
+      <i class="bola" data-bola data-circulo aria-hidden="true"></i>
+      <ol>{paradas.map((p, i) => <li><button type="button" data-parada={i} aria-current={i ? undefined : 'step'}><i></i><span>{p}</span></button></li>)}</ol>
+    </div>
+    <div class="casos-l">
+      {casos.map((c, i) => (
+        <article data-detalle={i}>
+          <div class="casos-v"><Video clip={c.clip} alt={c.alt} /></div>
+          <div class="casos-t">
+            <h2>{c.t}</h2>
+            <ol aria-live="polite">
+              <li data-t="0"><h3>Así llega</h3><p>{c.a}</p></li>
+              {c.p.map((p, j) => <li data-t={j + 1}><h3>Paso {j + 1} de 3</h3><p>{p}</p></li>)}
+              <li data-t="4"><h3>Así queda</h3><p>{c.q}</p></li>
+            </ol>
+            <button class="boton" type="button" data-sigue>Ver el paso 1</button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <Cierre titular="¿Tu caso es distinto?" frase="Cuéntalo en dos líneas. Te decimos por dónde empezar y qué documentos buscar." boton="Contar mi caso" />
+</Marco>
+
+<script>
+  import { gsap } from 'gsap';
+  import { $, $$, reduce } from '../scripts/util.js';
+  const raiz = $('[data-casos]'), linea = $('[data-linea]', raiz), bola = $('[data-bola]', raiz);
+  const nombres = $$('[data-caso]', raiz), det = $$('[data-detalle]', raiz), paradas = $$('[data-parada]', raiz);
+  raiz.classList.add('viva');
+  let caso = 0, paso = 0;
+   
+  const talla = [0.34, 0.5, 0.66, 0.82, 1];
+  const mover = (d: number) => {
+    const l = linea.getBoundingClientRect(), p = $('i', paradas[paso]).getBoundingClientRect();
+    gsap.to(bola, { x: p.left - l.left + p.width / 2, y: p.top - l.top + p.height / 2, xPercent: -50, yPercent: -50, scale: talla[paso], duration: reduce ? 0 : d, ease: 'power3.inOut', overwrite: true });
+  };
+  const ver = (d = 0.8) => {
+    nombres.forEach((b, i) => b.setAttribute('aria-pressed', String(i === caso)));
+    det.forEach((a, i) => { a.hidden = i !== caso; a.toggleAttribute('data-apagado', i !== caso); });
+    paradas.forEach((b, i) => { if (i === paso) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('hecha', i < paso); });
+    const a = det[caso];
+    $$('[data-t]', a).forEach((l) => { l.hidden = +l.dataset.t !== paso; });
+    $('[data-sigue]', a).textContent = ['Ver el paso 1', 'Ver el paso 2', 'Ver el paso 3', 'Ver cómo queda', 'Ver el siguiente caso'][paso];
+    $('.casos-v', a).style.setProperty('--r', `${[30, 36, 42, 49, 71][paso]}%`);
+    mover(d);
+    if (d && !reduce) gsap.from($(`[data-t="${paso}"]`, a).children, { x: 40, opacity: 0, duration: 0.5, stagger: 0.06, delay: 0.15, ease: 'power3.out', clearProps: 'all' });
+    document.dispatchEvent(new Event('pe-videos'));
+  };
+  nombres.forEach((b, i) => b.addEventListener('click', () => { caso = i; paso = 0; ver(); }));
+  paradas.forEach((b, i) => b.addEventListener('click', () => { paso = i; ver(); }));
+  $$('[data-sigue]', raiz).forEach((b) => b.addEventListener('click', () => {
+    const cambia = paso === 4;
+    if (cambia) { caso = (caso + 1) % det.length; paso = 0; } else paso += 1;
+    ver();
+    if (cambia) $('[data-sigue]', det[caso]).focus({ preventScroll: true });
+  }));
+  addEventListener('resize', () => mover(0));
+  document.fonts?.ready.then(() => mover(0));
+  ver(0);
+</script>

@@ -1,0 +1,18 @@
+---
+ 
+import { marca, menu, ruta } from '../datos/sitio.js';
+import { servicios } from '../datos/servicios.js';
+---
+
+<footer class="pie">
+  <div class="pie-d">
+    <div><h2>Estudio</h2><p>{marca.direccion}<br />{marca.horario}</p><a href={`mailto:${marca.correo}`}>{marca.correo}</a><a href={`https://wa.me/${marca.whatsapp}`} target="_blank" rel="noopener">WhatsApp +51 999 000 000</a></div>
+    <nav aria-label="Páginas"><h2>Páginas</h2>{menu.map((m) => <a href={ruta(m.id)}>{m.t}</a>)}</nav>
+    <nav aria-label="Servicios"><h2>Servicios</h2>{servicios.map((s) => <a href={`${ruta('servicios')}#${s.id}`}>{s.nombre}</a>)}</nav>
+  </div>
+  <p class="pie-m" aria-hidden="true">{marca.nombre}</p>
+  <div class="pie-f">
+    <p>Sitio de muestra: el nombre, los datos de contacto y las personas de las fotos son de ejemplo.</p>
+    <button type="button" data-pausa>Pausar los videos</button><a href="#top">Volver arriba</a>
+  </div>
+</footer>

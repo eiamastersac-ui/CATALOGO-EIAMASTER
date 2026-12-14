@@ -1,0 +1,64 @@
+---
+ 
+import Medio from '../componentes/Medio.astro';
+import { media, ruta, marca } from '../datos/sitio.js';
+const lineas = [
+  { a: 'Boleta o factura', b: 'F001-00042', clip: 'teclado', t: 'Serie y número', d: 'Comprobamos que el comprobante exista ante SUNAT antes de registrarlo. Uno no válido te quita el crédito fiscal.', s: 'Facturación electrónica' },
+  { a: 'Operación gravada', b: '1,200.00', clip: 'cuaderno', t: 'Tu venta de verdad', d: 'Este es tu ingreso. Va al registro de ventas del SIRE y sobre él se calcula tu renta del mes.', s: 'Contabilidad mensual' },
+  { a: 'IGV 18 %', b: '216.00', clip: 'teclas', t: 'Plata que está de paso', d: 'Lo cobras tú, pero se declara cada mes. Primero restamos el IGV de tus compras y luego te decimos cuánto separar.', s: 'Impuestos y SUNAT' },
+  { a: 'Detracción 12 %', b: '170.00', clip: 'frasco', t: 'Va a tu cuenta del Banco de la Nación', d: 'En servicios afectos y montos de más de S/ 700, tu cliente deposita una parte allí. La cruzamos con su factura para que puedas usarla.', s: 'Contabilidad mensual' },
+  { a: 'Te atendió', b: 'Rosa, caja 1', clip: 'pantalla', t: 'Rosa también está en las cuentas', d: 'Boleta de pago, EsSalud, pensión, CTS y gratificaciones. Todo sale del PLAME que presentamos cada mes.', s: 'Planillas' },
+];
+---
+<section class="salida" data-visor-t="Inicio">
+  <div class="cinta-a papel" data-vel="-60" aria-hidden="true">
+    <img class="termica" src={media('t-calculadora.png')} alt="" width="230" height="288" />
+    <p class="mono">Caja 01<br /><span data-ahora>Abierta</span></p>
+    <p class="renglon"><span>Efectivo</span><span>840.50</span></p>
+    <p class="renglon"><span>Tarjeta</span><span>1,212.00</span></p>
+    <p class="renglon"><span>Billetera</span><span>436.00</span></p>
+    <hr class="corte" />
+    <p class="renglon"><span>Ventas</span><span>2,488.50</span></p>
+    <p class="renglon"><span>IGV</span><span>379.60</span></p>
+    <img class="termica" src={media('t-monedas.png')} alt="" width="230" height="216" />
+  </div>
+
+  <div class="cinta-m papel" data-cinta>
+    <div class="cabeza">
+      <p class="sello"><b>{marca.nombre}</b><span>Estudio contable en Lima</span></p>
+      <h1>Cada venta deja un papel. Nosotros lo llevamos a SUNAT.</h1>
+      <p class="bajada">Contabilidad, impuestos y planillas para bodegas, restaurantes, talleres y todo negocio que cobra a diario.</p>
+      <div class="teclas-h">
+        <a class="tecla roja grande-t" href={ruta('caja')}>Probar la caja con IGV</a>
+        <a class="tecla grande-t" href="#rollo">Armar mi pedido</a>
+      </div>
+    </div>
+    <hr class="corte" />
+    <div class="lector" data-lector data-ocupa data-visor-t="Lee tu ticket">
+      <h2>Toca una línea y mira qué hacemos con ella</h2>
+      <p class="mono">Ferretería de muestra S.A.C.<br />Servicio de instalación</p>
+      <div class="lineas" role="group" aria-label="Líneas del ticket">
+        {lineas.map((l, i) => (
+          <button type="button" class="renglon" data-linea={i} aria-pressed={i === 2 ? 'true' : 'false'}><span>{l.a}</span><span>{l.b}</span></button>
+        ))}
+        <p class="renglon total"><span>Total</span><span>S/ 1,416.00</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cinta-c papel" data-vel="-150">
+    <Medio clip="monedas" alt="Manos contando monedas junto a una libreta" ancho={480} alto={600} />
+    <div><p class="mono">Su vuelto</p><p class="grande">S/ 8.50</p><p>Damos las cuentas como se da el vuelto: completas y en la mano.</p></div>
+  </div>
+
+  <div class="explica papel" data-explica aria-live="polite">
+    {lineas.map((l, i) => (
+      <article data-nota={i} hidden={i !== 2}>
+        <div class="explica-m"><Medio clip={l.clip} /></div>
+        <h3>{l.t}</h3>
+        <p>{l.d}</p>
+        <a href={ruta('servicios')}>{l.s}</a>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+ 
+import '../estilos/whatsapp.css';
+import { servicios } from '../datos/servicios.js';
+import { marca } from '../datos/sitio.js';
+
+const servicio = servicios.find((s) => Astro.url.pathname.includes(`/${s.id}`));
+const mensaje = servicio
+  ? `Hola, quiero información sobre ${servicio.nombre}.`
+  : 'Hola, tengo una consulta contable.';
+const enlace = `https://wa.me/${marca.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+---
+
+<a class="st-wa" href={enlace} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp (se abre en otra pestaña)" data-tip="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.2c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.7l-.5.6c-.1.1-.2.3 0 .5.4.7 1 1.4 1.7 1.9.3.2.6.4.9.5.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .5-.2 1.2-.7 1.5-.5.4-1.2.6-2 .4-1-.3-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2.1-3-.3-.9-.1-1.7.3-2.2z" fill="currentColor"/></svg>
+</a>

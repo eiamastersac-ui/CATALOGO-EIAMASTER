@@ -1,0 +1,15 @@
+---
+ 
+import { ruta } from '../datos/sitio.js';
+---
+
+<aside class="aviso" data-aviso hidden aria-labelledby="pe-aviso-t">
+  <button class="aviso-x" type="button" aria-label="Cerrar el aviso"><svg viewBox="0 0 16 16" width="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button>
+  <h2 id="pe-aviso-t" data-fecha></h2>
+  <p data-que></p>
+  <a href={ruta('arma-tu-equipo')}>Calcular cuánto es</a>
+</aside>
+
+<script>
+  import '../scripts/aviso.js';
+</script>

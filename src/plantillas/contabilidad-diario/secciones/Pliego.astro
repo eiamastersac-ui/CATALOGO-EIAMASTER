@@ -1,0 +1,29 @@
+---
+ 
+import Foto from '../componentes/Foto.astro';
+import Grafico from '../componentes/Grafico.astro';
+import { pliegos } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="pliego" data-pliego data-ocupa aria-labelledby="pliego-t">
+  <div class="pliego-h">
+    <h2 id="pliego-t">Hojea lo que hacemos por ti</h2>
+    <div class="pliego-n" role="group" aria-label="Pliegos">{pliegos.map((p, i) => <button type="button" data-a={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.n}</button>)}</div>
+    <div class="pliego-f"><button type="button" data-mueve="-1" aria-label="Página anterior"><svg viewBox="0 0 20 20" width="22" aria-hidden="true"><path d="M13 2 5 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" /></svg></button><button type="button" data-mueve="1" aria-label="Página siguiente"><svg viewBox="0 0 20 20" width="22" aria-hidden="true"><path d="m7 2 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" /></svg></button></div>
+  </div>
+  <div class="libro" data-libro>
+    {pliegos.map((p, i) => (
+      <article class="doble" data-doble={i}>
+        <div class="pag izq" data-izq><p class="folio"><span>{i * 2 + 2}</span><span>El Cierre</span></p><Foto clip={p.clip} alt={p.alt} pie={p.pie} alto={p.alto} barrido={i === 0} /></div>
+        <div class="pag der" data-der>
+          <p class="folio"><span>{p.n}</span><span>{i * 2 + 3}</span></p>
+          <div class="pag-m"><Foto clip={p.clip} alt={p.alt} barrido={i === 0} /></div>
+          <h3>{p.t}</h3>
+          <div class="cols">{p.c.slice(0, 2).map((c) => <p>{c}</p>)}</div>
+          <Grafico de={p.id} />
+          <a class="bt" href={`${ruta('servicios')}#${p.id}`}>Leer la sección completa</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

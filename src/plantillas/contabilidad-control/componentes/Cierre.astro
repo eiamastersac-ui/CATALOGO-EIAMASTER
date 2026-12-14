@@ -1,0 +1,13 @@
+---
+ 
+import Persona from './Persona.astro';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="cierre" data-cierre>
+  <h2><span class="c1" data-desliza="-9">¿Vas con</span> <span class="c2" data-desliza="9">atraso?</span></h2>
+  <Persona clip="senor" ancho={858} alto={470} />
+  <div class="cierre-t">
+    <p>Empezamos por los periodos más antiguos y te decimos por escrito qué falta, qué multas podrían aplicar y en qué orden se arregla.</p>
+    <a class="bt" href={ruta('contacto')}>Contar mi caso</a>
+  </div>
+</section>

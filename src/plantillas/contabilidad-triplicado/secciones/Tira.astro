@@ -1,0 +1,71 @@
+---
+ 
+import Medio from '../componentes/Medio.astro';
+import { ruta } from '../datos/sitio.js';
+
+const escenas = [
+  ['reel-libros', 'Buscar el sustento', 'contabilidad-mensual', 'naranja'],
+  ['srv-facturacion', 'Revisar las facturas', 'facturacion-electronica', 'celeste'],
+  ['reel-impuestos', 'Calcular el impuesto', 'asesoria-tributaria', 'amarillo'],
+  ['reel-planillas', 'Preparar la planilla', 'planillas', 'menta'],
+  ['srv-estados', 'Leer los resultados', 'estados-financieros', 'lima'],
+  ['reel-tesoreria', 'Ordenar la caja', 'automatizaciones', 'rosa'],
+  ['srv-constitucion', 'Crear una empresa', 'constitucion-de-empresas', 'naranja'],
+  ['reel-renta', 'Cerrar el mes', 'metodologia', 'celeste'],
+  ['srv-planillas', 'Ponernos de acuerdo', 'equipo', 'amarillo'],
+];
+---
+
+<section class="tira" data-tira>
+  <div class="tira-t">
+    <h2>Así se ve el trabajo por dentro</h2>
+    <div>
+      <button type="button" data-ir="-1" aria-label="Escenas anteriores"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.500" aria-hidden="true"><path d="M8 1 1 8l7 7M1 8h18"></path></svg></button>
+      <button type="button" data-ir="1" aria-label="Escenas siguientes"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.500" aria-hidden="true"><path d="m12 1 7 7-7 7M19 8H1"></path></svg></button>
+    </div>
+  </div>
+  <ul>
+    {
+      escenas.map(([clip, t, id, color]) => (
+        <li data-color={color} class={clip.startsWith('reel') ? 'alta' : ''}>
+          <a href={ruta(id)} draggable="false">
+            <Medio clip={clip} decorativo />
+            <span>{t}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import { $ } from '../scripts/util.js';
+  const raiz = $('[data-tira]');
+  const ul = raiz.querySelector('ul') as HTMLElement;
+  const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  raiz.addEventListener('click', (e: Event) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-ir]');
+    if (b) ul.scrollBy({ left: +b.dataset.ir! * ul.clientWidth * 0.7, behavior: suave });
+  });
+  const botones = [...raiz.querySelectorAll('[data-ir]')] as HTMLButtonElement[];
+  const medir = () => {
+    botones[0].disabled = ul.scrollLeft < 8;
+    botones[1].disabled = ul.scrollLeft > ul.scrollWidth - ul.clientWidth - 8;
+  };
+  ul.addEventListener('scroll', medir, { passive: true });
+  medir();
+   
+  let x = 0, inicio = 0, movido = false;
+  ul.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button) return;
+    x = e.clientX; inicio = ul.scrollLeft; movido = false;
+    const mover = (m: PointerEvent) => {
+      if (Math.abs(m.clientX - x) > 6) { movido = true; ul.classList.add('arrastra'); }
+      if (movido) ul.scrollLeft = inicio - (m.clientX - x);
+    };
+    addEventListener('pointermove', mover);
+    addEventListener('pointerup', () => { removeEventListener('pointermove', mover); ul.classList.remove('arrastra'); }, { once: true });
+  });
+  ul.addEventListener('dragstart', (e) => e.preventDefault());
+  ul.addEventListener('click', (e) => { if (movido) { e.preventDefault(); movido = false; } });
+</script>

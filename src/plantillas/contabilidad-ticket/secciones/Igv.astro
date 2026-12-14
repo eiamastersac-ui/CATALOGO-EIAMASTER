@@ -1,0 +1,30 @@
+---
+ 
+import { ruta } from '../datos/sitio.js';
+const teclas = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '00', '0', '.'];
+---
+<section class="igv" data-igv data-ocupa data-visor-t="Calcula el IGV">
+  <div class="igv-t">
+    <h2>Escribe un precio y separa el IGV</h2>
+    <p>Usa las teclas o tu teclado. Tasa general de 18 %.</p>
+    <div class="modo" role="group" aria-label="Cómo está el precio">
+      <button class="tecla grande-t" type="button" data-modo="con" aria-pressed="true">El precio ya lo incluye</button>
+      <button class="tecla grande-t" type="button" data-modo="sin" aria-pressed="false">Falta sumarlo</button>
+    </div>
+    <div class="reparto" aria-hidden="true"><div data-barra-base><span>Para tu negocio</span></div><div data-barra-igv><span>IGV</span></div></div>
+    <dl aria-live="polite">
+      <div><dt>Valor de venta</dt><dd data-r="base"></dd></div>
+      <div class="r-igv"><dt>IGV que separas</dt><dd data-r="igv"></dd></div>
+      <div><dt>Precio al cliente</dt><dd data-r="total"></dd></div>
+    </dl>
+    <a class="enlace" href={ruta('caja')} data-a-caja>Pasar este monto a la caja y sacar el ticket</a>
+  </div>
+  <div class="maquina">
+    <label class="pantalla-g"><span>Precio en soles</span><input data-monto inputmode="decimal" autocomplete="off" value="118.00" maxlength="11" /></label>
+    <div class="teclas-g">
+      {teclas.map((t) => <button class="tecla" type="button" data-t={t}>{t}</button>)}
+      <button class="tecla gris" type="button" data-t="borra" aria-label="Borrar el último número">Borrar</button>
+      <button class="tecla roja" type="button" data-t="cero">Nueva cuenta</button>
+    </div>
+  </div>
+</section>

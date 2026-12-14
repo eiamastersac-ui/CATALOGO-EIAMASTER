@@ -151,3 +151,45 @@
     transition: none;
   }
 }
+
+/* Rubro arriba del titulo de la tarjeta */
+.tarjeta__rubro {
+  margin: 0;
+  font-size: 0.72rem !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--portal-accent) !important;
+}
+
+/* Etiqueta de estilo (solo fichas que lo declaran) */
+.tarjeta__estilo {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+}
+.tarjeta__estilo--simple { background: #ffffff; color: #16181d; }
+.tarjeta__estilo--formal {
+  background: #16181d;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.tarjeta__estilo--moderno { background: #ff9b6a; color: #16181d; }
+
+.catalogo-vacio__btn {
+  display: block;
+  margin: 1rem auto 0;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--portal-accent);
+  background: transparent;
+  color: var(--portal-accent);
+}

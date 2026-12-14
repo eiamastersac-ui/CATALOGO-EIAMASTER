@@ -1,0 +1,49 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Foto from '../componentes/Foto.astro';
+import { columnas, filas } from '../datos/prueba.js';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Nosotros | El Cierre';
+export const descripcion = 'Nada sale sin corrección. Prueba a encontrar los cuatro errores que un contador revisor marcaría antes del cierre.';
+---
+<Marco pagina="nosotros">
+  <section class="hoja nos" data-prueba data-ocupa>
+    <div class="nos-t"><h1>Nada sale sin pasar por corrección</h1><p>Este registro tiene <b>cuatro errores</b>. Toca la casilla que no cuadra, como haría nuestro revisor.</p></div>
+    <div class="prueba">
+      <div class="prueba-t" role="group" aria-label="Registro de compras de noviembre, prueba de muestra">
+        <div class="pr pr-h">{columnas.map((c) => <span>{c}</span>)}</div>
+        {filas.map((f, i) => <div class="pr">{f.c.map((c, k) => <button type="button" data-c={`${i}-${k}`} data-mal={f.mal === k ? '' : undefined} data-si={f.mal === k ? f.si : undefined} data-por={f.mal === k ? f.por : undefined} aria-label={`${columnas[k]}: ${c}`}><small aria-hidden="true">{columnas[k]}</small><span>{c}</span></button>)}</div>)}
+      </div>
+      <div class="prueba-n">
+        <p class="cuenta"><b data-n>0</b> de 4 errores</p>
+        <p class="prueba-d" data-dice aria-live="polite">Empieza por cualquier fila. Las correcciones aparecen en rojo, como en una prueba de imprenta.</p>
+        <button class="bt claro" type="button" data-ver>Mostrar los que faltan</button>
+      </div>
+    </div>
+  </section>
+  <section class="hoja mesa">
+    <Foto clip="redaccion" alt="Cuatro personas conversan alrededor de una mesa de trabajo" pie="La mesa de cierre, donde un mes se discute antes de declararse." />
+    <div class="mesa-t">
+      <h2>Tres firmas antes de SUNAT</h2>
+      <dl>
+        <div><dt>Redacta</dt><dd><b>Asistente contable.</b> Registra cada comprobante y anota lo que no tiene sustento.</dd></div>
+        <div><dt>Corrige</dt><dd><b>Contador a cargo.</b> Compara el registro contra bancos y SIRE. Devuelve lo que no cuadra.</dd></div>
+        <div><dt>Firma</dt><dd><b>Contador público colegiado.</b> Responde por el documento con su nombre y colegiatura.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="hoja estilo">
+    <h2>Manual de estilo de la casa</h2>
+    <div class="estilo-c">
+      <p><b>El monto se avisa antes.</b> Sabes cuánto vas a pagar varios días antes de la fecha, con el detalle de dónde sale.</p>
+      <p><b>No pedimos tu Clave SOL principal.</b> Trabajamos con un usuario secundario que puedes retirar cuando quieras.</p>
+      <p><b>No se inventan gastos.</b> Si no hay comprobante, no entra al registro. Buscamos otra salida dentro de la norma.</p>
+      <p><b>El alcance se escribe.</b> Qué hacemos, qué entregas tú y qué cuesta aparte queda en una propuesta firmada.</p>
+    </div>
+    <a class="bt" href={ruta('contacto')}>Escribir a la redacción</a>
+  </section>
+</Marco>
+<script>
+  import '../scripts/nosotros.js';
+</script>

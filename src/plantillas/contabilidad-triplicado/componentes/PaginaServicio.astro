@@ -1,0 +1,57 @@
+---
+ 
+import Marco from './Marco.astro';
+import Tapa from './Tapa.astro';
+import Medio from './Medio.astro';
+import Cierre from './Cierre.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const s = servicios.find((x) => x.id === id);
+if (!s) throw new Error(`No existe el servicio ${id} en datos/servicios.js`);
+---
+
+<Marco pagina={id}>
+  <Tapa lomo={s.nombre} titular={s.titular} frase={s.frase} clip={s.clips[0]} pagina={id} />
+
+  <section class="mesa">
+    <div class="mesa-in"><slot /></div>
+  </section>
+
+  <section class="sec encargo">
+    <h2>Qué hacemos cada vez</h2>
+    <dl>
+      {s.incluye.map((i) => <div><dt>{i.t}</dt><dd>{i.d}</dd></div>)}
+    </dl>
+    <aside>
+      <Medio clip={s.clips[2]} foto />
+      <h3>Lo que queda en tus manos</h3>
+      <ul>{s.entregables.map((e) => <li>{e}</li>)}</ul>
+    </aside>
+  </section>
+
+  <section class="pasos">
+    <ol>
+      {s.pasos.map((p, i) => <li><span class="num" aria-hidden="true">{i + 1}</span><h3>{p.t}</h3><p>{p.d}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="sec dudas">
+    <div class="dudas-t">
+      <h2>Antes de que lo preguntes</h2>
+      <div class="foto alta"><Medio clip={s.clips[1]} /></div>
+    </div>
+    <div>
+      {s.dudas.map((q, i) => <details open={i === 0}><summary>{q.t}</summary><p>{q.d}</p></details>)}
+    </div>
+  </section>
+
+  <nav class="separa" aria-label="Otros servicios">
+    {servicios.map((x) => <a href={ruta(x.id)} aria-current={x.id === id ? 'page' : undefined}>{x.nombre}</a>)}
+  </nav>
+  <Cierre />
+</Marco>

@@ -1,0 +1,17 @@
+---
+ 
+import { marca, menu, ruta } from '../datos/sitio.js';
+---
+<footer class="pie" data-ocupa>
+  <div class="pie-in">
+    <div class="tope" aria-hidden="true"><i data-via data-via-x="pie"></i><svg viewBox="0 0 90 56" width="90"><path d="M0 8h90v18H0z" fill="#d0202a" /><path d="M10 8h14l-8 18H2zM42 8h14l-8 18H34zM74 8h14l-8 18H66z" fill="#fff" /><path d="M16 26v28M74 26v28" stroke="#9aa1a9" stroke-width="8" /></svg></div>
+    <p class="pie-t">Fin de la línea. Elige tu salida.</p>
+    <nav aria-label="Pie"><ul>{menu.map((m, i) => <li><a href={ruta(m.id)}><b>{i + 1}</b>{m.t}</a></li>)}</ul></nav>
+    <dl>
+      <div><dt>Escríbenos</dt><dd><a href={`mailto:${marca.correo}`}>{marca.correo}</a></dd></div>
+      <div><dt>Visítanos</dt><dd>{marca.direccion}</dd></div>
+      <div><dt>Horario</dt><dd>{marca.horario}</dd></div>
+    </dl>
+    <div class="pie-f"><button type="button" data-pausa>Pausar los videos</button><a href="#top">Volver arriba</a><p>Plantilla de muestra: nombre, contacto y plazos son de ejemplo.</p></div>
+  </div>
+</footer>

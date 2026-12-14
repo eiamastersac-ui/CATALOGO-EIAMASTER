@@ -1,0 +1,59 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Volver from '../componentes/Volver.astro';
+import { media, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Nosotros | Vuelto';
+export const descripcion = 'Quién cuenta, quién revisa y quién firma tus números. Incluye un arqueo de caja para probar.';
+
+const quien = [
+  { v: 'Cuenta', r: 'Asistente contable', d: 'Registra cada comprobante, cruza los bancos y anota lo que no cuadra.', f: 't-cuentas', h: 300 },
+  { v: 'Vuelve a contar', r: 'Contador a cargo', d: 'Compara los registros contra el sustento y devuelve lo que no cierra.', f: 't-calculadora', h: 288 },
+  { v: 'Firma', r: 'Contador público colegiado', d: 'Responde por el documento con su nombre y su número de colegiatura.', f: 't-acuerdo', h: 184 },
+];
+const billetes = [200, 100, 50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1];
+const si = ['Avisarte con días de anticipación cuánto vas a pagar.', 'Guardar el sustento de cada cifra que declaramos.', 'Poner por escrito qué incluye el servicio y qué va aparte.', 'Devolverte tus archivos completos si cambias de contador.'];
+const no = ['Comprar facturas o registrar gastos que no existieron.', 'Presentar una declaración que no hayas visto.', 'Pedirte la Clave SOL principal. Usamos un usuario secundario.', 'Prometer que SUNAT nunca te va a revisar.'];
+---
+<Marco pagina="nosotros">
+  <section class="nos">
+    <div class="nos-t"><Volver /><h1>Tus números se cuentan tres veces</h1><p>En una caja, el que cobra no es el que cuadra. En el estudio trabajamos igual: son tres personas distintas.</p></div>
+    <ol class="tres">
+      {quien.map((q, i) => (
+        <li class="papel" data-sale style={`--i:${i}`}>
+          <img class="termica" src={media(`${q.f}.png`)} alt="" width="300" height={q.h} />
+          <h2>{q.v}</h2><p class="mono">{q.r}</p><p>{q.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="arqueo" data-arqueo data-ocupa data-visor-t="Arqueo de caja">
+    <div class="arq-t">
+      <h2>Haz tu arqueo ahora mismo</h2>
+      <p>Pon cuánto debería haber y cuenta lo que hay. Suma con los botones; la caja te dice si cuadra.</p>
+      <label class="campo-g"><span>Según tus ventas en efectivo, debería haber S/</span><input data-debe inputmode="decimal" value="486.50" maxlength="10" /></label>
+      <div class="arq-r" aria-live="polite"><p class="mono">Contado</p><p class="grande" data-contado>S/ 0.00</p><p class="arq-d" data-dif></p></div>
+      <div class="teclas-h"><button class="tecla" type="button" data-ejemplo>Llenar con un ejemplo</button><button class="tecla gris" type="button" data-vaciar>Empezar de cero</button></div>
+    </div>
+    <ul class="gaveta">
+      {billetes.map((b) => (
+        <li class={b >= 10 ? 'billete' : 'moneda'} data-valor={b}>
+          <button type="button" data-mas aria-label={`Sumar uno de ${b} soles`}><b>{b >= 1 ? b : `${b * 100}`}</b><small>{b >= 10 ? 'soles' : b >= 1 ? (b === 1 ? 'sol' : 'soles') : 'cént.'}</small></button>
+          <div><button type="button" data-menos aria-label={`Quitar uno de ${b} soles`}>−</button><output>0</output></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="trato">
+    <div class="papel vale"><h2>Esto va en el contrato</h2><ol>{si.map((t) => <li>{t}</li>)}</ol><p class="mono">Válido para todos los clientes</p></div>
+    <div class="trato-v"><Medio clip="cuaderno" alt="Persona que anota en un cuaderno junto a una calculadora" /></div>
+    <div class="papel anulado"><h2>Esto no lo hacemos</h2><ol>{no.map((t) => <li>{t}</li>)}</ol><svg viewBox="0 0 300 90" aria-hidden="true"><rect x="4" y="4" width="292" height="82" fill="none" stroke="currentColor" stroke-width="7" /><text x="150" y="63" text-anchor="middle" font-size="54" textLength="250" lengthAdjust="spacingAndGlyphs">ANULADO</text></svg></div>
+  </section>
+  <section class="paso-caja"><div class="paso-v"><Medio clip="monedas" ancho={480} alto={600} /></div><h2>¿Tu caja nunca cuadra a la primera?</h2><p>Trae el arqueo de una semana. Buscamos contigo dónde se pierde la diferencia.</p><a class="tecla roja grande-t" href={ruta('contacto')}>Pedir una revisión</a></section>
+</Marco>
+<script>
+  import '../scripts/arqueo.js';
+</script>

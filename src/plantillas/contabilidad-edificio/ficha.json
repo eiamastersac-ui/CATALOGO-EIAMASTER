@@ -1,0 +1,12 @@
+{
+  "titulo": "Cinco Pisos",
+  "categoria": "contabilidad",
+  "descripcion": "Estudio contable en blanco, negro y un círculo amarillo que recorre la página: sostiene el retrato, se abre como ventana de video en cinco niveles y en el simulador reparte el costo de la planilla.",
+  "thumbnail": "/previews/contabilidad-edificio.jpg",
+  "tags": ["contabilidad", "multipágina", "interactivo", "video", "gsap"],
+  "paleta": ["#ffffff", "#0a0a0a", "#ffd000", "#8c8c8c"],
+  "destacada": false,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 10
+}

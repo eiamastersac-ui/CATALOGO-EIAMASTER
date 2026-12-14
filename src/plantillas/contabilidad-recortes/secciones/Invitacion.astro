@@ -1,0 +1,13 @@
+---
+ 
+import { gastos } from '../datos/gastos.js';
+import { dibujos } from '../dibujo/gastos.js';
+import { ruta } from '../datos/sitio.js';
+import { tijera } from '../dibujo/papel.js';
+const pos = [[3, 8, -9], [17, 36, 7], [4, 66, 5], [74, 6, 8], [85, 38, -8], [73, 67, -5], [48, 77, 6], [39, 2, 4]];
+---
+
+<section class="invita" data-grupo>
+  {gastos.slice(0, 8).map((g, i) => <div class="pz inv-p" data-pega style={`left:${pos[i][0]}%;top:${pos[i][1]}%;rotate:${pos[i][2]}deg`}><div class="gasto-m" data-mueve style={`clip-path:${tijera(i + 70, 4)}`}><svg viewBox="0 0 120 84" aria-hidden="true" set:html={dibujos[g.id as keyof typeof dibujos]} /><b>{g.t}</b><span>S/ {g.m.toLocaleString('es-PE')}</span></div></div>)}
+  <div class="inv-t"><h2>¿Cuáles de estos papeles te sirven?</h2><p>Pégalos en la pizarra. Te dice cuáles sustentan gasto, cuáles dan crédito fiscal y por qué.</p><a class="boton" href={ruta('pizarra-de-gastos')}>Abrir la pizarra</a></div>
+</section>

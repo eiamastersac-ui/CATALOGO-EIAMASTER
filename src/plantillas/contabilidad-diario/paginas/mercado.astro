@@ -1,0 +1,43 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Foto from '../componentes/Foto.astro';
+import Digitos from '../componentes/Digitos.astro';
+import { GRUPOS, MESL, SUNAT } from '../datos/sunat.js';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Mercado | El Cierre';
+export const descripcion = 'Calendario de vencimientos de SUNAT según el último dígito de tu RUC. Publica tu fecha en la portada o guárdala en tu calendario.';
+---
+<Marco pagina="mercado" aviso={false}>
+  <section class="hoja mer" data-mercado data-ocupa>
+    <h1>Tus fechas, al cierre de hoy</h1>
+    <Digitos pregunta="Tu RUC termina en" />
+    <div class="mer-g">
+      <div class="plana">
+        <p class="plana-n">El Cierre</p>
+        <p class="plana-t" data-plana-t>Elige tu dígito y aquí sale tu titular</p>
+        <Foto clip="calculo" alt="Manos usan una calculadora sobre un escritorio" barrido={false} />
+        <p class="plana-b" data-plana-b aria-live="polite">La portada de este sitio cambiará con tu fecha.</p>
+      </div>
+      <div class="mer-c">
+        <div class="meses" data-meses></div>
+        <ul class="proximas" data-proximas></ul>
+        <div class="bts"><a class="bt" href={ruta()} data-publicar>Publicar en la portada</a><button class="bt claro" type="button" data-ics>Guardar en mi calendario</button></div>
+        <p class="nota" data-ics-n role="status"></p>
+      </div>
+    </div>
+  </section>
+  <section class="hoja tabla-s">
+    <div class="tabla-t"><h2>Cotización del año</h2><p>Día en que vence cada periodo de 2026, por último dígito del RUC. Lo tachado ya pasó.</p></div>
+    <div class="tabla-c" tabindex="0" role="region" aria-label="Cronograma 2026, se puede deslizar">
+      <table data-tabla>
+        <thead><tr><th scope="col">Periodo</th>{GRUPOS.map((g, i) => <th scope="col" data-g={i}>{i === 6 ? 'Buenos contrib.' : g}</th>)}</tr></thead>
+        <tbody>{SUNAT.map((f, p) => <tr data-p={p}><th scope="row">{MESL[p].charAt(0).toUpperCase() + MESL[p].slice(1)}</th>{f.map((d, g) => <td data-g={g} data-d={d}>{d} {MESL[(p + 1) % 12].slice(0, 3)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p class="nota">Fuente: cronograma de obligaciones mensuales 2026 de SUNAT, consultado el 10 de diciembre de 2026. Confirma siempre tu fecha en el portal de SUNAT.</p>
+  </section>
+</Marco>
+<script>
+  import '../scripts/mercado.js';
+</script>

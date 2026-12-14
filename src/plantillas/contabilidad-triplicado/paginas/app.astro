@@ -1,0 +1,44 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Miga from '../componentes/Miga.astro';
+import { meses } from '../datos/archivo.js';
+
+export const titulo = 'Archivo del cliente | Triplicado';
+export const descripcion = 'Ejemplo del archivo donde cada cliente ve sus documentos por mes, su estado y el IGV estimado.';
+---
+
+<Marco pagina="app" aviso={false}>
+  <section class="arch" data-archivo>
+    <Miga />
+    <div class="arch-t">
+      <h1>Archivo de Comercial de Ejemplo</h1>
+      <p>Así vería un cliente sus documentos. Todos los datos son inventados.</p>
+    </div>
+    <div class="arch-m" role="tablist" aria-label="Mes">
+      {meses.map((m) => <button type="button" role="tab" id={`mes-${m.id}`} aria-controls="arch-p" aria-selected={m.id === 'nov' ? 'true' : 'false'} tabindex={m.id === 'nov' ? 0 : -1} data-mes={m.id}>{m.t}</button>)}
+    </div>
+    <div class="arch-c" id="arch-p" role="tabpanel" aria-labelledby="mes-nov">
+      <div class="arch-l">
+        <dl class="arch-s num" aria-live="polite"></dl>
+        <div class="arch-f" role="group" aria-label="Mostrar">
+          <button type="button" aria-pressed="true" data-f="">Todo</button>
+          <button type="button" aria-pressed="false" data-f="venta">Ventas</button>
+          <button type="button" aria-pressed="false" data-f="compra">Compras</button>
+        </div>
+        <ul class="arch-d num"></ul>
+      </div>
+      <div class="arch-h">
+        <div class="arch-k" role="group" aria-label="Copia">
+          <button type="button" data-k="blanco" aria-pressed="true">Tu copia</button>
+          <button type="button" data-k="rosa" aria-pressed="false">SUNAT</button>
+          <button type="button" data-k="amarillo" aria-pressed="false">Archivo</button>
+        </div>
+        <div class="doc num" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</Marco>
+
+<script>
+  import '../scripts/archivo.js';
+</script>

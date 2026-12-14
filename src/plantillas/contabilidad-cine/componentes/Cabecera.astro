@@ -1,0 +1,18 @@
+---
+ 
+import { marca, media, menu, ruta } from '../datos/sitio.js';
+interface Props { pagina: string }
+const { pagina } = Astro.props;
+---
+
+<header class="cab">
+  <a class="logo" href={ruta()} aria-label={`${marca.nombre}, ir a Inicio`}>{marca.nombre}</a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="cf-menu"><svg viewBox="0 0 18 10" width="18" aria-hidden="true"><path d="M0 1h18M0 9h18" stroke="currentColor" stroke-width="2"/></svg><b>Menú</b></button>
+  <nav class="tira-menu" id="cf-menu" aria-label="Principal">
+    <ul>
+      {menu.map((m) => (
+        <li><a href={ruta(m.id)} aria-current={(m.id || 'inicio') === pagina ? 'page' : undefined}><img src={media(`${m.clip}.jpg`)} alt="" width="96" height="54" loading="lazy" /><span>{m.t}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+</header>

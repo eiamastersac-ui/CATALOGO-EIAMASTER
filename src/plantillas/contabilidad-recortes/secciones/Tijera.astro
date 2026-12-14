@@ -1,0 +1,52 @@
+---
+ 
+import { rasga } from '../dibujo/papel.js';
+---
+
+<section class="corta" data-herramienta data-corta>
+  <div class="co-t">
+    <h2>Factura o boleta: mira qué parte vuelve a ti</h2>
+    <label for="cr-monto">¿Cuánto pagaste en total?</label>
+    <output id="cr-total" for="cr-monto" data-total>S/ 590.00</output>
+    <input id="cr-monto" type="range" min="50" max="3000" step="10" value="590" />
+    <div class="doble" role="group" aria-label="Comprobante que pediste"><button type="button" data-doc="factura" aria-pressed="true">Pedí factura</button><button type="button" data-doc="boleta" aria-pressed="false">Pedí boleta</button></div>
+  </div>
+  <div class="co-v">
+    <div class="papel-f" data-papel>
+      <div class="pf-a"><b data-nom>Factura</b><i></i><i></i><i></i><i></i><p><span data-lb>Valor de la compra</span><strong data-base></strong></p></div>
+      <div class="pf-b" style={`--ras:${rasga(52, 'l', 9, 26)}`}><p><span>IGV</span><strong data-igv></strong></p></div>
+      <svg class="tij" viewBox="0 0 34 64" aria-hidden="true"><g fill="none" stroke="#1b215c" stroke-width="4"><circle cx="8" cy="54" r="6"/><circle cx="26" cy="54" r="6"/><path d="M11 48 24 6M23 48 10 6" stroke-linecap="round"/></g></svg>
+    </div>
+    <p class="co-r" aria-live="polite" data-res></p>
+    <p class="chica-n">Cálculo con IGV de 18 % para una empresa del Régimen General, MYPE o Especial.</p>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { $, $$, reduce } from '../scripts/util.js';
+  const raiz = $('[data-corta]'), rango = $('#cr-monto', raiz) as HTMLInputElement, papel = $('[data-papel]', raiz), tij = $('.tij', raiz);
+  const soles = (n: number) => 'S/ ' + n.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  let doc = 'factura';
+  const pinta = () => {
+    const t = +rango.value, base = t / 1.18, igv = t - base, f = doc === 'factura';
+    rango.style.setProperty('--p', `${((t - 50) / 2950) * 100}%`);
+    $('[data-total]', raiz).textContent = soles(t);
+    $('[data-nom]', raiz).textContent = f ? 'Factura' : 'Boleta de venta';
+    $('[data-lb]', raiz).textContent = f ? 'Valor de la compra' : 'Total pagado';
+    $('[data-base]', raiz).textContent = soles(f ? base : t);
+    $('[data-igv]', raiz).textContent = soles(igv);
+    $('[data-res]', raiz).textContent = f ? `${soles(igv)} se restan del IGV que pagas este mes. El resto sustenta gasto si la compra es del negocio.` : `No vuelve nada: los ${soles(igv)} de IGV se quedan dentro del precio, y casi nunca sustenta gasto.`;
+    papel.classList.toggle('entera', !f);
+  };
+  const corta = () => {
+    if (reduce) return;
+    if (doc === 'factura') gsap.timeline().fromTo(tij, { y: 0, autoAlpha: 1 }, { y: () => -papel.offsetHeight - 30, duration: 0.55, ease: 'power1.inOut' }).set(tij, { y: 0, autoAlpha: 0 }).fromTo($('.pf-b', papel), { x: 0, rotation: 0 }, { x: 26, rotation: 5, duration: 0.5, ease: 'back.out(2)' }, 0.4);
+    else gsap.to($('.pf-b', papel), { x: 0, rotation: 0, duration: 0.3, ease: 'power3.in' });
+  };
+  rango.addEventListener('input', pinta);
+  $$('[data-doc]', raiz).forEach((b) => b.addEventListener('click', () => { doc = b.dataset.doc!; $$('[data-doc]', raiz).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); pinta(); corta(); }));
+  pinta();
+  const ojo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { ojo.disconnect(); corta(); } }, { threshold: 0.6 });
+  ojo.observe(papel);
+</script>

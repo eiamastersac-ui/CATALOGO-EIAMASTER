@@ -1,0 +1,19 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Tapa from '../componentes/Tapa.astro';
+
+export const titulo = 'Política de privacidad | Triplicado';
+export const descripcion = 'Texto de muestra de la política de privacidad.';
+---
+
+<Marco pagina="politica-de-privacidad" aviso={false}>
+  <Tapa lomo="Privacidad" titular="Política de privacidad" frase="Texto de muestra. Reemplázalo por la política real de tu estudio, adaptada a la Ley N.° 29733 y a su reglamento." />
+  <section class="sec legal">
+    <h2>Quién guarda tus datos</h2>
+    <p>Razón Social de Muestra S.A.C., con RUC 20XXXXXXXXX y domicilio en Jr. de muestra, Jesús María, Lima. Los datos que envías por los formularios se guardan en un banco de datos personales de su titularidad, que debe estar inscrito en el Registro Nacional de Protección de Datos Personales.</p>
+    <h2>Para qué los usamos</h2>
+    <p>Para responder consultas, preparar propuestas, prestar los servicios contratados y cumplir obligaciones legales y tributarias. Los tratamos con tu consentimiento o cuando la ley lo permite.</p>
+    <h2>Cómo pedir que los corrijamos o borremos</h2>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición escribiendo a hola@triplicado.example. Si no recibes respuesta dentro del plazo legal, puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p>
+  </section>
+</Marco>

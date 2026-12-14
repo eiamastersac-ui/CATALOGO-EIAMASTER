@@ -1,0 +1,7 @@
+---
+ 
+import { linea } from '../datos/lineas.js';
+interface Props { l: string }
+const { l } = Astro.props;
+---
+<span class:list={['letra', { osc: l === 'D' }]} style={`--c:${linea(l)?.color}`} aria-hidden="true">{l}</span>

@@ -1,0 +1,13 @@
+---
+ 
+import { marca, menu, ruta } from '../datos/sitio.js';
+const { pagina } = Astro.props;
+---
+
+<header class="cab">
+  <a class="logo" href={ruta()} aria-label={`${marca.nombre}, ir a Inicio`}>{marca.nombre}</a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="pe-menu"><b>Menú</b></button>
+  <nav class="menu" id="pe-menu" aria-label="Principal">
+    <ul>{menu.map((m) => <li><a href={ruta(m.id)} aria-current={m.id === (pagina === 'inicio' ? '' : pagina) ? 'page' : undefined}>{m.t}</a></li>)}</ul>
+  </nav>
+</header>

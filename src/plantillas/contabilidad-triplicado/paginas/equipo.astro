@@ -1,0 +1,30 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Tapa from '../componentes/Tapa.astro';
+import Franja from '../componentes/Franja.astro';
+import Medio from '../componentes/Medio.astro';
+import Cierre from '../componentes/Cierre.astro';
+
+export const titulo = 'Equipo | Triplicado';
+export const descripcion = 'Quién atiende cada tema en el estudio y qué documento firma.';
+
+const puestos = [
+  ['Contador a cargo', 'Es tu primer contacto. Conoce tu empresa y dirige el trabajo del mes.', 'Cálculo mensual de impuestos', 'srv-contabilidad'],
+  ['Especialista tributario', 'Entra cuando llega una esquela, una fiscalización o una operación poco común.', 'Respuestas y escritos a SUNAT', 'srv-tributacion'],
+  ['Responsable de planillas', 'Altas, ceses, boletas, CTS y gratificaciones.', 'PLAME y liquidaciones', 'reel-planillas'],
+  ['Asistente contable', 'Pide los documentos que faltan y concilia el banco.', 'Lista de pendientes', 'reel-libros'],
+  ['Contador público colegiado', 'Revisa el cierre y responde por los estados financieros.', 'Estados financieros', 'srv-estados'],
+];
+---
+
+<Marco pagina="equipo">
+  <Tapa lomo="Equipo" titular="Sabes a quién llamar" frase="Cada tema tiene un responsable. Esta es la estructura del equipo: los nombres, las fotos y los números de colegiatura los pone cada estudio." clip="srv-planillas" />
+  <section class="sec dir">
+    <table>
+      <thead><tr><th scope="col">Responsable</th><th scope="col">Cuándo hablas con esta persona</th><th scope="col">Qué documento entrega</th></tr></thead>
+      <tbody>{puestos.map(([p, c, f, m]) => <tr><th scope="row"><span class="dir-m"><Medio clip={m} foto decorativo /></span>{p}</th><td>{c}</td><td>{f}</td></tr>)}</tbody>
+    </table>
+  </section>
+  <Franja piezas={['band-oficina', 'reel-estados*', 'srv-constitucion*', 'reel-planillas', 'srv-estados', 'reel-contabilidad*']} />
+  <Cierre titular="Conoce a tu contador antes de contratarlo" />
+</Marco>

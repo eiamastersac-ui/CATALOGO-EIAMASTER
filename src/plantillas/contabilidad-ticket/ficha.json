@@ -1,0 +1,12 @@
+{
+  "titulo": "Vuelto",
+  "categoria": "contabilidad",
+  "descripcion": "Estudio contable dentro de una caja registradora: la página se imprime como una cinta al bajar, el menú es el teclado y la caja separa el IGV y da el vuelto.",
+  "thumbnail": "/previews/contabilidad-ticket.jpg",
+  "tags": ["contabilidad", "multipágina", "interactivo", "video", "gsap"],
+  "paleta": ["#0038ff", "#ffffff", "#e3171b", "#dfe5ec"],
+  "destacada": false,
+  "nuevo": true,
+  "estilo": "moderno",
+  "orden": 4
+}

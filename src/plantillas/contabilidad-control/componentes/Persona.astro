@@ -1,0 +1,10 @@
+---
+ 
+import { media, alt } from '../datos/sitio.js';
+interface Props { clip: 'director' | 'senor'; ancho: number; alto: number }
+const { clip, ancho, alto } = Astro.props;
+---
+<div class="persona" data-persona>
+  <img src={media(`${clip}.webp`)} width={ancho} height={alto} alt={alt[clip]} />
+  <video data-video data-alfa={media(`${clip}.webm`)} width={ancho} height={alto} muted loop playsinline preload="none" aria-hidden="true"></video>
+</div>

@@ -1,0 +1,49 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Letra from '../componentes/Letra.astro';
+import Volver from '../componentes/Volver.astro';
+import { incidencias } from '../datos/incidencias.js';
+import { linea } from '../datos/lineas.js';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Casos | Trasbordo';
+export const descripcion = 'Cuatro interrupciones frecuentes en la contabilidad de una empresa y el desvío que usamos para resolverlas.';
+---
+<Marco pagina="casos-de-exito">
+  <section class="inc" data-inc data-ocupa>
+    <div class="cont">
+      <div class="inc-t"><Volver /><h1>Cuando una línea se corta, hay desvío</h1><p>Son interrupciones frecuentes, no clientes reales. Elige un aviso.</p></div>
+      <div class="inc-l" role="tablist" aria-label="Avisos de servicio">
+        {incidencias.map((c, i) => <button type="button" role="tab" id={`t-${c.id}`} aria-controls={c.id} aria-selected={i === 0 ? 'true' : 'false'} data-aviso-l={c.id}><Letra l={c.l} /><span>{c.t}</span><em>{c.estado}</em></button>)}
+      </div>
+    </div>
+  </section>
+  {incidencias.map((c, i) => {
+    const color = linea(c.l)?.color;
+    return (
+      <section class="des" id={c.id} role="tabpanel" aria-labelledby={`t-${c.id}`} data-des hidden={i !== 0} style={`--c:${color}`}>
+        <div class="cont">
+          <svg class="des-m" viewBox="0 0 1200 330" aria-hidden="true">
+            <path class="cor" d="M40 80H330M870 80H1160" /><path class="rota" d="M330 80H870" />
+            <path class="dsv-b" d="M330 80C390 80 390 230 450 230H750C810 230 810 80 870 80" /><path class="dsv" data-desvio d="M330 80C390 80 390 230 450 230H750C810 230 810 80 870 80" />
+            <g class="cor-n"><circle cx="40" cy="80" r="13" /><circle cx="330" cy="80" r="17" /><circle cx="870" cy="80" r="17" /><circle cx="1160" cy="80" r="13" /></g>
+            <g transform="translate(600 80)"><circle r="30" fill="#fff" stroke="#d0202a" stroke-width="9" /><path d="M-15 0h30" stroke="#d0202a" stroke-width="10" /></g>
+            <text x="600" y="30" text-anchor="middle" class="cerr">{c.corte}: cerrada</text>
+            {[450, 600, 750].map((x, k) => <g class="dp" data-dp={k}><circle cx={x} cy="230" r="17" /><text x={x} y="236.5" text-anchor="middle">{k + 1}</text></g>)}
+            <g data-destren class="dtren"><rect x="-32" y="-14" width="64" height="28" rx="9" /><path d="M-21 -7h11v14h-11zM-5 -7h11v14H-5zM11 -7h10q5 7 0 14H11z" /></g>
+          </svg>
+          <ol class="des-p">{c.desvio.map((d, k) => <li><b>{k + 1}</b>{d}</li>)}</ol>
+          <div class="des-g">
+            <div class="ventana"><Medio clip={c.clip} alt={c.alt} /></div>
+            <div><h2>{c.t}</h2><p>{c.causa}</p></div>
+            <div class="des-f"><h3>Servicio restablecido</h3><p>{c.fin}</p><button class="bt claro" type="button" data-otra>Ver el desvío otra vez</button><a class="bt" href={`${ruta('contacto')}?linea=${c.l}`}>Me pasa lo mismo</a></div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</Marco>
+<script>
+  import '../scripts/casos.js';
+</script>

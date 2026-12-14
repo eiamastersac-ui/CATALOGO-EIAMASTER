@@ -1,0 +1,50 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import { media, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Nosotros | Corte Final';
+export const descripcion = 'El equipo del estudio: quién prepara, quién revisa y quién firma tu contabilidad.';
+const reparto = [
+  { papel: 'Dirección', cargo: 'Contador público colegiado', d: 'Firma los estados financieros y responde por cada declaración. Aquí va su nombre y su número de colegiatura.', clip: 'sala', alt: 'Reunión frente a una pizarra con gráficos' },
+  { papel: 'Registro', cargo: 'Analista contable', d: 'Arma tu mes: registra compras, ventas y bancos, y marca lo que no tiene sustento.', clip: 'cuaderno', alt: 'Persona que calcula y anota en un cuaderno' },
+  { papel: 'Impuestos', cargo: 'Especialista en impuestos', d: 'Calcula el IGV, la renta y las detracciones. Atiende las cartas de SUNAT dentro del plazo.', clip: 'renta', alt: 'Persona haciendo cuentas con calculadora y lapicero' },
+  { papel: 'Planillas', cargo: 'Encargada de planillas', d: 'Que a nadie le falte su boleta, su CTS ni su gratificación. Declara el PLAME cada mes.', clip: 'equipo', alt: 'Equipo de cuatro personas reunido en una mesa' },
+  { papel: 'Clientes', cargo: 'Atención a clientes', d: 'Escucha primero. Contesta el WhatsApp en horario de oficina y te avisa antes de cada pago.', clip: 'teclado', alt: 'Mano escribiendo en el teclado de una laptop' },
+];
+---
+
+<Marco pagina="nosotros">
+  <section class="reparto" data-herramienta data-reparto>
+    {reparto.map((r, i) => <Video clip={r.clip} class:list={[i === 0 && 'es']} data-apagado={i === 0 ? undefined : ''} />)}
+    <div class="rep-in">
+      <Volver />
+      <h1>El equipo</h1>
+      <ul>
+        {reparto.map((r, i) => (
+          <li><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`papel-${i}`}><b>{r.papel}</b><span>{r.cargo}</span></button><div id={`papel-${i}`} class="rep-d"><p>{r.d}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="rodaje">
+    <h2>Cómo trabajamos</h2>
+    <div class="rodaje-f"><img src={media('f-contabilidad-2.jpg')} alt="Manos buscando una hoja entre documentos" width="300" height="200" loading="lazy" /><p><strong>Nada fuera de regla.</strong> No compramos facturas ni escondemos ventas. Lo que no tiene sustento se dice a tiempo.</p></div>
+    <div class="rodaje-f"><img src={media('f-estados-3.jpg')} alt="Persona revisando gráficos impresos" width="300" height="200" loading="lazy" /><p><strong>Todo se revisa dos veces.</strong> Lo que prepara una persona lo mira otra antes de presentarlo.</p></div>
+    <div class="rodaje-f"><img src={media('f-impuestos-2.jpg')} alt="Mano sobre una calculadora" width="300" height="200" loading="lazy" /><p><strong>Tu clave queda contigo.</strong> Usamos un usuario secundario de clave SOL que puedes cerrar cuando quieras.</p></div>
+    <div class="rodaje-f"><img src={media('f-constitucion-1.jpg')} alt="Dos personas se dan la mano" width="300" height="200" loading="lazy" /><p><strong>Los libros son tuyos.</strong> Si cambias de contador te llevas libros, constancias y archivos completos.</p></div>
+  </section>
+  <section class="remate"><Video clip="senala" /><div><h2>Cuéntanos tu caso</h2><p>La primera conversación es para entender tu negocio y decirte en qué podemos ayudar.</p><a class="boton" href={ruta('contacto')}>Pedir una cita</a></div></section>
+</Marco>
+
+<script>
+  import { $, $$ } from '../scripts/util.js';
+  const raiz = $('[data-reparto]'), botones = $$('li button', raiz), clips = $$(':scope > video', raiz);
+  const ver = (i: number) => {
+    botones.forEach((b, k) => b.setAttribute('aria-expanded', String(k === i)));
+    clips.forEach((v, k) => { v.classList.toggle('es', k === i); v.toggleAttribute('data-apagado', k !== i); });
+    document.dispatchEvent(new Event('cf-videos'));
+  };
+  botones.forEach((b, i) => b.addEventListener('click', () => ver(i)));
+</script>

@@ -1,0 +1,40 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Cifra from '../componentes/Cifra.astro';
+import { regimenes, actividades } from '../datos/regimenes.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Regímenes | Cuadra';
+export const descripcion = 'Compara Nuevo RUS, Régimen Especial, MYPE Tributario y General según tus ventas y actividad.';
+---
+<Marco pagina="regimenes" aviso={false}>
+  <section class="reg" data-reg>
+    <div class="reg-t"><h1>¿En qué régimen calzas?</h1></div>
+    <form class="reg-c" data-datos onsubmit="return false">
+      <div class="reg-v"><label for="vn">Ventas al año, sin IGV</label><div class="reg-i"><span>S/</span><input id="vn" type="text" inputmode="numeric" data-vn /></div>
+        <input type="range" min="0" max="1000" step="1" data-vr aria-label="Ventas al año" /><div class="marcas" aria-hidden="true" data-marcas></div></div>
+      <fieldset><legend>Actividad</legend><div class="op">{actividades.map((a, i) => <label class="ch"><input type="radio" name="act" value={a.id} checked={i === 0} /><span>{a.t}</span></label>)}</div></fieldset>
+      <div class="reg-2">
+        <fieldset><legend>Tienes RUC como</legend><div class="op"><label class="ch"><input type="radio" name="per" value="n" checked /><span>Persona natural</span></label><label class="ch"><input type="radio" name="per" value="e" /><span>Empresa</span></label></div></fieldset>
+        <fieldset><legend>¿Te piden factura?</legend><div class="op"><label class="ch"><input type="radio" name="fac" value="n" checked /><span>No</span></label><label class="ch"><input type="radio" name="fac" value="s" /><span>Sí</span></label></div></fieldset>
+      </div>
+      <div class="reg-m"><label for="mg">De cada S/ 100 vendidos te quedan <b data-mgt>S/ 20</b></label><input id="mg" type="range" min="2" max="60" value="20" data-mg /></div>
+    </form>
+    <div class="reg-r">
+      <div class="reg-n"><Cifra n="4" clip="renta" columnas={7} class="cuenta" /><p aria-live="polite" data-res></p></div>
+      <div class="reg-g" data-graf>
+        {regimenes.map((r) => <div class="rg" data-r={r.id}><h2>{r.n}</h2><div class="rg-z"><div class="rg-b" data-b></div><p class="rg-m" data-m></p></div><p class="rg-s"><b data-s></b><span>renta al año</span></p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="letra">
+    <p class="ojo">Cálculo orientativo con valores de 2026 (UIT S/ 5,500). Considera solo el impuesto a la renta: en el Nuevo RUS la cuota ya incluye el IGV; en los otros tres el IGV se paga aparte. No revisa activos, compras ni número de trabajadores, que también tienen tope. Un contador debe confirmarlo.</p>
+    <table>
+      <thead><tr><th scope="col">Régimen</th><th scope="col">Ventas hasta</th><th scope="col">Cómo se paga la renta</th><th scope="col">Cuándo declaras</th></tr></thead>
+      <tbody>{regimenes.map((r) => <tr><th scope="row">{r.n}</th><td data-e="Ventas hasta">{r.topeT}</td><td data-e="Renta">{r.como}</td><td data-e="Declaras">{r.declara}</td></tr>)}</tbody>
+    </table>
+    <p class="acc"><a class="bot lleno" href={ruta('contacto')}>Confirmarlo con un contador</a></p>
+  </section>
+</Marco>
+<script>
+  import '../scripts/regimenes.js';
+</script>

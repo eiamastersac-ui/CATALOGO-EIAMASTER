@@ -1,69 +1,223 @@
 ---
 /**
- * Filtros por categoria. Las categorias se calculan solas a partir
- * de las fichas: nunca hay que mantener una lista aparte.
+ * Buscador del catalogo.
  *
- * El filtrado es un <script> chico que togglea `hidden` en el <li>
- * contenedor (el item de la grilla) segun `data-categoria`. Ocultar el
- * <li> y no el <article> hace que CSS Grid reacomode solo, sin huecos.
+ * - Caja de texto: busca en titulo, descripcion, categoria, rubro y tags,
+ *   sin importar mayusculas ni tildes. Atajo: tecla "/".
+ * - Rubros: pocas opciones amplias (con conteo) en vez de una por categoria.
+ * - Estilo: solo aparece si alguna ficha declara `estilo`.
+ * - Orden: recomendado, nuevas primero o A-Z.
+ * - Los filtros quedan en la URL (?q=&rubro=&estilo=&orden=), asi un enlace
+ *   comparte exactamente la misma busqueda y el boton atras funciona.
+ *
+ * Todo corre sobre el HTML ya generado: no hay fetch ni framework.
  */
 interface Props {
-  categorias: string[];
+  rubros: { nombre: string; total: number }[];
+  estilos: { id: string; nombre: string; total: number }[];
+  total: number;
 }
 
-const { categorias } = Astro.props;
-const opciones = ['todas', ...categorias];
+const { rubros, estilos, total } = Astro.props;
 ---
 
-<nav class="filtros" aria-label="Filtrar plantillas por categoria">
-  <span class="filtros__label">Categoria</span>
-  {
-    opciones.map((cat) => (
-      <button
-        type="button"
-        class="filtro-btn"
-        data-filtro={cat}
-        aria-pressed={cat === 'todas' ? 'true' : 'false'}
-      >
-        {cat === 'todas' ? 'Todas' : cat}
+<section class="buscador" aria-label="Buscar plantillas">
+  <div class="buscador__inner">
+    <div class="buscador__fila">
+      <label class="buscador__caja">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <span class="sr-only">Buscar</span>
+        <input
+          type="search"
+          data-q
+          placeholder="Buscar: dental, notaría, carrito, contabilidad…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd class="buscador__atajo" aria-hidden="true">/</kbd>
+      </label>
+
+      <label class="buscador__orden">
+        <span>Ordenar</span>
+        <select data-orden>
+          <option value="recomendado">Recomendado</option>
+          <option value="nuevas">Nuevas primero</option>
+          <option value="az">A – Z</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="filtros" role="group" aria-label="Filtrar por rubro">
+      <span class="filtros__label">Rubro</span>
+      <button type="button" class="filtro-btn" data-rubro-btn="" aria-pressed="true">
+        Todos <span class="filtro-btn__n">{total}</span>
       </button>
-    ))
-  }
-</nav>
+      {
+        rubros.map((r) => (
+          <button type="button" class="filtro-btn" data-rubro-btn={r.nombre} aria-pressed="false">
+            {r.nombre} <span class="filtro-btn__n">{r.total}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      estilos.length > 0 && (
+        <div class="filtros" role="group" aria-label="Filtrar por estilo">
+          <span class="filtros__label">Estilo</span>
+          <button type="button" class="filtro-btn" data-estilo-btn="" aria-pressed="true">
+            Todos
+          </button>
+          {estilos.map((e) => (
+            <button type="button" class="filtro-btn" data-estilo-btn={e.id} aria-pressed="false">
+              {e.nombre} <span class="filtro-btn__n">{e.total}</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="buscador__estado">
+      <p aria-live="polite" data-resultado>{total} plantillas</p>
+      <button type="button" class="buscador__limpiar" data-limpiar hidden>Limpiar filtros</button>
+    </div>
+  </div>
+</section>
 
 <script>
-  const botones = document.querySelectorAll<HTMLButtonElement>('.filtro-btn');
+  const normalizar = (t: string) =>
+    t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
-  // Items de la grilla: el <li> que envuelve cada tarjeta. Se resuelve la
-  // categoria y los tags desde el [data-categoria]/[data-tags] interno una
-  // sola vez. Una plantilla coincide con un filtro si su categoria principal
-  // lo es, O si lo trae entre sus tags (ej. "floreria" tambien trae el tag
-  // "ecommerce", asi que aparece en ambos filtros).
-  const items = [...document.querySelectorAll<HTMLElement>('.catalogo-grid > li')].map((li) => {
-    const tarjeta = li.querySelector<HTMLElement>('[data-categoria]');
+  const grid = document.querySelector<HTMLElement>('.catalogo-grid');
+  const input = document.querySelector<HTMLInputElement>('[data-q]')!;
+  const selOrden = document.querySelector<HTMLSelectElement>('[data-orden]')!;
+  const btnsRubro = [...document.querySelectorAll<HTMLButtonElement>('[data-rubro-btn]')];
+  const btnsEstilo = [...document.querySelectorAll<HTMLButtonElement>('[data-estilo-btn]')];
+  const resultado = document.querySelector<HTMLElement>('[data-resultado]')!;
+  const limpiar = document.querySelector<HTMLButtonElement>('[data-limpiar]')!;
+  const vacio = document.querySelector<HTMLElement>('[data-catalogo-vacio]');
+
+  const items = [...document.querySelectorAll<HTMLLIElement>('.catalogo-grid > li')].map((li, i) => {
+    const d = li.querySelector<HTMLElement>('[data-rubro]')?.dataset ?? {};
     return {
       li,
-      cat: tarjeta?.dataset.categoria ?? '',
-      tags: (tarjeta?.dataset.tags ?? '').split(' ').filter(Boolean),
+      i,
+      rubro: d.rubro ?? '',
+      estilo: d.estilo ?? '',
+      texto: d.buscar ?? '',
+      titulo: d.titulo ?? '',
+      nuevo: d.nuevo === '1',
     };
   });
+  const total = items.length;
 
-  function aplicar(filtro: string) {
+  const estado = { q: '', rubro: '', estilo: '', orden: 'recomendado' };
+
+  function leerUrl() {
+    const p = new URLSearchParams(location.search);
+    estado.q = p.get('q') ?? '';
+    estado.rubro = p.get('rubro') ?? '';
+    estado.estilo = p.get('estilo') ?? '';
+    estado.orden = p.get('orden') ?? 'recomendado';
+  }
+
+  function escribirUrl() {
+    const p = new URLSearchParams();
+    if (estado.q) p.set('q', estado.q);
+    if (estado.rubro) p.set('rubro', estado.rubro);
+    if (estado.estilo) p.set('estilo', estado.estilo);
+    if (estado.orden !== 'recomendado') p.set('orden', estado.orden);
+    const qs = p.toString();
+    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+  }
+
+  function aplicar() {
+    // Cada palabra debe aparecer (en cualquier orden): "dental kids" acota.
+    const palabras = normalizar(estado.q).split(/\s+/).filter(Boolean);
     let visibles = 0;
-    for (const { li, cat, tags } of items) {
-      const coincide = filtro === 'todas' || cat === filtro || tags.includes(filtro);
-      const oculto = !coincide;
-      li.hidden = oculto;
-      if (!oculto) visibles++;
+    for (const it of items) {
+      const ok =
+        (!estado.rubro || it.rubro === estado.rubro) &&
+        (!estado.estilo || it.estilo === estado.estilo) &&
+        palabras.every((p) => it.texto.includes(p));
+      it.li.hidden = !ok;
+      if (ok) visibles++;
     }
-    for (const btn of botones) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.filtro === filtro));
-    }
-    const vacio = document.querySelector<HTMLElement>('[data-catalogo-vacio]');
+
+    const ordenados = [...items].sort((a, b) => {
+      if (estado.orden === 'az') return a.titulo.localeCompare(b.titulo, 'es');
+      if (estado.orden === 'nuevas') return Number(b.nuevo) - Number(a.nuevo) || a.i - b.i;
+      return a.i - b.i;
+    });
+    if (grid) for (const it of ordenados) grid.appendChild(it.li);
+
+    for (const b of btnsRubro) b.setAttribute('aria-pressed', String(b.dataset.rubroBtn === estado.rubro));
+    for (const b of btnsEstilo) b.setAttribute('aria-pressed', String(b.dataset.estiloBtn === estado.estilo));
+    if (input.value !== estado.q) input.value = estado.q;
+    selOrden.value = estado.orden;
+
+    const filtrando = Boolean(estado.q || estado.rubro || estado.estilo);
+    resultado.textContent = filtrando
+      ? `${visibles} de ${total} plantillas`
+      : `${total} plantillas`;
+    limpiar.hidden = !filtrando;
     if (vacio) vacio.hidden = visibles > 0;
+    escribirUrl();
   }
 
-  for (const btn of botones) {
-    btn.addEventListener('click', () => aplicar(btn.dataset.filtro ?? 'todas'));
+  let espera: number | undefined;
+  input.addEventListener('input', () => {
+    clearTimeout(espera);
+    espera = window.setTimeout(() => {
+      estado.q = input.value;
+      aplicar();
+    }, 120);
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      estado.q = '';
+      aplicar();
+      input.blur();
+    }
+  });
+  selOrden.addEventListener('change', () => {
+    estado.orden = selOrden.value;
+    aplicar();
+  });
+  for (const b of btnsRubro) {
+    b.addEventListener('click', () => {
+      estado.rubro = b.dataset.rubroBtn ?? '';
+      aplicar();
+    });
   }
+  for (const b of btnsEstilo) {
+    b.addEventListener('click', () => {
+      estado.estilo = estado.estilo === b.dataset.estiloBtn ? '' : (b.dataset.estiloBtn ?? '');
+      aplicar();
+    });
+  }
+  const reiniciar = () => {
+    estado.q = '';
+    estado.rubro = '';
+    estado.estilo = '';
+    aplicar();
+  };
+  limpiar.addEventListener('click', reiniciar);
+  document.querySelector('[data-vacio-limpiar]')?.addEventListener('click', reiniciar);
+
+  // "/" enfoca el buscador (salvo que ya se este escribiendo en otro campo).
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName)) {
+      e.preventDefault();
+      input.focus();
+      input.select();
+    }
+  });
+
+  leerUrl();
+  aplicar();
 </script>

@@ -1,0 +1,49 @@
+---
+ 
+import { ruta } from '../datos/sitio.js';
+
+const preguntas = [
+  { n: 'tipo', t: '¿En qué momento estás?', o: [['idea', 'Tengo una idea'], ['nueva', 'Recién creé la empresa'], ['marcha', 'Ya está funcionando']] },
+  { n: 'gente', t: '¿Tienes trabajadores?', o: [['no', 'Todavía no'], ['si', 'Sí, en planilla']] },
+  { n: 'apuro', t: '¿Qué te trajo aquí?', o: [['orden', 'Ordenar mis cuentas'], ['esquela', 'Me llegó una esquela'], ['banco', 'El banco pide estados financieros'], ['factura', 'Me rechazan facturas']] },
+];
+---
+
+<section class="sec guia" data-guia data-contacto={ruta('contacto')}>
+  <div class="guia-t">
+    <h2>Arma tu archivo con tres respuestas</h2>
+    <p class="frase">Toca una opción y mira qué servicio cae en la carpeta, en qué orden y por qué.</p>
+  </div>
+  <form class="guia-f">
+    {
+      preguntas.map((p) => (
+        <fieldset>
+          <legend>{p.t}</legend>
+          <div>
+            {p.o.map(([v, t]) => (
+              <label>
+                <input type="radio" name={p.n} value={v} />
+                <span>{t}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+  </form>
+  <div class="arma">
+    <p class="arma-et" role="status">Tu archivo está vacío</p>
+    <div class="arma-in">
+      <ol class="arma-l"></ol>
+      <p class="arma-v">Toca una respuesta y la primera hoja cae aquí.</p>
+    </div>
+    <div class="arma-b">
+      <a class="bt claro" href={ruta('contacto')}>Consultar por mi archivo</a>
+      <button type="button" hidden>Vaciar</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/guia.js';
+</script>

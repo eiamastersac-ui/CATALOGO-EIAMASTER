@@ -1,0 +1,39 @@
+---
+ 
+import Medio from '../componentes/Medio.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="bobina" id="rollo" data-bobina data-ocupa data-visor-t="Arma tu pedido">
+  <div class="bobina-v">
+    <div class="bobina-t">
+      <h2>Corta solo lo que tu negocio necesita</h2>
+      <p>Baja para desenrollar. Lo que cortes queda en tu pedido y llega escrito al formulario.</p>
+      <div class="bobina-c"><button class="tecla" type="button" data-atras aria-label="Servicio anterior"><svg viewBox="0 0 24 16" width="24" aria-hidden="true"><path d="M9 1 2 8l7 7M2 8h21" fill="none" stroke="currentColor" stroke-width="2.6"></path></svg></button><button class="tecla" type="button" data-sigue aria-label="Servicio siguiente"><svg viewBox="0 0 24 16" width="24" aria-hidden="true"><path d="m15 1 7 7-7 7M22 8H1" fill="none" stroke="currentColor" stroke-width="2.6"></path></svg></button></div>
+    </div>
+    <div class="mesa">
+      <ul class="tira" data-tira>
+        {servicios.map((s) => (
+          <li data-servicio={s.id}>
+            <div class="cupon">
+              <div class="cupon-m"><Medio clip={s.clip} alt={s.alt} /></div>
+              <div class="cupon-t">
+                <h3>{s.nombre}</h3>
+                <p>{s.corto}</p>
+                <ul>{s.entrega.map((e) => <li>{e}</li>)}</ul>
+                <button class="tecla" type="button" data-cortar={s.id} aria-pressed="false"><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M8.2 8.2 20 20M8.2 15.8 20 4M6 3.5a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM6 14.9a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z" fill="none" stroke="currentColor" stroke-width="2"></path></svg><span>Cortar y agregar</span></button>
+              </div>
+            </div>
+          </li>
+        ))}
+        <li class="fin-rollo">
+          <div class="cupon"><p class="grande">Fin del rollo</p><p>¿Dudas entre uno y otro? Escríbenos qué vendes y te decimos por dónde empezar.</p><a class="tecla roja" href={ruta('contacto')}>Enviar mi pedido</a></div>
+        </li>
+      </ul>
+      <div class="rollo" data-rollo aria-hidden="true">
+        <div class="rollo-c"></div>
+        <div class="rollo-o"><svg viewBox="0 0 200 200" data-espiral><circle cx="100" cy="100" r="99" fill="#fff" /><g fill="none" stroke="#9fb0dd" stroke-width="2">{[92, 84, 76, 68, 60, 52, 44].map((r, i) => <circle cx="100" cy="100" r={r} stroke-dasharray={`${r * 5} ${r * 0.8}`} transform={`rotate(${i * 47} 100 100)`} />)}</g><circle cx="100" cy="100" r="36" fill="#0a1033" /><circle cx="100" cy="100" r="24" fill="#e3171b" /><path d="M100 76v12M100 112v12M76 100h12M112 100h12" stroke="#0a1033" stroke-width="5" /></svg></div>
+      </div>
+    </div>
+  </div>
+</section>

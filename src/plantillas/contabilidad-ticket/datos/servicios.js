@@ -1,0 +1,51 @@
+ 
+export const servicios = [
+  {
+    id: 'mensual', clip: 'cuaderno', nombre: 'Contabilidad mensual', alt: 'Persona que anota en un cuaderno junto a una calculadora',
+    corto: 'Registramos compras y ventas, cuadramos el banco y cerramos el mes.',
+    entrega: ['Registros de compras y ventas en el SIRE', 'Conciliación de tus cuentas', 'Cierre del mes explicado'],
+    pide: ['Usuario secundario de Clave SOL', 'Estados de cuenta del banco', 'Últimos libros o reportes'],
+    pasos: [['Semana 1', 'Cruzamos cada compra y cada venta con los comprobantes de SUNAT.'], ['Semana 2', 'Cuadramos la caja, el banco y la cuenta de detracciones.'], ['Cierre', 'Te decimos qué vendiste, qué gastaste y qué falta sustentar.']],
+    duda: ['¿Y si mis libros están atrasados?', 'Contamos los periodos que faltan, vemos qué multas podrían aplicar y los ponemos al día empezando por los más antiguos.'],
+  },
+  {
+    id: 'impuestos', clip: 'teclas', nombre: 'Impuestos y SUNAT', alt: 'Calculadora sobre una mesa de madera clara',
+    corto: 'Declaramos IGV y renta antes de tu fecha y respondemos las esquelas contigo.',
+    entrega: ['Formulario Virtual 621 presentado', 'Constancia de pago', 'Renta anual con su sustento'],
+    pide: ['RUC y régimen actual', 'Declaraciones del último año', 'Esquelas o cartas pendientes'],
+    pasos: [['Antes', 'Te avisamos el monto estimado para que separes el dinero.'], ['Revisión', 'Un contador colegiado compara la declaración con el sustento.'], ['Presentación', 'Enviamos, pagas y guardas la constancia.']],
+    duda: ['¿Qué régimen me conviene?', 'Depende de tus ingresos, tu actividad y a quién le vendes. Comparamos NRUS, RER, Régimen MYPE Tributario y Régimen General con tus números.'],
+  },
+  {
+    id: 'planillas', clip: 'pantalla', nombre: 'Planillas', alt: 'Persona revisando una hoja de cálculo en la computadora',
+    corto: 'Altas, boletas, PLAME, CTS y gratificaciones de tu equipo.',
+    entrega: ['PLAME declarado cada mes', 'Boletas de pago', 'Cálculo de CTS y gratificaciones'],
+    pide: ['Datos y contratos del personal', 'Asistencia y horas extra', 'Inscripción en el REMYPE, si tienes'],
+    pasos: [['Ingreso', 'Alta en el T-Registro desde el primer día de trabajo.'], ['Cada mes', 'Calculamos sueldos, EsSalud, ONP o AFP y emitimos boletas.'], ['Julio y diciembre', 'Gratificaciones pagadas dentro de la primera quincena.']],
+    duda: ['¿Llevan planillas pequeñas?', 'Sí, desde un trabajador. El costo depende de cuántas personas son y de los movimientos de cada mes.'],
+  },
+  {
+    id: 'facturacion', clip: 'teclado', nombre: 'Facturación electrónica', alt: 'Manos escribiendo en el teclado de una laptop',
+    corto: 'Configuramos boletas y facturas, y validamos las de tus proveedores.',
+    entrega: ['Series y comprobantes configurados', 'Reporte de comprobantes observados', 'Guía corta para tu personal de caja'],
+    pide: ['Certificado digital o Clave SOL', 'Lista de productos o servicios', 'Sistema de ventas que usas'],
+    pasos: [['Configuración', 'Dejamos listas tus series, productos y tipos de comprobante.'], ['Prueba', 'Emitimos contigo las primeras boletas y facturas.'], ['Control', 'Revisamos lo que emites y lo que recibes antes de registrarlo.']],
+    duda: ['¿Qué pasa si emití una factura con error?', 'Según el error, se corrige con nota de crédito o con comunicación de baja dentro del plazo. Te decimos cuál corresponde.'],
+  },
+  {
+    id: 'estados', clip: 'graficos', nombre: 'Estados financieros', alt: 'Mano señalando un gráfico junto a una calculadora',
+    corto: 'Balance y resultados bajo NIIF, firmados, para el banco o tus socios.',
+    entrega: ['Estado de situación financiera', 'Estado de resultados con notas', 'Reunión para explicarte cada línea'],
+    pide: ['Contabilidad del periodo', 'Inventario y lista de activos', 'Préstamos y contratos vigentes'],
+    pasos: [['Análisis', 'Revisamos cuenta por cuenta y corregimos lo que no cuadra.'], ['Armado', 'Preparamos los estados con sus notas y la firma del contador.'], ['Lectura', 'Los vemos contigo en lenguaje claro antes de entregarlos.']],
+    duda: ['¿Sirven para pedir un crédito?', 'Sí. Los bancos suelen pedir estados firmados por un contador colegiado junto con la renta anual.'],
+  },
+  {
+    id: 'empresa', clip: 'acuerdo', nombre: 'Abrir tu empresa', alt: 'Dos personas se dan la mano en una oficina',
+    corto: 'Elegimos el tipo de empresa y llegamos contigo hasta el RUC.',
+    entrega: ['Empresa inscrita en SUNARP', 'RUC y Clave SOL activos', 'Primera boleta lista para emitir'],
+    pide: ['DNI del titular o los socios', 'Tres opciones de nombre', 'Capital inicial'],
+    pasos: [['Elección', 'E.I.R.L., S.A.C. o S.R.L., según cuántos son y cómo venderán.'], ['Trámite', 'Reserva de nombre, notaría e inscripción en SUNARP.'], ['Apertura', 'RUC, régimen y comprobantes listos para vender.']],
+    duda: ['¿E.I.R.L. o S.A.C.?', 'La E.I.R.L. tiene un solo titular. La S.A.C. necesita dos accionistas o más y permite sumar socios con facilidad.'],
+  },
+];

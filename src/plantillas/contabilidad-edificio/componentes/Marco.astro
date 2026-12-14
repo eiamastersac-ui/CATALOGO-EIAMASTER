@@ -1,0 +1,30 @@
+---
+ 
+import '@fontsource-variable/sofia-sans-extra-condensed/wght.css';
+import '@fontsource-variable/libre-franklin/wght.css';
+import '../estilos.css';
+import Cabecera from './Cabecera.astro';
+import PiePagina from './PiePagina.astro';
+import WhatsApp from './WhatsApp.astro';
+import Aviso from './Aviso.astro';
+interface Props { pagina?: string; aviso?: boolean }
+const { pagina = 'inicio', aviso = true } = Astro.props;
+---
+
+<div class="tpl-contabilidad-edificio" id="top" data-pagina={pagina}>
+  <div class="telon" data-telon aria-hidden="true"></div>
+  <script is:inline>
+    try { if (sessionStorage.getItem('pe-telon') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('[data-telon]').classList.add('lleno'); } catch {   }
+  </script>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <Cabecera pagina={pagina} />
+  <main id="contenido"><slot /></main>
+  <PiePagina />
+  <WhatsApp />
+  {aviso && <Aviso />}
+</div>
+
+<script>
+  import '../scripts/marco.js';
+  import '../scripts/videos.js';
+</script>

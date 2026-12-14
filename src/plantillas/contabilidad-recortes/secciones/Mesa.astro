@@ -1,0 +1,47 @@
+---
+
+import Letras from '../componentes/Letras.astro';
+import Pieza from '../componentes/Pieza.astro';
+import Video from '../componentes/Video.astro';
+import { rasga, tijera } from '../dibujo/papel.js';
+import { ruta } from '../datos/sitio.js';
+const e = (x: number, y: number, w: number, r: number, mx = x, my = y, mw = w) => `--x:${x};--y:${y};--w:${w};--r:${r}deg;--mx:${mx};--my:${my};--mw:${mw}`;
+const s = (x: number, y: number, r: number, mx = x, my = y) => ({ 'data-s': [x, y, r, mx, my].join() });
+---
+
+<section class="mesa" data-mesa>
+  <div class="mesa-in">
+    <div class="tienda" data-tienda aria-label="Collage: las piezas sueltas de un negocio se juntan y forman una tienda" role="img">
+      <div class="pz pared" style={e(14, 20, 72, 0, 4, 20, 92)} {...s(0.5, 1.75, 5)}><i style={`clip-path:${rasga(2, 'tlr', 15, 30)}`}></i></div>
+      <div class="pz ventana" style={e(19, 30, 22, -1, 8, 27, 40)} {...s(0.12, 0.28, -13, 0.16, 0.13)}><Video clip="v-teclas" corte={tijera(4, 4)} /></div>
+      <div class="pz puerta" style={e(70, 33, 13, 1, 72, 30, 21)} {...s(0.93, 0.86, 16, 0.9, 0.93)}><i style={`clip-path:${tijera(9, 4)}`}></i><b>Abierto</b></div>
+      <Pieza id="senora" estilo={e(36, 31, 37, 0, 20, 41, 68)} {...s(0.79, 0.21, 9, 0.8, 0.12)} />
+      <div class="pz mostrador" style={e(36, 57, 34, 0, 18, 62, 68)} {...s(0.36, 1.4, -8)}><i style={`clip-path:${rasga(8, 'b', 12, 22)}`}></i></div>
+      <Pieza id="calculadora" clase="chica" estilo={e(52, 50, 17, 4, 48, 57, 31)} {...s(0.17, 0.76, -18, 0.2, 0.87)} />
+      <Pieza id="papeles" estilo={e(13, 59, 22, -2, 0, 70, 42)} {...s(0.9, 0.52, 12, 0.94, 0.28)} />
+      <Pieza id="moneda" clase="chica" estilo={e(38, 53, 7, -12, 22, 58, 12)} {...s(0.36, 0.13, 40, 0.5, 0.11)} />
+      <Pieza id="moneda2" clase="chica" estilo={e(45, 55.5, 5.5, 10, 36, 60, 10)} {...s(0.66, 0.9, -30, 0.62, 0.96)} />
+      <Pieza id="grapadora" clase="chica" estilo={e(59, 71, 11, 6, 62, 72, 17)} {...s(0.05, 0.53, 30, 0.08, 0.3)} />
+      <Pieza id="apreton" clase="lado" estilo={e(-38, 50, 48, -3)} {...s(-0.25, 0.6, -20)} />
+      <Pieza id="tableta" clase="lado" estilo={e(93, 33, 37, 5)} {...s(1.25, 0.4, 24)} />
+      <div class="pz boleta" style={e(82, 62, 9, 7, 76, 66, 18)} {...s(0.62, 0.1, -14, 0.95, 0.72)}><i style={`clip-path:${rasga(12, 'b', 8, 14)}`}></i></div>
+      <div class="pz boleta b2" style={e(87, 66, 8, -9, 86, 70, 15)} {...s(0.43, 0.92, 12, 0.4, 0.93)}><i style={`clip-path:${rasga(14, 'b', 8, 14)}`}></i></div>
+      <div class="pz toldo" style={e(11, 22, 78, 0, 1, 20, 98)} {...s(0.5, -0.35, -6)}><svg viewBox="0 0 780 92" aria-hidden="true"><defs><pattern id="cr-raya" width="120" height="92" patternUnits="userSpaceOnUse"><path d="M0 0h60v92H0z" fill="#0068ba"/><path d="M60 0h60v92H60z" fill="#fcfcf9"/></pattern></defs><path d="M22 4 758 0l22 60c-4 34-56 34-60 2-4 32-56 32-60 0-4 32-56 32-60 0-4 32-56 32-60 0-4 32-56 32-60 0-4 32-56 32-60 0-4 32-56 32-60 0-4 32-56 32-60 0-4 32-56 32-60 0-4 32-56 32-60 0-4 32-56 32-60 0-4 32-56 32-60 0-4 32-56 32-60 0z" fill="url(#cr-raya)"/><path d="M0 60 780 57" stroke="#1b215c" stroke-width="3" stroke-dasharray="3 7"/></svg></div>
+      <div class="pz letrero" style={e(18, 3, 64, -1, 4, 5, 92)} {...s(0.5, -0.5, 8)}><i style={`clip-path:${tijera(21, 2)}`}></i><b>Todo cuadra</b></div>
+    </div>
+    <div class="mesa-t" data-titulo><Letras texto="Tu negocio,| pieza por pieza" /></div>
+    <div class="mesa-p" data-presenta>
+      <p>Somos Retazo, un estudio contable en Lima. Juntamos tus papeles sueltos hasta que todo encaja.</p>
+      <p class="botones"><a class="boton" href={ruta('pizarra-de-gastos')}>Revisar mis gastos</a><a class="boton boton-2" href={ruta('contacto')}>Pedir una cita</a></p>
+    </div>
+    <ol class="pasos-m" data-pasos>
+      <li>Primero está todo suelto: boletas, monedas, la caja y tu bolsillo.</li>
+      <li>Separamos qué es venta, qué es compra y qué no es del negocio.</li>
+      <li>Cada pieza en su sitio. Abres con las cuentas claras.</li>
+    </ol>
+  </div>
+</section>
+
+<script>
+  import '../scripts/mesa.js';
+</script>

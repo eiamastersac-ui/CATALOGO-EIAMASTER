@@ -1,0 +1,12 @@
+{
+  "titulo": "Cuadra",
+  "categoria": "contabilidad",
+  "descripcion": "Cartel suizo en dos tintas: cifras gigantes con video dentro, paneles que avanzan en horizontal, columnas que se recomponen y un comparador de régimen tributario.",
+  "thumbnail": "/previews/contabilidad-poster.jpg",
+  "tags": ["contabilidad", "multipágina", "tipográfico", "video", "gsap", "comparador"],
+  "paleta": ["#1b22c9", "#ffe500", "#ffffff", "#0c0f5e"],
+  "destacada": false,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 9
+}

@@ -1,0 +1,23 @@
+---
+ 
+import Letra from '../componentes/Letra.astro';
+const filas = [
+  { id: 'afp', l: 'C', t: 'Aportes a la AFP' },
+  { id: 'grati', l: 'C', t: 'Gratificación' },
+  { id: 'igv', l: 'B', t: 'IGV y renta, FV 621' },
+  { id: 'plame', l: 'C', t: 'PLAME' },
+  { id: 'cts', l: 'C', t: 'Depósito de CTS' },
+];
+---
+<section class="salidas" data-salidas data-ocupa>
+  <i class="parada" data-via data-via-x="der" aria-hidden="true"></i>
+  <div class="cont">
+    <div class="sal-t"><h2>¿Cuál es el último dígito de tu RUC?</h2><p>El tablero se actualiza con tus próximas fechas.</p></div>
+    <div class="sal-d" role="group" aria-label="Último dígito del RUC">{Array.from({ length: 10 }, (_, i) => <button type="button" data-digito={i} aria-pressed={i === 0 ? 'true' : 'false'}>{i}</button>)}</div>
+    <div class="tablero" role="table" aria-label="Próximas fechas" data-tablero>
+      <div class="tab-h" role="row"><span role="columnheader">Línea</span><span role="columnheader">Obligación</span><span role="columnheader">Fecha</span><span role="columnheader">Faltan</span></div>
+      <div class="tab-f" data-filas aria-live="polite">{filas.map((f) => <div role="row" data-fila={f.id}><span role="cell"><Letra l={f.l} /></span><span role="cell">{f.t}</span><span role="cell" data-fecha></span><span role="cell" data-faltan></span></div>)}</div>
+    </div>
+    <p class="nota">IGV, renta y PLAME según el cronograma 2026 de SUNAT. AFP: quinto día hábil. Gratificación: 15 de julio y 15 de diciembre. CTS: 15 de mayo y 15 de noviembre.</p>
+  </div>
+</section>

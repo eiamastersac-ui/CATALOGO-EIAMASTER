@@ -1,0 +1,12 @@
+{
+  "titulo": "El Cierre",
+  "categoria": "contabilidad",
+  "descripcion": "Estudio contable como diario económico en papel salmón: fotos de trama que se vuelven video a color, un pliego que se hojea y un calendario tributario que reescribe el titular con tu fecha.",
+  "thumbnail": "/previews/contabilidad-diario.jpg",
+  "tags": ["contabilidad", "multipágina", "interactivo", "video", "gsap"],
+  "paleta": ["#fbcdb3", "#17120f", "#00505c"],
+  "destacada": false,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 6
+}

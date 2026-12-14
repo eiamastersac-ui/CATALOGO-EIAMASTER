@@ -1,0 +1,31 @@
+---
+ 
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Volver from '../componentes/Volver.astro';
+import { casos } from '../datos/casos.js';
+export const titulo = 'Casos | Doce Casillas';
+export const descripcion = 'Cuatro situaciones frecuentes de una empresa en Lima, desde cómo llegan hasta cómo quedan.';
+---
+<Marco pagina="casos-de-exito">
+  <section class="casos-c">
+    <Volver />
+    <h1>Cómo llega y cómo queda</h1>
+    <p>Son situaciones frecuentes, no clientes reales. Cuando tengas casos propios con permiso para contarlos, reemplaza estos.</p>
+  </section>
+  {casos.map((c, i) => (
+    <section class={`caso caso-${i}`} data-caso data-herramienta aria-labelledby={`caso-${i}`}>
+      <div class="caso-m"><div class="caso-a"><Medio clip={c.clips[0]} /></div><div class="caso-d"><Medio clip={c.clips[1]} /></div></div>
+      <label class="caso-r"><span>Cómo llega</span><input type="range" min="0" max="12" step="any" value="12" aria-label={`${c.t}: de cómo llega a cómo queda`} data-rango /><span>Cómo queda</span></label>
+      <div class="caso-t">
+        <h2 id={`caso-${i}`}>{c.t}</h2>
+        <p>{c.antes}</p>
+        <ol>{c.pasos.map((p) => <li class="hecho">{p}</li>)}</ol>
+        <p class="caso-q">{c.queda}</p>
+      </div>
+    </section>
+  ))}
+</Marco>
+<script>
+  import '../scripts/casos.js';
+</script>

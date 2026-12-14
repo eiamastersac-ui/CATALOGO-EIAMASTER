@@ -1,0 +1,27 @@
+---
+ 
+import Video from '../componentes/Video.astro';
+import { capitulos, media } from '../datos/sitio.js';
+---
+
+<section class="peli" id="pelicula" data-peli aria-label="Cómo cerramos tu mes">
+  <div class="sala">
+    {capitulos.map((c, i) => (
+      <article class={`cap cap-${c.id}`} data-cap={i}>
+        <div class="cuadro">
+          {c.cortes.map((clip, k) => <Video clip={clip} class:list={[k === 0 && 'es']} data-toma={k} data-apagado />)}
+        </div>
+        <div class="cap-t"><p>{c.dias}</p><h2>{c.titulo}</h2></div>
+        <div class="cap-s">{c.subs.map((s, k) => <p class:list={['sub', k === 0 && 'es']}>{s}</p>)}</div>
+      </article>
+    ))}
+    <nav class="tira" aria-label="Etapas del cierre">
+      <ol>{capitulos.map((c, i) => <li><button type="button" data-salta={i}><img src={media(`${c.cortes[0]}.jpg`)} alt="" loading="lazy" width="120" height="68" /><span>{c.titulo}</span></button></li>)}</ol>
+      <i class="cabezal" aria-hidden="true"></i>
+    </nav>
+  </div>
+</section>
+
+<script>
+  import '../scripts/pelicula.js';
+</script>

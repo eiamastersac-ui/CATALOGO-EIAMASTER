@@ -1,0 +1,12 @@
+{
+  "titulo": "Retazo",
+  "categoria": "contabilidad",
+  "descripcion": "Collage de papel recortado con tintas rosa, azul y amarilla: las piezas se mueven con la mano, se juntan al bajar hasta formar un negocio y una pizarra dice qué gastos sustentan gasto y cuáles dan crédito fiscal.",
+  "thumbnail": "/previews/contabilidad-recortes.jpg",
+  "tags": ["contabilidad", "multipágina", "collage", "interactivo", "gsap"],
+  "paleta": ["#ffe13a", "#ff48b0", "#0068ba", "#1b215c"],
+  "destacada": false,
+  "nuevo": true,
+  "estilo": "moderno",
+  "orden": 12
+}

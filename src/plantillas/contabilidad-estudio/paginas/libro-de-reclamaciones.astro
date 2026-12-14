@@ -1,0 +1,25 @@
+---
+import Marco from '../componentes/Marco.astro';
+import CabeceraPagina from '../componentes/CabeceraPagina.astro';
+
+export const titulo = 'Libro de reclamaciones | Contabilidad';
+export const descripcion = 'Texto de muestra del libro de reclamaciones.';
+---
+
+<Marco>
+  <CabeceraPagina
+    titular="Libro de reclamaciones"
+    frase="Texto de muestra. Antes de publicar el sitio, reemplázalo por el Libro de Reclamaciones virtual real del estudio."
+  />
+
+  <section class="st-sec st-alt">
+    <div class="st-prose">
+      <h2>Qué es</h2>
+      <p>El Código de Protección y Defensa del Consumidor (Ley N.° 29571) exige a los proveedores de productos y servicios contar con un Libro de Reclamaciones, físico o virtual, donde puedes registrar un reclamo o una queja.</p>
+      <h2>Cómo debe funcionar el libro real</h2>
+      <p>El Libro de Reclamaciones virtual debe seguir el formato, los datos y los plazos de respuesta que fijan la Ley N.° 29571 y su reglamento: datos del proveedor y del consumidor, detalle del reclamo o de la queja, pedido del consumidor y una copia de la hoja para quien la registra.</p>
+      <h2>Mientras tanto</h2>
+      <p>Este sitio es de muestra y todavía no recibe reclamos. Si tienes un reclamo o una queja sobre nuestros servicios, escríbenos a contacto@contabilidad.test.</p>
+    </div>
+  </section>
+</Marco>

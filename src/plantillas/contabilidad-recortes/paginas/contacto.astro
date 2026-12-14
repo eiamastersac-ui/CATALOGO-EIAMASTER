@@ -1,0 +1,73 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import Pieza from '../componentes/Pieza.astro';
+import { servicios } from '../datos/servicios.js';
+import { marca } from '../datos/sitio.js';
+import { rasga } from '../dibujo/papel.js';
+
+export const titulo = 'Contacto | Retazo';
+export const descripcion = 'Llena el cupón, recórtalo y pide una cita con el estudio contable.';
+---
+
+<Marco pagina="contacto" aviso={false}>
+  <section class="cup">
+    <div class="cup-h"><Volver /><h1>Llena y recorta</h1><p>Cuéntanos qué tienes suelto. Te respondemos en horario de oficina.</p><Pieza id="senor" clase="cup-s" /></div>
+    <div class="cup-m">
+      <form class="cupon" novalidate data-cupon>
+        <div class="dos"><label>Tu nombre<input name="nombre" autocomplete="name" maxlength="60" /><em data-e="nombre"></em></label><label>Correo<input name="correo" type="email" autocomplete="email" maxlength="80" /><em data-e="correo"></em></label></div>
+        <label>RUC <small>si ya tienes</small><input name="ruc" inputmode="numeric" maxlength="11" /><em data-e="ruc"></em></label>
+        <fieldset><legend>¿Qué hay que ordenar?</legend><div>{servicios.map((s, i) => <label><input type="radio" name="servicio" value={s.id} checked={i === 0} /><span>{s.nombre}</span></label>)}</div></fieldset>
+        <label>Cuéntanos un poco<textarea name="mensaje" rows="3" maxlength="600"></textarea><em data-e="mensaje"></em></label>
+        <label class="check"><input type="checkbox" name="acepto" /><span>Acepto que usen mis datos para responderme</span></label><em data-e="acepto"></em>
+        <button class="boton" type="submit">Recortar y enviar</button>
+        <p class="chica-n">Cupón de muestra: todavía no envía datos a ningún lugar.</p>
+      </form>
+      <svg class="linea-c" data-linea aria-hidden="true"><rect fill="none" stroke="#1b215c" stroke-width="3" stroke-dasharray="11 9" /><rect data-hecho fill="none" stroke="#ffe13a" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" /><g data-tij><path d="M-30-7 4 5M-30 7 4-5" fill="none" stroke="#1b215c" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="-8" r="7" fill="#ff48b0" stroke="#1b215c" stroke-width="4"/><circle cx="10" cy="8" r="7" fill="#ff48b0" stroke="#1b215c" stroke-width="4"/></g></svg>
+      <p class="cup-ok" data-ok role="status" hidden tabindex="-1"></p>
+    </div>
+  </section>
+  <section class="donde" data-grupo>
+    <div class="do-v" data-pega><i class="cinta" aria-hidden="true"></i><Video clip="v-equipo" alt="Equipo de cuatro personas reunido en una mesa" corte={rasga(180, 'tblr', 14, 24)} /></div>
+    <div><h2>La mesa está en Barranco</h2><dl><div><dt>Dirección</dt><dd>{marca.direccion}</dd></div><div><dt>Horario</dt><dd>{marca.horario}</dd></div><div><dt>Correo</dt><dd><a href={`mailto:${marca.correo}`}>{marca.correo}</a></dd></div><div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${marca.whatsapp}`} target="_blank" rel="noopener">+51 999 000 000</a></dd></div></dl><p class="mano">Trae tus papeles como estén, en bolsa también vale.</p></div>
+  </section>
+</Marco>
+
+<script>
+  import { gsap } from 'gsap';
+  import { $, $$, reduce } from '../scripts/util.js';
+  const form = $('[data-cupon]') as HTMLFormElement, svg = $('[data-linea]'), tij = $('[data-tij]', svg), hecho = $('[data-hecho]', svg);
+  const campo = (k: string) => form.elements.namedItem(k) as HTMLInputElement;
+  const pide = new URLSearchParams(location.search).get('servicio');
+  if (pide) $$('input[name=servicio]', form).forEach((r) => { if (r.value === pide) r.checked = true; });
+   
+  let W = 0, H = 0;
+  const lugar = (p: number) => { const t = p * 2 * (W + H), x = [W, W + H, 2 * W + H].findIndex((k) => t <= k); return x === 0 ? [t, 0, 0] : x === 1 ? [W, t - W, 90] : x === 2 ? [2 * W + H - t, H, 180] : [0, 2 * (W + H) - t, 270]; };
+  const pon = (p: number) => { const [x, y, r] = lugar(p); tij.setAttribute('transform', `translate(${x} ${y}) rotate(${r + 180})`); hecho.setAttribute('stroke-dashoffset', String(1 - p)); };
+  const mide = () => { W = form.offsetWidth; H = form.offsetHeight; $$('rect', svg).forEach((r) => { r.setAttribute('width', String(W)); r.setAttribute('height', String(H)); }); pon(0.02); hecho.setAttribute('stroke-dashoffset', '1'); };
+  const ro = new ResizeObserver(mide); ro.observe(form); mide();
+  const reglas: Record<string, () => string> = {
+    nombre: () => (campo('nombre').value.trim().length > 1 ? '' : 'Escribe tu nombre.'),
+    correo: () => (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(campo('correo').value.trim()) ? '' : 'Escribe un correo como nombre@empresa.com.'),
+    ruc: () => (!campo('ruc').value.trim() || /^(10|15|16|17|20)\d{9}$/.test(campo('ruc').value.trim()) ? '' : 'El RUC tiene 11 dígitos y empieza en 10, 15, 16, 17 o 20.'),
+    mensaje: () => (campo('mensaje').value.trim().length > 9 ? '' : 'Con una frase basta, pero que sea un poco más larga.'),
+    acepto: () => (campo('acepto').checked ? '' : 'Marca la casilla para poder responderte.'),
+  };
+  const revisa = (k: string) => { const m = reglas[k](); $(`[data-e="${k}"]`, form).textContent = m; campo(k).setAttribute('aria-invalid', String(!!m)); return !m; };
+  form.addEventListener('input', (e) => { const n = (e.target as HTMLInputElement).name; if (reglas[n] && campo(n).getAttribute('aria-invalid') === 'true') revisa(n); });
+  let enviado = false;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (enviado) return;
+    const mal = Object.keys(reglas).filter((k) => !revisa(k));
+    if (mal.length) { campo(mal[0]).focus(); return; }
+    enviado = true; ro.disconnect();
+    const ok = $('[data-ok]');
+    ok.textContent = `Listo, ${campo('nombre').value.trim()}. En el sitio real, este cupón ya estaría en la mesa del estudio y te escribirían a ${campo('correo').value.trim()}.`;
+    const fin = () => { ok.hidden = false; ok.focus({ preventScroll: true }); ok.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); };
+    if (reduce) { fin(); return; }
+    const v = { p: 0 };
+    gsap.timeline().to(v, { p: 1, duration: 1.9, ease: 'power1.inOut', onUpdate: () => pon(v.p) }).to([form, svg], { y: 26, rotation: 2.5, duration: 0.4, ease: 'back.out(2)' }).call(fin);
+  });
+</script>

@@ -1,0 +1,18 @@
+---
+ 
+import Video from './Video.astro';
+import { ruta } from '../datos/sitio.js';
+---
+
+<aside class="inter" data-aviso hidden aria-labelledby="cf-inter-t">
+  <div class="inter-v"><Video clip="recibos" /></div>
+  <button class="inter-x" type="button" aria-label="Cerrar el aviso"><svg viewBox="0 0 16 16" width="16" fill="none" stroke="currentColor" stroke-width="2.500" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button>
+  <div class="inter-t">
+    <h2 id="cf-inter-t">Tu próximo vencimiento</h2>
+    <p data-inter></p>
+    <a class="boton" href={ruta('mesa-de-montaje')}>Ver mis fechas</a>
+  </div>
+</aside>
+<script>
+  import '../scripts/aviso.js';
+</script>

@@ -1,0 +1,82 @@
+---
+import Marco from '../componentes/Marco.astro';
+import CabeceraPagina from '../componentes/CabeceraPagina.astro';
+import LlamadaFinal from '../componentes/LlamadaFinal.astro';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Equipo | Contabilidad';
+export const descripcion = 'El equipo de contadores, especialistas en planillas y en automatización. Perfiles de muestra.';
+---
+
+<Marco>
+  <CabeceraPagina
+    titular="Personas que <em>firman</em> lo que declaran"
+    frase="Un equipo de contadores públicos colegiados, especialistas en planillas y en automatización. (Perfiles de muestra.)"
+    clip="reel-planillas"
+  />
+
+  <section class="st-sec">
+    <div class="st-people fx-stagger fx-up">
+      <div class="st-person">
+        <h3>Carlos Vargas</h3>
+        <p class="st-person-r">Socio director, CPC</p>
+        <p>Más de 20 años llevando la contabilidad de empresas comerciales e industriales.</p>
+      </div>
+      <div class="st-person">
+        <h3>Lucía Huamán</h3>
+        <p class="st-person-r">Socia de tributación, CPC</p>
+        <p>Especialista en IGV, renta y atención de fiscalizaciones de SUNAT.</p>
+      </div>
+      <div class="st-person">
+        <h3>Jorge Salazar</h3>
+        <p class="st-person-r">Jefe de planillas</p>
+        <p>Lleva planillas, beneficios sociales y la preparación ante inspecciones de SUNAFIL.</p>
+      </div>
+      <div class="st-person">
+        <h3>Andrea Torres</h3>
+        <p class="st-person-r">Contadora senior, CPC</p>
+        <p>Responsable de cierres mensuales, libros electrónicos y estados financieros bajo NIIF.</p>
+      </div>
+      <div class="st-person">
+        <h3>Miguel Castillo</h3>
+        <p class="st-person-r">Responsable de automatizaciones</p>
+        <p>Mantiene las descargas de comprobantes, las conciliaciones y el panel del cliente.</p>
+      </div>
+      <div class="st-person">
+        <h3>Patricia Rojas</h3>
+        <p class="st-person-r">Coordinadora de constituciones</p>
+        <p>Acompaña la constitución de empresas y los trámites en SUNARP y SUNAT.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-sec st-alt">
+    <div class="st-cols st-split">
+      <div class="st-col" style="--w:40%">
+        <div class="st-split-l">
+          <h2 class="fx-words">¿Te gusta la contabilidad y la tecnología?</h2>
+          <p class="st-lead fx fx-blur fx-up fx-d2">Buscamos contadores y asistentes contables curiosos que quieran pasar menos tiempo digitando y más tiempo explicando los números.</p>
+          <p><a class="st-link-arrow" href={ruta('contacto')}>Enviar candidatura</a></p>
+        </div>
+      </div>
+      <div class="st-col" style="--w:60%">
+        <div class="st-list fx-stagger fx-up">
+          <div class="st-li">
+            <h3>Capacitación continua</h3>
+            <p>Cursos de actualización tributaria y laboral pagados por el estudio.</p>
+          </div>
+          <div class="st-li">
+            <h3>Modelo híbrido</h3>
+            <p>Flexibilidad real para organizar tu trabajo.</p>
+          </div>
+          <div class="st-li">
+            <h3>Línea de carrera clara</h3>
+            <p>De asistente a contador senior, con un plan revisado cada seis meses.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LlamadaFinal clips={[{ clip: 'reel-planillas' }]} />
+</Marco>

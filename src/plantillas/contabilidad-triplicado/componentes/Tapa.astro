@@ -1,0 +1,29 @@
+---
+
+import Medio from './Medio.astro';
+import Miga from './Miga.astro';
+import Titular from './Titular.astro';
+
+interface Props {
+  lomo: string;
+  titular: string;
+  frase: string;
+  clip?: string;
+  pagina?: string;
+}
+const { lomo, titular, frase, clip, pagina } = Astro.props;
+const objeto = Astro.slots.has('default');
+---
+
+<section class="tapa">
+  <div class="lomo" aria-hidden="true"><b>{lomo}</b><i class="aro"></i></div>
+  <div class:list={['tapa-in', !objeto && !clip && 'sola']}>
+    <div>
+      <Miga pagina={pagina} />
+      <Titular texto={titular} />
+      <p class="frase">{frase}</p>
+    </div>
+    {objeto && <div class="tapa-obj"><slot /></div>}
+    {!objeto && clip && <div class:list={['tapa-obj', 'foto', clip.startsWith('reel') && 'alta']}><Medio clip={clip} /></div>}
+  </div>
+</section>

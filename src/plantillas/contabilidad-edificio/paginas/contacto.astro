@@ -1,0 +1,95 @@
+---
+ 
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import { marca, niveles } from '../datos/sitio.js';
+
+export const titulo = 'Contacto | Cinco Pisos';
+export const descripcion = 'Escribe al estudio: elige el área, deja tu consulta y un contador te responde en horario de oficina.';
+---
+
+<Marco pagina="contacto" aviso={false}>
+  <section class="con">
+    <div class="con-c"><div class="vaso" data-vaso data-circulo>
+      <i data-nivel-v aria-hidden="true"></i>
+      <p class="vaso-t"><b data-p="nombre">Tu consulta</b><span data-p="area">Recepción</span><span role="status" data-p="falta">Faltan cuatro datos</span></p>
+    </div></div>
+    <div class="con-f">
+      <Volver />
+      <h1>Escríbenos</h1>
+      <form novalidate data-consulta>
+        <fieldset>
+          <legend>¿Con qué área quieres hablar?</legend>
+          <div class="areas">{niveles.map((p) => <label><input type="radio" name="piso" value={p.n} data-area={p.area} checked={p.n === 1} /><span>{p.area}</span></label>)}</div>
+        </fieldset>
+        <label class="campo">Tu nombre <input name="nombre" autocomplete="name" maxlength="60" aria-describedby="e-nombre" /><em id="e-nombre" data-e="nombre"></em></label>
+        <div class="dos">
+          <label class="campo">Correo <input name="correo" type="email" autocomplete="email" maxlength="80" aria-describedby="e-correo" /><em id="e-correo" data-e="correo"></em></label>
+          <label class="campo">RUC, si ya tienes <input name="ruc" inputmode="numeric" maxlength="11" aria-describedby="e-ruc" /><em id="e-ruc" data-e="ruc"></em></label>
+        </div>
+        <label class="campo">Qué necesitas <textarea name="mensaje" rows="3" maxlength="600" aria-describedby="e-mensaje"></textarea><em id="e-mensaje" data-e="mensaje"></em></label>
+        <div><label class="check"><input type="checkbox" name="acepto" aria-describedby="e-acepto" /><span>Acepto que usen mis datos para responder esta consulta</span></label><em id="e-acepto" data-e="acepto"></em></div>
+        <button class="boton" type="submit">Enviar la consulta</button>
+        <p class="nota">Formulario de muestra: todavía no envía datos a ningún lugar.</p>
+      </form>
+    </div>
+  </section>
+  <section class="visita">
+    <div class="visita-v"><Video clip="firma" alt="Dos personas se dan la mano en una oficina" /></div>
+    <div>
+      <h2>O ven a vernos</h2>
+      <dl>
+        <div><dt>Dirección</dt><dd>{marca.direccion}</dd></div>
+        <div><dt>Horario</dt><dd>{marca.horario}</dd></div>
+        <div><dt>Correo</dt><dd><a href={`mailto:${marca.correo}`}>{marca.correo}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${marca.whatsapp}`} target="_blank" rel="noopener">+51 999 000 000</a></dd></div>
+        <div><dt>Qué traer</dt><dd>Tu última declaración mensual y un recibo de ventas. Si todavía no tienes empresa, basta tu DNI.</dd></div>
+      </dl>
+    </div>
+  </section>
+</Marco>
+
+<script>
+  import { gsap } from 'gsap';
+  import { $, reduce } from '../scripts/util.js';
+  const form = $('[data-consulta]') as HTMLFormElement, vaso = $('[data-vaso]'), lleno = $('[data-nivel-v]');
+  const p = (k: string) => $(`[data-p="${k}"]`, vaso);
+  const campo = (k: string) => form.elements.namedItem(k) as HTMLInputElement;
+  const va = new URLSearchParams(location.search).get('piso');
+  if (va && /^[1-5]$/.test(va)) ($(`input[name=piso][value="${va}"]`, form) as HTMLInputElement).checked = true;
+  const reglas: Record<string, () => string> = {
+    nombre: () => (campo('nombre').value.trim().length > 1 ? '' : 'Escribe tu nombre.'),
+    correo: () => (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(campo('correo').value.trim()) ? '' : 'Escribe un correo como nombre@empresa.com.'),
+    ruc: () => (!campo('ruc').value.trim() || /^(10|15|16|17|20)\d{9}$/.test(campo('ruc').value.trim()) ? '' : 'El RUC tiene 11 dígitos y empieza en 10, 15, 16, 17 o 20.'),
+    mensaje: () => (campo('mensaje').value.trim().length > 9 ? '' : 'Cuéntanos un poco más, con una frase basta.'),
+    acepto: () => (campo('acepto').checked ? '' : 'Marca la casilla para poder responderte.'),
+  };
+  const pedidos = ['nombre', 'correo', 'mensaje', 'acepto'], cuantos = ['Todo listo para enviar', 'Falta un dato', 'Faltan dos datos', 'Faltan tres datos', 'Faltan cuatro datos'];
+  let antes = -1;
+  const pintar = () => {
+    const faltan = pedidos.filter((k) => reglas[k]()).length;
+    p('nombre').textContent = campo('nombre').value.trim().split(/\s+/)[0] || 'Tu consulta';
+    p('area').textContent = ($('input[name=piso]:checked', form) as HTMLInputElement).dataset.area!;
+    if (faltan !== antes) {
+      antes = faltan;
+      p('falta').textContent = cuantos[faltan];
+      gsap.to(lleno, { scaleY: 1 - faltan * 0.22, duration: reduce ? 0 : 0.9, ease: 'power3.inOut' });
+    }
+  };
+  const revisa = (k: string) => { const m = reglas[k](); $(`[data-e="${k}"]`, form).textContent = m; campo(k).setAttribute('aria-invalid', String(!!m)); return !m; };
+  let enviada = false;
+  form.addEventListener('input', (e) => { const n = (e.target as HTMLInputElement).name; enviada = false; antes = -1; pintar(); if (reglas[n] && campo(n).getAttribute('aria-invalid') === 'true') revisa(n); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const mal = Object.keys(reglas).filter((k) => !revisa(k));
+    if (mal.length) { campo(mal[0]).focus(); return; }
+    if (enviada) return;
+    enviada = true;
+    p('nombre').textContent = 'Listo';
+    p('falta').textContent = 'En el sitio real, tu consulta ya estaría en el estudio.';
+    if (innerWidth < 900) vaso.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    if (!reduce) gsap.fromTo(vaso, { scale: 0.82 }, { scale: 1, duration: 1, ease: 'expo.out' });
+  });
+  pintar();
+</script>

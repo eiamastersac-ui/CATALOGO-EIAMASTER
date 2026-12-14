@@ -1,0 +1,68 @@
+.tpl-contabilidad-poster {
+  --azul: #1b22c9; --ama: #ffe500; --riel: 176px; --abajo: 52px;
+  --linea: rgb(27 34 201 / 0.22);
+  font-family: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; line-height: 1.42; color: var(--azul); background: #fff; min-height: 100vh; overflow-x: clip;
+
+  *, *::before, *::after { box-sizing: border-box; }
+  :is(h1, h2, h3, p, ul, ol, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; }
+  ul, ol { list-style: none; }
+  h1, h2, h3 { font-weight: 850; line-height: 0.96; letter-spacing: -0.04em; text-wrap: balance; }
+  h1 { font-size: clamp(2.7rem, 5vw, 5rem); } h2 { font-size: clamp(2.1rem, 3.7vw, 3.7rem); } h3 { font-size: 1.4rem; letter-spacing: -0.025em; line-height: 1.05; }
+  a { color: inherit; text-underline-offset: 4px; } button, input, select { font: inherit; color: inherit; border-radius: 0; }
+  :focus-visible { outline: 4px solid var(--azul); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+  .medio { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--azul); }
+  [hidden] { display: none !important; }
+  .saltar { position: absolute; left: 0; top: -80px; z-index: 95; background: var(--ama); padding: 14px 20px; &:focus { top: 0; } }
+  .chico { font-size: 0.9rem; }
+  main, .pie { margin-left: var(--riel); }
+  main { background: repeating-linear-gradient(90deg, var(--linea) 0 1px, transparent 1px calc(100% / 12)); }
+
+  .bot { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 22px; background: #fff; color: var(--azul); border: 3px solid var(--azul); font-weight: 750; line-height: 1.1; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s;
+    &:hover { background: var(--ama); } &.lleno { background: var(--azul); color: #fff; &:hover { background: var(--ama); color: var(--azul); } } &[aria-pressed='true'] { background: var(--azul); color: #fff; } }
+  .acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .err { display: block; min-height: 1.4em; font-size: 0.94rem; font-weight: 700; color: #b00020; }
+
+  .cifra { position: relative; canvas { position: absolute; inset: 0; width: 100%; height: 100%; } video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; } }
+
+  input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 46px; margin: 0; background: linear-gradient(90deg, var(--azul) var(--v, 50%), rgb(27 34 201 / 0.2) 0) center / 100% 10px no-repeat; cursor: pointer;
+    &::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 46px; background: var(--ama); border: 4px solid var(--azul); cursor: grab; }
+    &::-moz-range-thumb { width: 18px; height: 38px; background: var(--ama); border: 4px solid var(--azul); border-radius: 0; cursor: grab; } }
+}
+
+.tpl-contabilidad-poster .riel {
+  position: fixed; left: 0; top: 0; bottom: 0; width: var(--riel); z-index: 50; background: var(--azul); color: #fff; display: flex; flex-direction: column;
+  .logo { display: block; padding: 20px 18px 22px; text-decoration: none; color: var(--ama); b { display: block; color: #fff; font-size: 1.95rem; font-weight: 850; letter-spacing: -0.05em; line-height: 1; margin-top: 12px; } .pt { fill: #fff; transition: transform 0.35s cubic-bezier(0.7, 0, 0.2, 1); } &:hover .pt { transform: translate(-6px, 0) ; } }
+  .abre { display: none; }
+  nav { display: flex; flex-direction: column; border-top: 1px solid rgb(255 255 255 / 0.4);
+    a { display: flex; align-items: center; min-height: 52px; padding: 0 18px; border-bottom: 1px solid rgb(255 255 255 / 0.4); font-weight: 700; text-decoration: none; background: linear-gradient(var(--ama), var(--ama)) 0 0 / 0 100% no-repeat; transition: background-size 0.28s cubic-bezier(0.7, 0, 0.2, 1), color 0.15s;
+      &:hover, &[aria-current] { background-size: 100% 100%; color: var(--azul); } } }
+  .wa { margin-top: auto; display: flex; align-items: center; gap: 10px; min-height: var(--abajo); padding: 0 18px; background: #fff; color: var(--azul); font-weight: 750; text-decoration: none; &:hover { background: var(--ama); } }
+  :focus-visible { outline-color: var(--ama); outline-offset: -5px; box-shadow: none; }
+}
+.tpl-contabilidad-poster .salida { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 22px 0 16px; background: var(--ama); color: var(--azul); font-weight: 800; text-decoration: none; svg { transition: transform 0.25s; } &:hover { text-decoration: underline; text-decoration-thickness: 3px; svg { transform: translateX(-7px); } } }
+
+.tpl-contabilidad-poster .pie {
+  position: relative; z-index: 2; background: var(--azul); color: #fff; overflow: hidden;
+  nav { display: grid; grid-template-columns: repeat(6, 1fr); a { min-height: 64px; display: flex; align-items: center; padding: 0 18px; font-weight: 750; text-decoration: none; border-right: 1px solid rgb(255 255 255 / 0.4); border-bottom: 1px solid rgb(255 255 255 / 0.4); &:hover { background: var(--ama); color: var(--azul); } } }
+  .pie-d { display: grid; grid-template-columns: repeat(4, 1fr); padding: 30px 0 0; p { padding: 0 18px; } p a { display: inline-block; padding: 8px 0; } }
+  .marcon { font-weight: 900; font-size: calc((100vw - var(--riel)) * 0.303); line-height: 0.8; letter-spacing: -0.065em; color: var(--ama); margin: 46px 0 -0.06em -0.04em; white-space: nowrap; }
+  :focus-visible { outline-color: var(--ama); box-shadow: none; }
+}
+.tpl-contabilidad-poster .aviso { position: fixed; right: 0; bottom: var(--abajo); z-index: 46; width: 260px; background: var(--ama); padding: 18px 18px 12px; font-weight: 600; line-height: 1.25; border: 3px solid var(--azul); border-right: 0;
+  b { display: block; font-size: 4.4rem; font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; margin-bottom: 10px; } a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; } button { position: absolute; right: 0; top: 0; width: 46px; height: 46px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; &:hover { background: var(--azul); color: var(--ama); } } }
+.tpl-contabilidad-poster .persianas { position: fixed; inset: 0; z-index: 90; visibility: hidden; pointer-events: none; display: grid; grid-template-columns: repeat(6, 1fr); i { background: var(--azul); transform: scaleY(0); margin-right: -1px; &:nth-child(3n + 2) { background: var(--ama); } &:nth-child(5) { background: #fff; } } }
+
+@media (max-width: 1180px) { .tpl-contabilidad-poster { --riel: 148px; .riel .logo b { font-size: 1.6rem; } .riel nav a, .riel .logo, .riel .wa { padding-inline: 14px; } } }
+@media (max-width: 1000px) {
+  .tpl-contabilidad-poster { --riel: 0px; font-size: 17px;
+    .riel { position: sticky; right: 0; bottom: auto; width: auto; height: 64px; flex-direction: row; align-items: stretch;
+      .logo { display: flex; align-items: center; gap: 10px; padding: 0 16px; svg { width: 34px; height: 34px; } b { margin: 0; font-size: 1.6rem; } }
+      .abre { display: block; margin-left: auto; min-width: 104px; background: var(--ama); color: var(--azul); border: 0; font-weight: 800; cursor: pointer; }
+      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--azul); height: calc(100dvh - 64px); &.on { display: grid; grid-auto-rows: 1fr; } a { font-size: 2.3rem; font-weight: 850; letter-spacing: -0.04em; padding: 0 16px; } }
+      .wa { position: fixed; right: 0; bottom: 0; width: 56px; height: 56px; padding: 0; justify-content: center; background: var(--azul); color: #fff; border: 3px solid #fff; border-width: 3px 0 0 3px; span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } }
+    main { background: repeating-linear-gradient(90deg, var(--linea) 0 1px, transparent 1px calc(100% / 4)); }
+    .pie { nav { grid-template-columns: 1fr 1fr; } .pie-d { grid-template-columns: 1fr; gap: 18px; } padding-bottom: 62px; .marcon { font-size: 29.8vw; } }
+    .aviso { left: 0; right: auto; bottom: 0; width: calc(100% - 56px); border: 0; border-top: 3px solid; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 10px 52px 10px 16px; font-size: 0.96rem; b { display: inline; font-size: 1.5rem; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .tpl-contabilidad-poster, .tpl-contabilidad-poster * { transition: none !important; animation: none !important; } }

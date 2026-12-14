@@ -1,0 +1,30 @@
+---
+ 
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Volver from '../componentes/Volver.astro';
+import { equipo, acuerdos } from '../datos/equipo.js';
+export const titulo = 'Nosotros | Doce Casillas';
+export const descripcion = 'Cuatro responsables para cerrar tu mes: quién registra, quién calcula, quién revisa y quién firma.';
+---
+<Marco pagina="nosotros">
+  <section class="casa" data-casa data-herramienta>
+    <div class="casa-t"><Volver /><h1>Cuatro personas cierran tu mes</h1></div>
+    <div class="capas casa-m" data-capas>{equipo.map((e, i) => <div data-capa class:list={[{ on: i === 3 }]}><Medio clip={e.clip} /></div>)}</div>
+    <div class="turnos" role="group" aria-label="Responsables del cierre">
+      {equipo.map((e, i) => <button type="button" data-rol-b={i} aria-pressed={i === 3 ? 'true' : 'false'} style={`--de:${e.de};--a:${e.a}`}><span>{e.n}</span></button>)}
+    </div>
+    <p class="turnos-e"><span>Empieza el mes</span><span>Se presenta tu declaración</span></p>
+    <div class="roles">
+      {equipo.map((e, i) => <article data-rol={i} class:list={[{ on: i === 3 }]}><h2>{e.mueve}</h2><p>{e.x}</p><ul>{e.hace.map((h) => <li>{h}</li>)}</ul></article>)}
+    </div>
+  </section>
+  <section class="pactos" data-entra>
+    <h2>Lo que firmamos contigo</h2>
+    <ol>{acuerdos.map((a) => <li><h3>{a.t}</h3><p>{a.x}</p></li>)}</ol>
+    <div class="pactos-m"><Medio clip="acuerdo" /></div>
+  </section>
+</Marco>
+<script>
+  import '../scripts/equipo.js';
+</script>

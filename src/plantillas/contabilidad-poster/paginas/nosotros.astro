@@ -1,0 +1,37 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import { equipo, tareas } from '../datos/equipo.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Nosotros | Cuadra';
+export const descripcion = 'Cuatro personas y ocho tareas: quién hace y quién revisa tu contabilidad.';
+---
+<Marco pagina="nosotros">
+  <section class="nos">
+    <h1>Cada tarea tiene un nombre al lado</h1>
+    <p class="nos-x">Toca una tarea y mira quién la hace y quién la revisa.</p>
+    <div class="nos-v"><Medio clip="reunion" /></div>
+  </section>
+  <section class="matriz" data-matriz data-herramienta>
+    <table>
+      <thead><tr><th scope="col">Tarea</th>{equipo.map((e, i) => <th scope="col" data-p={i}>{e.n}</th>)}</tr></thead>
+      <tbody>{tareas.map((t, k) => <tr data-t={k}><th scope="row"><button type="button" aria-pressed="false">{t.t}</button></th>{t.v.map((v) => <td class={v}>{v === 'h' ? 'Hace' : v === 'r' ? 'Revisa' : <span class="nada">No participa</span>}</td>)}</tr>)}</tbody>
+    </table>
+    <p class="lee" aria-live="polite" data-lee>Elige una tarea de la lista.</p>
+  </section>
+  <section class="quien">
+    <h2>Cuatro cargos, cuatro pesos distintos</h2>
+    <div class="quien-g">
+      <div class="q q0"><h3>{equipo[0].n}</h3><p>{equipo[0].x}</p></div>
+      <div class="q v1"><Medio clip="factura" /></div>
+      <div class="q q1"><h3>{equipo[1].n}</h3><p>{equipo[1].x}</p></div>
+      <div class="q q2"><h3>{equipo[2].n}</h3><p>{equipo[2].x}</p></div>
+      <div class="q v2"><Medio clip="tributo" /></div>
+      <div class="q q3"><h3>{equipo[3].n}</h3><p>{equipo[3].x}</p></div>
+    </div>
+    <p class="acc"><a class="bot lleno" href={ruta('contacto')}>Conocer a mi contador</a></p>
+  </section>
+</Marco>
+<script>
+  import '../scripts/matriz.js';
+</script>

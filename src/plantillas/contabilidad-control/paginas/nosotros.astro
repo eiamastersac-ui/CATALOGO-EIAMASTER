@@ -1,0 +1,45 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Remate from '../componentes/Remate.astro';
+import { equipo } from '../datos/equipo.js';
+export const titulo = 'Nosotros | Canal 621';
+export const descripcion = 'Los cuatro puestos que siguen tu contabilidad, qué hace cada uno y quién firma.';
+const tabla = [
+  ['Comprobantes', 'Descargarlos, registrarlos y validar los de tus proveedores.', 'Pedir factura con tu RUC en cada compra del negocio.'],
+  ['Clave SOL', 'Trabajar con un usuario secundario, de permisos limitados.', 'Guardar tu clave principal. Nunca te la pedimos.'],
+  ['Impuestos', 'Calcular, mostrarte el borrador y presentar.', 'Aprobar el borrador y hacer el pago.'],
+  ['Multas', 'Asumir las que salgan de un error nuestro.', 'Avisar a tiempo de ventas, préstamos y contrataciones.'],
+];
+---
+<Marco pagina="nosotros">
+  <section class="gente" data-gente>
+    <div class="gente-h"><h1>Cuatro personas siguen tu cuenta</h1><p>Toca un cargo para ver qué hace y qué te va a decir.</p></div>
+    <ul>
+      {equipo.map((e, i) => (
+        <li class:list={{ es: i === 0 }}>
+          <h2><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`p-${i}`}><span>{e.a}</span><i class="mini"><Medio clip={e.clip} decorativo /></i><span>{e.b}</span></button></h2>
+          <div class="abre-p" id={`p-${i}`}><div><div class="ficha-p">
+            <div class="foto"><Medio clip={e.clip} /></div>
+            <div><p class="habla">{e.habla}</p><p>{e.dato}</p></div>
+            <ul>{e.hace.map((h) => <li>{h}</li>)}</ul>
+          </div></div></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="trato">
+    <h2 data-desliza="-5">Cada parte, por escrito</h2>
+    <div class="trato-c">
+      <div class="foto" data-v="50"><Medio clip="senora" /></div>
+      <table>
+        <thead><tr><td></td><th scope="col">Nos toca</th><th scope="col">Te toca</th></tr></thead>
+        <tbody>{tabla.map(([a, b, c]) => <tr><th scope="row">{a}</th><td data-t="Nos toca">{b}</td><td data-t="Te toca">{c}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <Remate titular="También por partes" frase="Si ya tienes contador y solo te falta la planilla o una revisión, nos encargamos de esa parte." clip="empresas" />
+</Marco>
+<script>
+  import '../scripts/gente.js';
+</script>

@@ -1,0 +1,36 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Plano from '../componentes/Plano.astro';
+import Volver from '../componentes/Volver.astro';
+import { origenes, destinos } from '../datos/red.js';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Planifica tu ruta | Trasbordo';
+export const descripcion = 'Elige dónde está tu empresa y a dónde quieres llegar. Trazamos el recorrido con paradas, trasbordos y fechas.';
+---
+<Marco pagina="ruta" aviso={false}>
+  <section class="plan" data-plan data-ocupa>
+    <div class="plan-c">
+      <Volver />
+      <h1>Planifica tu ruta</h1>
+      <fieldset><legend><i class="pa"></i>¿Dónde estás?</legend><div class="ops">{origenes.map((o) => <label><input type="radio" name="de" value={o.id} checked={o.id === 'nueva'} /><span><b>{o.t}</b><small>{o.d}</small></span></label>)}</div></fieldset>
+      <fieldset><legend><i class="pa fin"></i>¿A dónde quieres llegar?</legend><div class="ops">{destinos.map((o) => <label><input type="radio" name="a" value={o.id} checked={o.id === 'mes'} /><span><b>{o.t}</b><small>{o.d}</small></span></label>)}</div></fieldset>
+      <fieldset data-ruc><legend>Último dígito de tu RUC</legend><div class="plan-d">{Array.from({ length: 10 }, (_, i) => <label><input type="radio" name="dig" value={i} /><span>{i}</span></label>)}</div></fieldset>
+    </div>
+    <div class="plan-m">
+      <div class="plan-r" aria-live="polite"><p data-resumen></p><button class="bt claro" type="button" data-repetir>Repetir el viaje</button></div>
+      <Plano />
+    </div>
+  </section>
+  <section class="itin" data-itin>
+    <div class="cont">
+      <div class="itin-t"><h2 data-itin-t>Tu recorrido</h2><p>Plazos de referencia en días hábiles, contados desde hoy. Notaría y SUNARP pueden tardar más.</p></div>
+      <ol data-paradas></ol>
+      <div class="itin-c"><div class="ventana"><Medio clip="reportes" alt="Dos personas revisando reportes impresos con una laptop" /></div><a class="bt" href={ruta('contacto')} data-enviar>Enviar esta ruta a un contador</a><button class="bt claro" type="button" data-imprimir>Imprimir mi itinerario</button></div>
+    </div>
+  </section>
+</Marco>
+<script>
+  import '../scripts/ruta.js';
+</script>

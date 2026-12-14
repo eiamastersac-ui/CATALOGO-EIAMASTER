@@ -1,0 +1,12 @@
+---
+ 
+import Medio from './Medio.astro';
+import { ruta } from '../datos/sitio.js';
+interface Props { titular: string; frase: string; clip?: string; boton?: string; ir?: string }
+const { titular, frase, clip = 'empresas', boton = 'Escribir al estudio', ir = 'contacto' } = Astro.props;
+---
+<section class="remate">
+  <h2 data-desliza="-4">{titular}</h2>
+  <div class="foto" data-v="60"><Medio clip={clip} /></div>
+  <div class="remate-t"><p>{frase}</p><a class="bt" href={ruta(ir)}>{boton}</a></div>
+</section>

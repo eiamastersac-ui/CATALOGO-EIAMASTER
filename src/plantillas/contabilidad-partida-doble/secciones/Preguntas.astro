@@ -1,0 +1,26 @@
+---
+import { preguntas } from '../datos/contenido.js';
+---
+
+<section class="band" id="preguntas" aria-labelledby="t-faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <header class="sec-head solo"><h2 id="t-faq">Lo que suelen preguntarnos antes de empezar</h2></header>
+      <p>Si tu duda no está aquí, escríbenos y te responde un contador, no un bot.</p>
+      <a class="btn ghost" href="https://wa.me/51999000000?text=Hola%2C%20tengo%20una%20consulta%20contable" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> Preguntar por WhatsApp</a>
+    </div>
+    <div class="faq">
+      {preguntas.map((p, i) => (
+        <details open={i === 0}><summary>{p.pregunta}</summary><p>{p.respuesta}</p></details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  import { $$ } from '../scripts/base.js';
+
+  const faqs = $$('.faq details');
+  faqs.forEach(d => d.addEventListener('toggle', () => { if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; }); }));
+</script>

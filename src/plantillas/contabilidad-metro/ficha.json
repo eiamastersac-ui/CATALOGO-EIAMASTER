@@ -1,0 +1,12 @@
+{
+  "titulo": "Trasbordo",
+  "categoria": "contabilidad",
+  "descripcion": "Estudio contable como una red de metro: seis servicios son seis líneas, un tren recorre la página, las ventanas llevan video y un planificador traza tu ruta con fechas.",
+  "thumbnail": "/previews/contabilidad-metro.jpg",
+  "tags": ["contabilidad", "multipágina", "interactivo", "video", "gsap"],
+  "paleta": ["#ffd200", "#15171a", "#d0202a", "#0a5fb8"],
+  "destacada": false,
+  "nuevo": true,
+  "estilo": "moderno",
+  "orden": 5
+}

@@ -1,0 +1,70 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Tapa from '../componentes/Tapa.astro';
+import Franja from '../componentes/Franja.astro';
+import Cierre from '../componentes/Cierre.astro';
+
+export const titulo = 'Sectores | Triplicado';
+export const descripcion = 'Qué temas tributarios y laborales se repiten en comercio, construcción, transporte, restaurantes y otros rubros.';
+
+const temas = [
+  { id: 'det', t: 'Detracciones', d: 'Tu cliente deposita una parte de la factura en tu cuenta del Banco de la Nación.' },
+  { id: 'per', t: 'Percepciones', d: 'Tu proveedor te cobra un adelanto del IGV que luego descuentas.' },
+  { id: 'inv', t: 'Inventario y costos', d: 'El resultado depende de contar bien lo que entra, sale y se pierde.' },
+  { id: 'pla', t: 'Planilla especial', d: 'Hay turnos, temporadas o un régimen laboral propio del rubro.' },
+  { id: 'gui', t: 'Guías de remisión', d: 'La mercadería que se mueve necesita su documento electrónico.' },
+  { id: 'exp', t: 'Saldo del exportador', d: 'El IGV de tus compras se puede compensar o pedir en devolución.' },
+];
+const rubros = [
+  ['Comercio', 'per inv gui', 'Inventario, margen por producto y percepciones en tus compras.'],
+  ['Construcción', 'det inv pla gui', 'Contratos por obra, valorizaciones y régimen de construcción civil.'],
+  ['Servicios a la minería', 'det pla', 'Grandes clientes que retienen o detraen, y personal en campamento.'],
+  ['Agroexportación', 'inv pla gui exp', 'Costos por campaña y planilla de temporada.'],
+  ['Restaurantes', 'inv pla', 'Muchas boletas, insumos que se pierden y turnos que rotan.'],
+  ['Transporte', 'det gui', 'Detracción del servicio, guías y control de combustible.'],
+  ['Servicios profesionales', 'det', 'Recibos por honorarios y facturas a empresas.'],
+  ['Asociaciones y ONG', 'pla', 'Rendición a donantes y proyectos con fondos separados.'],
+];
+---
+
+<Marco pagina="sectores">
+  <Tapa lomo="Sectores" titular="Dos negocios vecinos pueden tener impuestos muy distintos" frase="Elige un tema y verás en qué rubros aparece con más frecuencia." clip="reel-tesoreria" />
+  <section class="sec rub" data-rubros>
+    <div class="rub-f" role="group" aria-label="Filtrar por tema">
+      {temas.map((t) => <button type="button" aria-pressed="false" data-t={t.id} data-d={t.d}>{t.t}</button>)}
+    </div>
+    <p class="rub-d" aria-live="polite">Cada rubro con los temas que más se repiten.</p>
+    <ul>
+      {
+        rubros.map(([n, t, d]) => (
+          <li data-temas={t}>
+            <h2>{n}</h2>
+            <div>
+              <p>{d}</p>
+              <p class="rub-t">{temas.filter((x) => t.split(' ').includes(x.id)).map((x) => <span data-m={x.id}>{x.t}</span>)}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="nota">Es una guía general. Que un tema se aplique a tu empresa depende de la operación, el monto y tu régimen tributario.</p>
+  </section>
+  <Franja piezas={['promo-regimen', 'reel-renta', 'promo-planilla', 'reel-libros*', 'srv-constitucion', 'reel-contabilidad']} />
+  <Cierre titular="¿Tu rubro no está?" frase="Cuéntanos qué vendes y cómo cobras. Con eso ya podemos decirte qué temas te tocan." />
+</Marco>
+
+<script>
+  import { $, $$ } from '../scripts/util.js';
+  const raiz = $('[data-rubros]');
+  const texto = $('.rub-d', raiz);
+  const inicial = texto.textContent;
+  raiz.addEventListener('click', (e: Event) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-t]');
+    if (!b) return;
+    const t = b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.t!;
+    $$('[data-t]', raiz).forEach((x: HTMLElement) => x.setAttribute('aria-pressed', String(x.dataset.t === t)));
+    $$('[data-temas]', raiz).forEach((li: HTMLElement) => li.classList.toggle('no', !!t && !li.dataset.temas!.split(' ').includes(t)));
+    $$('[data-m]', raiz).forEach((m: HTMLElement) => m.classList.toggle('es', m.dataset.m === t));
+    texto.textContent = t ? b.dataset.d : inicial;
+  });
+</script>

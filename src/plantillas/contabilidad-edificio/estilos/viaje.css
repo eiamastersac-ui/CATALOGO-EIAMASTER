@@ -1,0 +1,70 @@
+ 
+.tpl-contabilidad-edificio {
+  & .viaje { position: relative; }
+  & .escena { position: relative; overflow: clip; }
+  & .disco { position: absolute; border-radius: 50%; background: var(--am); overflow: hidden; left: calc(62% - 50svh); top: calc(20svh - var(--cab)); width: 100svh; height: 100svh; }
+  & .cifra { position: absolute; left: var(--dx); top: var(--dy); translate: -50% -50%; font: 900 var(--f, 60vw)/0.72 var(--alta); letter-spacing: 0; }
+  & :is(.cifras, .espejo) { display: none; }
+  & .porta { position: relative; min-height: calc(100svh - var(--cab)); z-index: 2; }
+  & .porta h1 { position: absolute; left: var(--lado); right: var(--lado); top: clamp(0.5rem, 2.5svh, 2rem); font-size: inherit; line-height: 0.8; max-width: none; text-wrap: nowrap; }
+  & .palabra { display: block; font-size: calc((100vw - 2 * var(--lado)) / 3.88); font-weight: 900; letter-spacing: -0.015em; margin-left: -0.03em; white-space: nowrap; clip-path: inset(-120vh -2% -0.08em -2%); padding-bottom: 0.06em; & i { display: inline-block; font-style: normal; translate: 0 var(--sube, 0%); } }
+  & .bajo { display: block; font-size: clamp(3rem, 5.2vw, 6rem); margin-top: 0.1em; }
+  & .porta-t { position: absolute; left: var(--lado); bottom: clamp(1.75rem, 7svh, 5rem); width: min(19rem, 23vw); display: grid; gap: 1.4rem; justify-items: start; }
+  & .recorte { position: absolute; bottom: -1px; left: 56%; transform: translate(-50%, 0); width: auto; max-width: none; background: none; }
+  & .r-portada { left: calc(62% + 17svh); height: 66svh; clip-path: circle(50svh at 13.9svh 36svh); filter: grayscale(1) contrast(1.12); }
+  & .r-senora { filter: grayscale(1) contrast(1.12); }
+  & .nivel { display: grid; grid-template-columns: auto minmax(0, 26rem) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding: 4rem var(--lado); border-top: 1px solid var(--tn); }
+  & .cifra-q { font: 900 clamp(12rem, 34vw, 32rem)/0.74 var(--alta); }
+  & .nivel-t { display: grid; gap: 1.1rem; justify-items: start; & h2 { font-size: clamp(2.9rem, 5vw, 5.4rem); line-height: 0.88; } & .area { font-weight: 650; font-size: 1.125rem; } }
+  & .ventana { aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #111; position: relative; & video { width: 100%; height: 100%; object-fit: cover; } }
+  & .nivel .r-senora { position: static; transform: none; width: 100%; height: auto; }
+  & .viaje:not(.viva) .disco { clip-path: inset(0 0 20svh 0); }
+  & .niveles { display: none; }
+
+  & .viaje.viva {
+    height: 660svh;
+    & .escena { position: sticky; top: 0; height: 100svh; margin-top: calc(var(--cab) * -1); }
+    & .cifras { display: block; position: absolute; inset: 0; }
+    & .espejo { display: block; position: absolute; left: 0; top: 0; width: var(--W); height: var(--H); pointer-events: none; }
+    & .disco { will-change: left, top, width; }
+    & .disco .cifra { color: #fff; }
+    & .ventana .cifra { color: var(--am); }
+    & .cifra-q { display: none; }
+    & .porta { position: absolute; inset: var(--cab) 0 0; min-height: 0; pointer-events: none; & a { pointer-events: auto; } & :is(.bajo, .porta-t) { transition: opacity 0.3s, translate 0.3s; } &.fuera :is(.bajo, .porta-t) { opacity: 0; translate: 0 -30px; & a { pointer-events: none; } } }
+    & .nivel { display: block; position: absolute; inset: 0; padding: 0; border: 0; pointer-events: none; }
+    & .ventana { position: absolute; will-change: left, top, width; & video { position: absolute; inset: 0; } }
+    & .nivel-t { position: absolute; z-index: 3; visibility: hidden; opacity: 0; transition: opacity 0.22s, visibility 0s 0.22s; & > * { translate: 0 34px; transition: translate 0.25s; } }
+    & .es .nivel-t { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity 0.35s; & > * { translate: 0 0; transition: translate 0.65s cubic-bezier(0.16, 0.8, 0.2, 1); } & > :nth-child(2) { transition-delay: 0.04s; } & > :nth-child(3) { transition-delay: 0.08s; } & > :nth-child(4) { transition-delay: 0.12s; } }
+    & .nivel .r-senora { position: absolute; left: 40%; bottom: -13svh; height: min(70svh, 51vw); width: auto; z-index: 2; }
+    & :is(.nivel-5, .nivel-4) .nivel-t { left: 65%; right: calc(var(--lado) + 72px); top: 50%; transform: translateY(-46%); }
+    & .nivel-3 .nivel-t { left: 32%; right: calc(var(--lado) + 72px); top: calc(var(--cab) + 5svh); grid-template-columns: 1.25fr 1fr; column-gap: 3vw; & h2 { grid-row: 2 / 4; } & .area { grid-column: 1 / -1; } }
+    & .nivel-2 .nivel-t { left: var(--lado); width: 25%; top: 50%; transform: translateY(-46%); }
+    & .nivel-1 .nivel-t { left: 67%; right: calc(var(--lado) + 72px); top: calc(var(--cab) + 5svh); }
+    & .niveles { display: block; position: absolute; z-index: 4; right: clamp(0.6rem, 1.6vw, 1.5rem); top: 62%; translate: 0 -50%;
+      & a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; position: relative; text-decoration: none; font: 800 1.6rem/1 var(--alta); transition: background 0.25s, color 0.25s; background: #fff; border: 1px solid var(--tn); margin-top: -1px;
+        & span { position: absolute; right: calc(100% + 0.5rem); padding: 0.3rem 0.8rem; background: var(--tn); color: #fff; font: 600 0.95rem/1.4 'Libre Franklin Variable', sans-serif; border-radius: 99px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+        &[aria-current] { background: var(--tn); color: #fff; }
+        &:hover span, &:focus-visible span { opacity: 1; }
+      }
+    }
+    &.sale .niveles { opacity: 0; visibility: hidden; transition: opacity 0.25s; }
+  }
+
+  @media (max-width: 819px), (max-aspect-ratio: 10/11) {
+    & .porta h1 { top: 1rem; }
+    & .bajo { font-size: 14vw; margin-top: 0.02em; }
+    & .porta-t { left: var(--lado); right: auto; top: calc(43vw + 1rem); bottom: auto; width: min(21rem, calc(100% - 2 * var(--lado))); gap: 0.9rem; }
+    & .r-portada { --hh: min(46svh, 104vw); left: calc(101% - var(--hh) * 0.468); height: var(--hh); clip-path: none; }
+    & .disco { left: 4vw; top: auto; width: 100vw; height: 100vw; }
+    & .viaje:not(.viva) .disco { top: calc(100svh - 80vw); clip-path: inset(0 0 calc(20vw + var(--cab)) 0); }
+    & .nivel { grid-template-columns: auto 1fr; & .nivel-t { grid-column: 1 / -1; } }
+    & .viaje.viva {
+      height: 600svh;
+      & .nivel .nivel-t { left: var(--lado); right: var(--lado); top: 53svh; width: auto; transform: none; display: grid; grid-template-columns: none; gap: 0.6rem; & h2 { grid-row: auto; font-size: clamp(2.7rem, min(12vw, 6.8svh), 4.6rem); } }
+      & .nivel-1 .nivel-t { top: calc(var(--cab) + 3svh); right: 34%; }
+      & .nivel .r-senora { left: 50%; bottom: -2svh; height: min(38svh, 68vw); }
+      & .niveles { right: auto; left: var(--lado); top: auto; bottom: 1.1rem; translate: none; & ol { display: flex; } & a { margin: 0 -1px 0 0; } & span { display: none; } }
+    }
+  }
+  @media (max-height: 620px) and (min-width: 820px) { & .viaje.viva .nivel-t { gap: 0.6rem; & h2 { font-size: 2.7rem; } } }
+}

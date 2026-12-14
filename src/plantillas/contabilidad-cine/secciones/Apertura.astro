@@ -1,0 +1,35 @@
+---
+ 
+import Video from '../componentes/Video.astro';
+import { ruta } from '../datos/sitio.js';
+---
+
+<section class="apertura" data-apertura>
+  <h1><span>El cierre</span> <span>del mes</span></h1>
+  <div class="ap-pie">
+    <p class="sub">Corte Final lleva la contabilidad, los impuestos y la planilla de tu empresa en Lima.</p>
+    <p class="ap-b"><a class="boton" href={ruta('contacto')}>Pedir una cita</a><a class="boton boton-2" href="#pelicula">Ver cómo trabajamos</a></p>
+  </div>
+  <div class="ap-v"><Video clip="trailer" alt="Escenas de una oficina contable: una reunión, documentos, calculadoras y un apretón de manos" /></div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { $, $$, reduce } from '../scripts/util.js';
+  gsap.registerPlugin(ScrollTrigger);
+  const ap = $('[data-apertura]');
+  if (!reduce) {
+    const v = $('.ap-v', ap), lineas = $$('h1 span', ap);
+    gsap.timeline({ delay: 0.1 })
+      .from(lineas, { yPercent: 60, clipPath: 'inset(0 0 100% 0)', duration: 1, stagger: 0.12, ease: 'expo.out', clearProps: 'clipPath' })
+      .from($$('.ap-pie > *', ap), { y: 22, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', clearProps: 'all' }, 0.35)
+      .from($('video', v), { scale: 1.18, duration: 1.6, ease: 'expo.out' }, 0.1);
+     
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 820px)', () => {
+      gsap.timeline({ scrollTrigger: { trigger: ap, start: 'top 72px', end: 'bottom 35%', scrub: 0.4 }, defaults: { ease: 'none' } })
+        .to(v, { clipPath: 'inset(0px 0px)' }, 0).to(lineas[0], { x: '-9vw' }, 0).to(lineas[1], { x: '7vw' }, 0);
+    });
+  }
+</script>

@@ -1,0 +1,27 @@
+---
+import Digitos from './Digitos.astro';
+
+interface Props {
+  nombre: string;
+}
+---
+
+<div class="alm" data-almanaque>
+  <div class="alm-hoja" aria-live="polite">
+    <div class="alm-cab"><span data-mes>Tu fecha</span></div>
+    <div class="alm-num num" data-dia>?</div>
+    <p data-txt>Elige el último dígito de tu RUC</p>
+  </div>
+  <div class="alm-lado">
+    <Digitos nombre={Astro.props.nombre} />
+    <ul class="alm-sig num" data-sig></ul>
+    <p class="nota">
+      Cronograma de obligaciones mensuales 2026 de SUNAT, consultado el 10 de diciembre de 2026. Confírmalo en{' '}
+      <a href="https://www.sunat.gob.pe/orientacion/cronogramas/2026/cObligacionMensual2026.html" target="_blank" rel="noopener">sunat.gob.pe</a>.
+    </p>
+  </div>
+</div>
+
+<script>
+  import '../scripts/almanaque.js';
+</script>

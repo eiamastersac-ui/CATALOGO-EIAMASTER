@@ -1,0 +1,23 @@
+ 
+export const casos = [
+  { id: 'igv', mesa: 'Minimarket', foto: 't-monedas', clip: 'monedas', alt: 'Manos contando monedas junto a una libreta', t: 'Vende bien y no le alcanza para el IGV',
+    llega: 'El dinero de las ventas entra y sale de la misma caja. Cuando vence la declaración, el IGV ya se gastó en mercadería.',
+    pasos: ['Separamos el IGV de cada venta en una cuenta aparte.', 'Cruzamos las compras para usar el crédito fiscal que corresponde.', 'Avisamos el monto estimado una semana antes del vencimiento.'],
+    queda: 'Un monto separado cada semana y una fecha conocida.', s: 'impuestos' },
+  { id: 'cuadre', mesa: 'Restaurante', foto: 't-calculadora', clip: 'teclas', alt: 'Calculadora sobre una mesa de madera clara', t: 'La caja del día no cuadra con las boletas',
+    llega: 'Hay pagos con tarjeta, billetera digital y efectivo. El total del cuaderno nunca coincide con lo emitido.',
+    pasos: ['Ordenamos las ventas por medio de pago.', 'Comparamos el reporte del POS y del banco con los comprobantes.', 'Dejamos un formato de arqueo que el cajero llena en cinco minutos.'],
+    queda: 'Un arqueo diario y diferencias explicadas el mismo día.', s: 'mensual' },
+  { id: 'esquela', mesa: 'Ferretería', foto: 't-papeles', clip: 'papeles', alt: 'Hombre de oficina rodeado de montones de papeles', t: 'Llegó una esquela por ventas omitidas',
+    llega: 'SUNAT tiene registrados comprobantes que no aparecen en la declaración del mes.',
+    pasos: ['Comparamos lo declarado con el SIRE comprobante por comprobante.', 'Separamos errores de digitación, notas de crédito y omisiones.', 'Respondemos dentro del plazo con sustento o rectificamos.'],
+    queda: 'Una respuesta presentada y un control mensual para que no se repita.', s: 'impuestos' },
+  { id: 'primer', mesa: 'Cafetería', foto: 't-planilla', clip: 'pantalla', alt: 'Persona revisando una hoja de cálculo', t: 'La primera ayudante entra el lunes',
+    llega: 'El negocio nunca tuvo planilla y no sabe qué presentar ni cuánto cuesta.',
+    pasos: ['Revisamos si conviene inscribirse en el REMYPE.', 'Preparamos contrato y alta en el T-Registro antes de que empiece.', 'Calculamos la primera boleta y programamos el PLAME.'],
+    queda: 'Una trabajadora registrada desde su primer día y un costo mensual conocido.', s: 'planillas' },
+  { id: 'banco', mesa: 'Taller', foto: 't-cuentas', clip: 'graficos', alt: 'Mano señalando un gráfico junto a una calculadora', t: 'El banco pide un balance que no existe',
+    llega: 'La empresa declara todos los meses, pero nadie armó sus estados financieros.',
+    pasos: ['Reconstruimos saldos con bancos, comprobantes e inventario.', 'Corregimos lo que no tiene sustento.', 'Preparamos los estados y los explicamos antes de la reunión.'],
+    queda: 'Estados firmados y libros listos para seguir mes a mes.', s: 'estados' },
+];

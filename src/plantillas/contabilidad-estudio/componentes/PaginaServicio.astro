@@ -1,0 +1,107 @@
+---
+ 
+import Marco from './Marco.astro';
+import CabeceraPagina from './CabeceraPagina.astro';
+import LlamadaFinal from './LlamadaFinal.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+
+interface Props {
+  id: string;
+}
+const s = servicios.find((x) => x.id === Astro.props.id);
+if (!s) throw new Error(`No existe el servicio ${Astro.props.id} en datos/servicios.js`);
+---
+
+<Marco>
+  <CabeceraPagina
+    titular={s.titular}
+    frase={s.frase}
+    clip={s.clip}
+    boton={{ t: 'Solicitar propuesta', href: ruta('contacto') }}
+    enlace={{ t: 'Todos los servicios', href: ruta('servicios') }}
+  />
+
+  <section class="st-sec st-alt">
+    <div class="st-cols st-split">
+      <div class="st-col" style="--w:42%">
+        <div class="st-split-l">
+          <h2 class="fx-words">Qué incluye</h2>
+          <p class="st-lead fx fx-blur fx-up fx-d2">{s.resumen}</p>
+          <div class="st-receipt fx fx-up fx-d2">
+            <h3>Entregables</h3>
+            <ul class="st-ticks">
+              {s.entregables.map((e) => <li>{e}</li>)}
+            </ul>
+          </div>
+          <p><a class="st-link-arrow" href={ruta('contacto')}>Hablar con un contador</a></p>
+        </div>
+      </div>
+      <div class="st-col" style="--w:58%">
+        <div class="st-list fx-stagger fx-up">
+          {
+            s.incluye.map((i) => (
+              <div class="st-li">
+                <h3>{i.t}</h3>
+                <p>{i.d}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-sec st-story">
+    <div class="st-cols st-story-cols">
+      <div class="st-col" style="--w:42%">
+        <div class="st-story-l">
+          <h2 class="fx-words">Cómo lo hacemos</h2>
+          <p class="st-lead fx fx-blur fx-up fx-d2">
+            Así trabajamos este servicio, con un contador responsable de principio a fin.
+          </p>
+        </div>
+      </div>
+      <div class="st-col" style="--w:58%">
+        <div class="st-steps">
+          {
+            s.pasos.map((p) => (
+              <div class="st-step">
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-sec st-alt">
+    <div class="st-cols st-split">
+      <div class="st-col" style="--w:40%">
+        <div class="st-split-l">
+          <h2 class="fx-words">Resolvemos tus dudas</h2>
+          <p class="st-lead fx fx-blur fx-up fx-d2">
+            Si tu pregunta no está aquí, escríbenos y te responde un contador.
+          </p>
+          <p><a class="st-link-arrow" href={ruta('contacto')}>Escribirnos</a></p>
+        </div>
+      </div>
+      <div class="st-col" style="--w:60%">
+        <div class="st-faq">
+          {
+            s.dudas.map((q) => (
+              <details class="st-duda">
+                <summary>{q.t}</summary>
+                <p>{q.d}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LlamadaFinal clips={[{ clip: s.clipFinal }]} />
+</Marco>

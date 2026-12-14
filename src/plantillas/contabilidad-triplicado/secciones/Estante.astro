@@ -1,0 +1,58 @@
+---
+ 
+import Medio from '../componentes/Medio.astro';
+import Titular from '../componentes/Titular.astro';
+import { archivadores, ruta } from '../datos/sitio.js';
+---
+
+<section class="port oscuro">
+  <div class="port-t">
+    <Titular texto="Contabilidad que puedes abrir y entender" />
+    <div>
+      <p class="frase">
+        Llevamos los libros, impuestos y planillas de empresas en el Perú. Cada documento queda en tres copias: la tuya, la de SUNAT y la del archivo.
+      </p>
+      <div class="acc">
+        <a class="bt" href={ruta('contacto')}>Pedir una reunión</a>
+        <a class="bt bt-linea" href={ruta('app')}>Abrir un archivo de ejemplo</a>
+      </div>
+    </div>
+  </div>
+  <ul class="estante" aria-label="Páginas del sitio">
+    {
+      archivadores.map((a, i) => (
+        <li style={`--n:${i}`} data-color={a.color} class:list={[a.id === 'servicios' && 'fijo']}>
+          <a href={ruta(a.id)} data-lomo>
+            <span class="est-et">{a.t}</span>
+            <span class="est-m"><Medio clip={a.clip} decorativo /></span>
+            <span class="est-d">{a.d}</span>
+            <i class="aro" aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  for (const a of document.querySelectorAll<HTMLElement>('[data-lomo]')) {
+    a.addEventListener('click', () => a.style.setProperty('view-transition-name', 'lomo'));
+  }
+   
+  const estante = document.querySelector<HTMLElement>('.estante')!;
+  if (matchMedia('(min-width: 821px) and (prefers-reduced-motion: no-preference)').matches) {
+    const lomos = [...estante.children];
+    const inicio = lomos.findIndex((l) => l.classList.contains('fijo'));
+    let i = 0;
+    const abrir = (n: number) => lomos.forEach((l, k) => l.classList.toggle('fijo', k === n));
+    const reloj = setInterval(() => {
+      if (i < lomos.length) abrir(i++);
+      else parar();
+    }, 1100);
+    const parar = () => { clearInterval(reloj); abrir(inicio); };
+    for (const ev of ['pointerenter', 'focusin', 'pointerdown']) estante.addEventListener(ev, parar, { once: true });
+  }
+  addEventListener('pageshow', () => {
+    for (const a of document.querySelectorAll<HTMLElement>('[data-lomo]')) a.style.removeProperty('view-transition-name');
+  });
+</script>

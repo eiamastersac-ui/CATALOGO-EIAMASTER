@@ -1,0 +1,48 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import { servicios } from '../datos/servicios.js';
+import { media, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Servicios | Corte Final';
+export const descripcion = 'Los seis servicios del estudio: qué incluye cada uno y cuándo lo necesitas.';
+---
+
+<Marco pagina="servicios">
+  <section class="hoja" data-herramienta data-hoja>
+    <div class="hoja-h"><Volver /><h1>Servicios</h1><p>Elige uno y mira qué recibes y cuándo lo necesitas.</p></div>
+    <ul>
+      {servicios.map((s, i) => (
+        <li id={s.id} class:list={[i === 0 && 'es']}>
+          <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`visor-${s.id}`}>
+            <span class="neg" aria-hidden="true">{[1, 2, 3, 4].map((k) => <img src={media(`f-${s.id}-${k}.jpg`)} alt="" width="300" height="200" loading="lazy" />)}</span>
+            <strong>{s.nombre}</strong>
+          </button>
+          <div class="visor" id={`visor-${s.id}`}>
+            <div class="visor-v"><Video clip={s.clip} alt={s.alt} data-apagado={i === 0 ? undefined : ''} /></div>
+            <h2>{s.nombre}</h2>
+            <p>{s.d}</p>
+            <dl><div><dt>Te entregamos</dt><dd><ul>{s.recibes.map((r) => <li>{r}</li>)}</ul></dd></div><div><dt>Cuándo</dt><dd>{s.cuando}</dd></div></dl>
+            <a class="boton" href={`${ruta('contacto')}?servicio=${s.id}`}>Consultar por este servicio</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="remate remate-papel"><Video clip="numeros" /><div><h2>¿No sabes cuál te toca?</h2><p>Ordena los pasos de un mes normal y mira qué pasa en cada uno. Te ayuda a ubicar en qué parte necesitas ayuda.</p><a class="boton" href={ruta('mesa-de-montaje')}>Ordenar el cierre</a></div></section>
+</Marco>
+
+<script>
+  import { $, $$, reduce } from '../scripts/util.js';
+  const filas = $$('[data-hoja] > ul > li');
+  const ver = (li: HTMLElement, mover = false) => {
+    filas.forEach((f) => { const si = f === li; f.classList.toggle('es', si); $('button', f).setAttribute('aria-expanded', String(si)); $('video', f).toggleAttribute('data-apagado', !si); });
+    document.dispatchEvent(new Event('cf-videos'));
+    if (mover && innerWidth < 1000) requestAnimationFrame(() => li.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }));
+  };
+  filas.forEach((f) => $('button', f).addEventListener('click', () => ver(f, true)));
+  const deHash = () => { const f = filas.find((x) => '#' + x.id === location.hash); if (f) { ver(f, true); if (innerWidth >= 1000) scrollTo(0, 0); } };
+  addEventListener('hashchange', deHash);
+  deHash();
+</script>

@@ -1,0 +1,17 @@
+---
+import { marca, menu, ruta } from '../datos/sitio.js';
+import { servicios } from '../datos/servicios.js';
+import { rasga } from '../dibujo/papel.js';
+import Pieza from './Pieza.astro';
+---
+
+<footer class="pie" style={`clip-path:${rasga(41, 't', 20, 60)}`}>
+  <div class="pie-in">
+    <div class="pie-m"><p class="pie-t">Lo que sobra también se guarda</p><p>Estudio contable en Barranco. Aquí abajo quedan los retazos: direcciones, horarios y todas las páginas.</p></div>
+    <nav aria-label="Páginas del pie"><h2>Páginas</h2><ul>{menu.map((m) => <li><a href={ruta(m.id)}>{m.t}</a></li>)}</ul></nav>
+    <nav aria-label="Servicios del pie"><h2>Servicios</h2><ul>{servicios.map((s) => <li><a href={`${ruta('servicios')}#${s.id}`}>{s.nombre}</a></li>)}</ul></nav>
+    <div><h2>Contacto</h2><ul><li><a href={`mailto:${marca.correo}`}>{marca.correo}</a></li><li><a href={`https://wa.me/${marca.whatsapp}`} target="_blank" rel="noopener">+51 999 000 000</a></li><li><span>{marca.direccion}</span></li><li><span>{marca.horario}</span></li></ul></div>
+    <Pieza id="grapadora" clase="pie-g" /><Pieza id="moneda" clase="pie-mo" /><Pieza id="moneda2" clase="pie-mo2" />
+  </div>
+  <div class="pie-f"><p>© 2026 Estudio {marca.nombre}. Sitio de muestra con datos de ejemplo. Las personas son imágenes de archivo.</p><button type="button" data-pausa>Pausar los videos</button><a href="#top">Volver arriba</a></div>
+</footer>

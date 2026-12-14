@@ -1,0 +1,52 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import { planos } from '../datos/montaje.js';
+import { media, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Ordena tu cierre | Corte Final';
+export const descripcion = 'Ordena los siete pasos del cierre contable del mes y mira en qué fecha cae cada uno según tu RUC.';
+const inicio = [1, 0, 3, 2, 5, 4, 6];
+---
+
+<Marco pagina="mesa-de-montaje" aviso={false}>
+  <section class="mesa" data-herramienta data-montaje>
+    <div class="mesa-h"><Volver /><h1>Ordena el cierre del mes</h1><p>Los siete pasos están mezclados. Ponlos en orden y compruébalo: si falta algo antes, el cierre se detiene ahí.</p></div>
+    <div class="monitor">
+      {planos.map((p) => <Video clip={p.clip} data-plano={p.id} data-apagado />)}
+      <p class="sub es" data-sub aria-live="polite">Arrastra un paso o usa sus flechas.</p>
+    </div>
+    <div class="mesa-c">
+      <button class="boton reproducir" type="button" data-play><svg viewBox="0 0 20 20" width="22" aria-hidden="true"><path d="M4 2v16l14-8z" fill="currentColor"/></svg><span>Comprobar</span></button>
+      <button class="boton boton-2" type="button" data-resuelve>Ordenar por mí</button>
+      <div class="mesa-r"><p id="cf-ruc">Último dígito de tu RUC, para las fechas</p>
+        <div class="digitos" role="group" aria-labelledby="cf-ruc">{['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d, i) => <button type="button" data-d={d} aria-pressed={i === 0 ? 'true' : 'false'}>{d}</button>)}</div>
+      </div>
+    </div>
+    <div class="linea" data-linea>
+      <div class="regla" aria-hidden="true">{Array.from({ length: 29 }, () => <i></i>)}</div>
+      <ol>
+        {inicio.map((k) => { const p = planos[k]; return (
+          <li data-id={p.id}>
+            <div class="plano"><img src={media(`${p.clip}.jpg`)} alt="" draggable="false" width="240" height="135" /><span class="asa" aria-hidden="true"><svg viewBox="0 0 12 18" width="14"><path d="M2 2h2v2H2zM8 2h2v2H8zM2 8h2v2H2zM8 8h2v2H8zM2 14h2v2H2zM8 14h2v2H8z" fill="currentColor"/></svg></span><strong>{p.t}</strong><time data-fecha></time></div>
+            <div class="plano-b"><button type="button" data-m="-1" aria-label={`Mover antes: ${p.t}`}><svg viewBox="0 0 20 20" width="18"><path d="M14 2v16L3 10z" fill="currentColor"/></svg></button><button type="button" data-m="1" aria-label={`Mover después: ${p.t}`}><svg viewBox="0 0 20 20" width="18"><path d="M6 2v16l11-8z" fill="currentColor"/></svg></button></div>
+          </li>
+        ); })}
+      </ol>
+      <i class="aguja" aria-hidden="true"></i>
+    </div>
+    <p class="mesa-res" data-res hidden></p>
+  </section>
+
+  <section class="guia">
+    <h2>Por qué este orden y no otro</h2>
+    <ol>{planos.map((p) => <li><h3>{p.t}</h3><p>{p.d} Va aquí porque {p.porque}.</p></li>)}</ol>
+    <p class="nota">Las fechas cuentan días hábiles hacia atrás desde tu vencimiento en el cronograma SUNAT 2026. Son la forma en que trabaja este estudio de ejemplo, no un plazo legal, salvo la del vencimiento.</p>
+  </section>
+  <section class="remate"><Video clip="numeros" /><div><h2>¿Prefieres solo ver el resultado?</h2><p>Nosotros cerramos tu mes completo. Tú recibes el monto antes de pagar y la constancia después.</p><a class="boton" href={ruta('contacto')}>Pedir una cita</a></div></section>
+</Marco>
+
+<script>
+  import '../scripts/montaje.js';
+</script>

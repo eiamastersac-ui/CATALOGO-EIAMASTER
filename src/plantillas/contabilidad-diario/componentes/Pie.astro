@@ -1,0 +1,12 @@
+---
+import { marca, menu, ruta } from '../datos/sitio.js';
+---
+<footer class="pie">
+  <a class="pie-n" href={ruta()} aria-label={`${marca.nombre}, ir a Inicio`}>{marca.nombre}</a>
+  <div class="pie-g">
+    <p class="pie-l">Este diario se compone, se revisa y se firma en Lima. Si algo no cuadra, publicamos la corrección el mismo día.</p>
+    <ul>{menu.map((m, i) => <li><a href={ruta(m.id)}><span>{m.t}</span><b>{i + 1}</b></a></li>)}</ul>
+    <address><a href={`mailto:${marca.correo}`}>{marca.correo}</a><span>{marca.direccion}</span><span>{marca.horario}</span></address>
+  </div>
+  <div class="pie-f"><button type="button" data-pausa>Pausar los videos</button><a href="#top">Volver arriba</a><p>Plantilla de muestra: nombre, contacto y situaciones son de ejemplo.</p></div>
+</footer>

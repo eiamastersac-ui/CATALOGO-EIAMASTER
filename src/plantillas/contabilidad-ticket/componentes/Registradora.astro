@@ -1,0 +1,25 @@
+---
+ 
+import { marca, menu, ruta } from '../datos/sitio.js';
+interface Props { pagina: string }
+const { pagina } = Astro.props;
+const actual = menu.find((m) => m.id === pagina)?.t ?? 'Inicio';
+---
+<header class="caja-fija">
+  <div class="ranura" aria-hidden="true"></div>
+  <div class="caja-in">
+    <a class="logo" href={ruta()} aria-label={`${marca.nombre}, ir a Inicio`}>{marca.nombre}</a>
+    <div class="visor" aria-hidden="true"><span data-visor>{actual}</span><i></i></div>
+    <nav class="teclado" id="teclado" aria-label="Principal">
+      {menu.map((m) => (
+        <a class:list={['tecla', { roja: m.id === 'contacto' }]} href={ruta(m.id)} aria-current={m.id === pagina ? 'page' : undefined}>{m.t}{m.id === 'contacto' && <b class="cuenta" data-cuenta hidden></b>}</a>
+      ))}
+      <button class="tecla gris solo-cel" type="button" data-pausa>Pausar los videos</button>
+    </nav>
+    <div class="movil">
+      <a class="tecla" href={ruta()} aria-current={pagina === '' ? 'page' : undefined}>Inicio</a>
+      <button class="tecla" type="button" aria-expanded="false" aria-controls="teclado" data-menu>Menú</button>
+      <a class="tecla roja" href={ruta('contacto')} aria-current={pagina === 'contacto' ? 'page' : undefined}>Contacto<b class="cuenta" data-cuenta hidden></b></a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,14 @@
+---
+import { marca, menu, ruta } from '../datos/sitio.js';
+import { tijera } from '../dibujo/papel.js';
+interface Props { pagina: string }
+const { pagina } = Astro.props;
+---
+
+<header class="cab">
+  <a class="logo" href={ruta()} aria-label={`Estudio ${marca.nombre}, ir a Inicio`}>{[...marca.nombre].map((l, i) => <i aria-hidden="true" class={`lg${i}`}>{l}</i>)}</a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="cr-menu"><svg viewBox="0 0 24 20" width="24" aria-hidden="true"><path d="M2 3l20-1M3 10l18 1M2 18l20-1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Menú</b></button>
+  <nav id="cr-menu" aria-label="Principal"><ul>
+    {menu.map((m, i) => <li><a href={ruta(m.id)} aria-current={(m.id || 'inicio') === pagina ? 'page' : undefined} style={`--c:${tijera(i + 3, 5)}`}><span>{m.t}</span></a></li>)}
+  </ul></nav>
+</header>

@@ -1,0 +1,14 @@
+---
+ 
+import { media } from '../datos/sitio.js';
+interface Props { clip: string; alt: string; pie?: string; alto?: boolean; barrido?: boolean; ya?: boolean }
+const { clip, alt, pie, alto = false, barrido = true, ya = false } = Astro.props;
+---
+<figure class:list={['foto', { 'foto-alta': alto }]} data-foto data-barrido={barrido ? '' : undefined}>
+  <div class="foto-c">
+    <video data-video muted loop playsinline preload="none" width="640" height={alto ? 800 : 400} poster={media(`${clip}.jpg`)} src={media(`${clip}.mp4`)} aria-hidden="true" tabindex="-1"></video>
+    <img class="trama" src={media(`${clip}.png`)} alt={alt} width="1280" height={alto ? 1600 : 800} loading={ya ? 'eager' : 'lazy'} />
+    <button class="foto-b" type="button" aria-pressed="false" data-color><svg viewBox="0 0 20 20" width="20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="2" /><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" /></svg><span>Ver en color</span></button>
+  </div>
+  {pie && <figcaption>{pie}</figcaption>}
+</figure>

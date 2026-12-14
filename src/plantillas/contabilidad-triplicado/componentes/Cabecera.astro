@@ -1,0 +1,93 @@
+---
+ 
+import { media } from '../datos/medios.js';
+import { archivadores, marca, ruta } from '../datos/sitio.js';
+
+interface Props {
+  pagina: string;
+}
+const { pagina } = Astro.props;
+---
+
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href={ruta()} aria-current={pagina === 'inicio' ? 'page' : undefined}>
+      <svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#ffd550" d="M10 9h20v25H10z"/><path fill="#f7a8c4" d="M5 4.500h20v25H5z"/><path fill="#fff" d="M0 0h20v25H0z"/><path stroke="#5a1236" stroke-width="2" d="M4 7h12M4 12h12M4 17h7"/></svg>
+      {marca.nombre}
+    </a>
+    <button class="ham" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li data-color="blanco">
+          <div class:list={['pest', pagina === 'inicio' && 'es']}>
+            <a href={ruta()} aria-current={pagina === 'inicio' ? 'page' : undefined}>Inicio</a>
+          </div>
+        </li>
+        {
+          archivadores.map((a) => (
+            <li data-color={a.color}>
+              <div class:list={['pest', (a.id === pagina || a.hijos?.some((h) => h.id === pagina)) && 'es']}>
+                <a href={ruta(a.id)} aria-current={a.id === pagina ? 'page' : undefined}>{a.t}</a>
+                {a.hijos && (
+                  <button type="button" aria-expanded="false" aria-label={`Ver ${a.t}`}>
+                    <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1.500 5 5 5-5" /></svg>
+                  </button>
+                )}
+              </div>
+              {a.hijos && (
+                <ul class="sub">
+                  {a.hijos.map((h) => (
+                    <li><a href={ruta(h.id)} aria-current={h.id === pagina ? 'page' : undefined}><img src={media(`${h.clip}.jpg`)} alt="" width="64" height="40" loading="lazy" />{h.t}</a></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const cab = document.querySelector<HTMLElement>('.cab')!;
+  const menu = cab.querySelector<HTMLElement>('.menu')!;
+  const ham = cab.querySelector<HTMLButtonElement>('.ham')!;
+  const escritorio = matchMedia('(min-width: 1161px)');
+  const abrirMenu = (si: boolean) => {
+    menu.classList.toggle('abierto', si);
+    document.documentElement.classList.toggle('menu-abierto', si);
+    ham.setAttribute('aria-expanded', String(si));
+    ham.textContent = si ? 'Cerrar' : 'Menú';
+  };
+  ham.addEventListener('click', () => abrirMenu(!menu.classList.contains('abierto')));
+  escritorio.addEventListener('change', () => abrirMenu(false));
+
+  for (const sub of cab.querySelectorAll<HTMLElement>('.sub')) {
+    const li = sub.parentElement!;
+    const boton = li.querySelector('button')!;
+    const abrir = (si: boolean) => {
+      li.classList.toggle('abierto', si);
+      boton.setAttribute('aria-expanded', String(si));
+    };
+    boton.addEventListener('click', () => {
+       
+      abrir((escritorio.matches && li.matches(':hover') && matchMedia('(hover: hover)').matches) || !li.classList.contains('abierto'));
+    });
+    li.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && escritorio.matches && abrir(true));
+    li.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && escritorio.matches && abrir(false));
+    li.addEventListener('focusout', (e) => escritorio.matches && !li.contains(e.relatedTarget as Node) && abrir(false));
+    li.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !li.classList.contains('abierto')) return;
+      e.stopPropagation();
+      abrir(false);
+      boton.focus();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('abierto')) {
+      abrirMenu(false);
+      ham.focus();
+    }
+  });
+</script>

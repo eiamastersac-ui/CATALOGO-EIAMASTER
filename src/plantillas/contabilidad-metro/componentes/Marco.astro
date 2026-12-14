@@ -1,0 +1,32 @@
+---
+ 
+import '@fontsource-variable/sofia-sans/wght.css';
+import '@fontsource-variable/sofia-sans-extra-condensed/wght.css';
+import '../estilos.css';
+import Cabecera from './Cabecera.astro';
+import Pie from './Pie.astro';
+import Aviso from './Aviso.astro';
+import { marca } from '../datos/sitio.js';
+interface Props { pagina?: string; aviso?: boolean; via?: boolean }
+const { pagina = '', aviso = true, via = false } = Astro.props;
+---
+<div class="tpl-contabilidad-metro" id="top" data-pagina={pagina || 'inicio'}>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <div class="cierra" data-cierra aria-hidden="true"><div><i></i></div><div><i></i></div></div>
+  <script is:inline>
+    try { if (sessionStorage.getItem('trasbordo-puertas')) document.querySelector('[data-cierra]').classList.add('puesto'); } catch (e) {}
+  </script>
+  <Cabecera pagina={pagina} />
+  <div class="red" data-red={via ? '' : undefined}>
+    {via && <svg class="via" data-via-svg aria-hidden="true"><path class="via-n" /><path class="via-a" /><g data-coches>{[0, 1, 2].map((i) => <g><rect x="-34" y="-17" width="68" height="34" rx={i ? 7 : 12} fill="#15171a" stroke="#fff" stroke-width="3" /><rect x="-30" y="-13" width="60" height="26" rx={i ? 4 : 9} fill="#fff" /><path d="M-20 -13v26M-6 -13v26M8 -13v26" stroke="#15171a" stroke-width="3" /><rect x="-26" y="-3" width="52" height="6" fill="#d0202a" /></g>)}</g></svg>}
+    <main id="contenido"><slot /></main>
+    <Pie />
+  </div>
+  <a class="wa" href={`https://wa.me/${marca.whatsapp}?text=${encodeURIComponent('Hola, tengo una consulta contable.')}`} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp (se abre en otra pestaña)">
+    <svg viewBox="0 0 24 24" width="32" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9 8.2c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.7l-.5.6c-.1.1-.2.3 0 .5.4.7 1 1.4 1.7 1.9.3.2.6.4.9.5.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .5-.2 1.2-.7 1.5-.5.4-1.2.6-2 .4-1-.3-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2.1-3-.3-.9-.1-1.7.3-2.2z" fill="currentColor"></path></svg>
+  </a>
+  {aviso && <Aviso />}
+</div>
+<script>
+  import '../scripts/marco.js';
+</script>

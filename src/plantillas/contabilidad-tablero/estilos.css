@@ -1,0 +1,6 @@
+
+
+@import './estilos/base.css';
+@import './estilos/inicio.css';
+@import './estilos/paginas.css';
+@property --dc-p { syntax: '<percentage>'; inherits: false; initial-value: 0%; }

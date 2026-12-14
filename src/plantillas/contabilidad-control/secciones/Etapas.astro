@@ -1,0 +1,16 @@
+---
+ 
+import Medio from '../componentes/Medio.astro';
+import { etapas } from '../datos/mes.js';
+---
+<section class="etapas">
+  <h2>Así avanza tu mes</h2>
+  <ol data-pila>
+    {etapas.map((e, i) => (
+      <li style={`--i:${i}`}><div class="plano">
+        <div><p class="cuando">{e.cuando}</p><h3>{e.t}</h3><p>{e.x}</p></div>
+        <div class="foto"><Medio clip={e.clip} /></div>
+      </div></li>
+    ))}
+  </ol>
+</section>

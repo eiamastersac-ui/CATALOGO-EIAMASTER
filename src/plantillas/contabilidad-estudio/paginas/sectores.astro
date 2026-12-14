@@ -1,0 +1,59 @@
+---
+import Marco from '../componentes/Marco.astro';
+import CabeceraPagina from '../componentes/CabeceraPagina.astro';
+import LlamadaFinal from '../componentes/LlamadaFinal.astro';
+
+export const titulo = 'Sectores | Contabilidad';
+export const descripcion = 'Contadores organizados por rubro: comercio, construcción, minería, agroexportación, restaurantes, transporte y más.';
+---
+
+<Marco>
+  <CabeceraPagina
+    titular="Conocemos <em>tu rubro</em>"
+    frase="Cada rubro tiene sus impuestos, sus detracciones y su forma de trabajar. Nuestros contadores se organizan por sector para hablar tu mismo idioma."
+    clip="reel-facturacion"
+  />
+
+  <section class="st-sec">
+    <div class="st-head">
+      <h2 class="fx-words">Ocho rubros que conocemos de cerca</h2>
+      <p class="st-lead fx fx-blur fx-up fx-d2">Si el tuyo no está en la lista, cuéntanos cómo trabajas: el método es el mismo.</p>
+    </div>
+    <div class="st-list st-list-2 fx-stagger fx-up">
+      <div class="st-li">
+        <h3>Comercio</h3>
+        <p>Inventarios, márgenes, ventas con boleta y factura, y percepciones del IGV en tus compras.</p>
+      </div>
+      <div class="st-li">
+        <h3>Construcción</h3>
+        <p>Contratos por obra, valorizaciones, detracciones y planilla del régimen de construcción civil.</p>
+      </div>
+      <div class="st-li">
+        <h3>Servicios a la minería</h3>
+        <p>Detracciones en cada factura, retenciones de grandes clientes y planilla con personal en campamento.</p>
+      </div>
+      <div class="st-li">
+        <h3>Agroexportación</h3>
+        <p>Costos por campaña, saldo a favor del exportador y planilla de temporada.</p>
+      </div>
+      <div class="st-li">
+        <h3>Restaurantes</h3>
+        <p>Muchas ventas con boleta, control de insumos y mermas, y planilla con turnos rotativos.</p>
+      </div>
+      <div class="st-li">
+        <h3>Transporte</h3>
+        <p>Detracciones del servicio de transporte, guías de remisión electrónicas y control de combustible.</p>
+      </div>
+      <div class="st-li">
+        <h3>Servicios profesionales</h3>
+        <p>Recibos por honorarios, retenciones de cuarta categoría y facturación a empresas.</p>
+      </div>
+      <div class="st-li">
+        <h3>Asociaciones y ONG</h3>
+        <p>Rendición de cuentas a donantes, proyectos financiados y obligaciones de una entidad sin fines de lucro.</p>
+      </div>
+    </div>
+  </section>
+
+  <LlamadaFinal clips={[{ clip: 'reel-facturacion' }]} />
+</Marco>

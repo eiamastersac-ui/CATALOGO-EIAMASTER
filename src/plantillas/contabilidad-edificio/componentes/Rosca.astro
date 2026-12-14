@@ -1,0 +1,13 @@
+---
+ 
+import { PARTES } from '../datos/partes.js';
+interface Props { valores?: Record<string, number>; class?: string }
+const { valores = {}, class: c } = Astro.props;
+const total = Object.values(valores).reduce((a, b) => a + b, 0) || 1;
+let van = 0;
+const arcos = PARTES.map((p) => { const v = ((valores[p.k] ?? 0) / total) * 100, o = { ...p, v, en: van }; van += v; return o; });
+---
+
+<svg class:list={['rosca', c]} viewBox="0 0 200 200" aria-hidden="true">
+  {arcos.map((a) => <circle data-parte={a.k} cx="100" cy="100" r="80" fill="none" stroke={a.c} stroke-width="40" pathLength="100" stroke-dasharray={`${Math.max(0, a.v - 0.45)} 100`} stroke-dashoffset={-a.en} />)}
+</svg>

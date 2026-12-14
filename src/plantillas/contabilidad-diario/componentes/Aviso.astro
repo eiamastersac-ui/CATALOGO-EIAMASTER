@@ -1,0 +1,10 @@
+---
+ 
+import { ruta } from '../datos/sitio.js';
+---
+<aside class="aviso" data-aviso aria-labelledby="aviso-t" hidden>
+  <button type="button" data-cerrar aria-label="Cerrar el aviso"><svg viewBox="0 0 16 16" width="16" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14" fill="none" stroke="currentColor" stroke-width="2.4"></path></svg></button>
+  <h2 id="aviso-t" data-aviso-t>Revisa tu próximo vencimiento</h2>
+  <p data-aviso-d>Depende del último dígito de tu RUC.</p>
+  <a class="bt" href={ruta('mercado')}>Ver mi fecha</a>
+</aside>

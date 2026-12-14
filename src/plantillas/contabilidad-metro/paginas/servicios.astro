@@ -1,0 +1,34 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Letra from '../componentes/Letra.astro';
+import Volver from '../componentes/Volver.astro';
+import { lineas } from '../datos/lineas.js';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Servicios | Trasbordo';
+export const descripcion = 'Seis líneas de servicio con sus paradas: contabilidad, impuestos, planillas, facturación, estados financieros y constitución.';
+---
+<Marco pagina="servicios">
+  <section class="lin-h"><div class="cont"><Volver /><h1>Seis líneas, cinco paradas cada una</h1><p>Toca una parada para ver qué pasa ahí. El tren te lleva.</p></div></section>
+  <nav class="lin-n" aria-label="Líneas" data-lin-nav>{lineas.map((x) => <a href={`#${x.id}`} style={`--c:${x.color}`}><Letra l={x.l} /><span>{x.n}</span></a>)}</nav>
+  {lineas.map((x) => (
+    <section class:list={['banda', { osc: x.l === 'D' }]} id={x.id} style={`--c:${x.color}`} data-banda data-ocupa>
+      <div class="cont banda-in">
+        <div class="banda-t"><span class="banda-l" aria-hidden="true">{x.l}</span><div><h2>{x.n}</h2><p>{x.c}</p></div></div>
+        <div class="banda-v ventana"><Medio clip={x.clip} alt={x.alt} /></div>
+        <div class="recorrido">
+          <div class="rec-l" role="tablist" aria-label={`Paradas de ${x.n}`}>
+            <span class="rec-t" data-rec-tren aria-hidden="true"><svg viewBox="0 0 64 30" width="64"><rect x="2" y="2" width="60" height="26" rx="8" fill="#15171a" stroke="#fff" stroke-width="3" /><path d="M11 9h10v12H11zM26 9h10v12H26zM41 9h9q6 6 0 12h-9z" fill="#ffd200" /></svg></span>
+            {x.paradas.map(([t], i) => <button type="button" role="tab" id={`${x.id}-${i}`} aria-controls={`${x.id}-p`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-p={i}><i aria-hidden="true"></i><span>{t}</span></button>)}
+          </div>
+          <div class="rec-p" id={`${x.id}-p`} role="tabpanel" aria-live="polite">{x.paradas.map(([t, d], i) => <p hidden={i !== 0} data-t={i}><b>{t}.</b> {d}</p>)}</div>
+        </div>
+        <a class="bt claro" href={`${ruta('contacto')}?linea=${x.l}`}>Subir a la línea {x.l}</a>
+      </div>
+    </section>
+  ))}
+</Marco>
+<script>
+  import '../scripts/servicios.js';
+</script>

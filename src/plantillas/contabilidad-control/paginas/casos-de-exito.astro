@@ -1,0 +1,24 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Remate from '../componentes/Remate.astro';
+import { casos } from '../datos/casos.js';
+export const titulo = 'Casos | Canal 621';
+export const descripcion = 'Cuatro situaciones frecuentes: cómo llegan, qué hacemos y cómo quedan.';
+---
+<Marco pagina="casos-de-exito">
+  <section class="casos" data-casos>
+    <div class="casos-h"><h1>¿Qué te está pasando?</h1><p>Son situaciones frecuentes, no clientes reales. Elige la que se parezca a la tuya.</p></div>
+    <div class="temas" role="group" aria-label="Elegir situación">{casos.map((c, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{c.breve}</button>)}</div>
+    {casos.map((c) => (
+      <article>
+        <h2>{c.nombre}</h2>
+        <ol>{c.pasos.map((p) => <li><div class="foto"><Medio clip={p.clip} /></div><h3>{p.t}</h3><p>{p.x}</p></li>)}</ol>
+      </article>
+    ))}
+  </section>
+  <Remate titular="Cuéntanos tu caso" frase="Te decimos qué documentos buscar primero y qué plazo tienes para responder." clip="archivo" />
+</Marco>
+<script>
+  import '../scripts/casos.js';
+</script>

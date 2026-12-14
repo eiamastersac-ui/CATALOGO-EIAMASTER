@@ -1,0 +1,31 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Foto from '../componentes/Foto.astro';
+import { casos } from '../datos/casos.js';
+import { media, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Casos | El Cierre';
+export const descripcion = 'Cuatro situaciones frecuentes contadas en dos ediciones: la portada de antes y la de después.';
+---
+<Marco pagina="casos-de-exito">
+  <section class="quiosco" data-ocupa>
+    <div class="hoja quiosco-t"><h1>La misma empresa, dos portadas</h1><p>Descuelga un diario y desliza para ver cómo termina. Son situaciones frecuentes, no clientes reales.</p></div>
+    <div class="alambre" role="tablist" aria-label="Situaciones">
+      {casos.map((c, i) => <button type="button" role="tab" id={`t-${c.id}`} aria-controls={c.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-caso={c.id}><span class="pinza" aria-hidden="true"></span><span class="mini"><b>El Cierre</b><img src={media(`${c.clip}.png`)} alt="" width="1280" height="800" loading="lazy" /><strong>{c.n}</strong></span></button>)}
+    </div>
+  </section>
+  {casos.map((c, i) => (
+    <section class="hoja caso" id={c.id} role="tabpanel" aria-labelledby={`t-${c.id}`} data-panel hidden={i !== 0} data-ocupa>
+      <div class="compara" data-compara>
+        <div class="edi antes"><p class="edi-n">El Cierre<span>Antes</span></p><h2>{c.a[0]}</h2><div class="edi-g"><Foto clip={c.clip} alt={c.alt} barrido={false} /><p>{c.a[1]}</p></div></div>
+        <div class="edi despues" data-despues><p class="edi-n">El Cierre<span>Después</span></p><h2>{c.b[0]}</h2><div class="edi-g"><Foto clip={c.clip2} alt={c.alt2} barrido={false} /><p>{c.b[1]}</p></div></div>
+        <div class="corte" data-corte aria-hidden="true"><i><svg viewBox="0 0 40 24" width="40"><path d="M13 3 4 12l9 9M27 3l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3.2" /></svg></i></div>
+      </div>
+      <label class="regla"><span>Antes</span><input type="range" min="0" max="100" value="50" data-regla aria-label="Comparar la portada de antes con la de después" /><span>Después</span></label>
+      <div class="hecho"><h3>Lo que pasó entre una y otra</h3><ol>{c.p.map((p) => <li>{p}</li>)}</ol><a class="bt" href={`${ruta('contacto')}?secciones=${c.s}`}>Tengo un caso parecido</a></div>
+    </section>
+  ))}
+</Marco>
+<script>
+  import '../scripts/casos.js';
+</script>

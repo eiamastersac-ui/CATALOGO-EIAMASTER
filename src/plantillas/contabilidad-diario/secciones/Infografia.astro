@@ -1,0 +1,23 @@
+---
+ 
+import Foto from '../componentes/Foto.astro';
+---
+<section class="info" data-info data-ocupa>
+  <div class="info-in">
+    <div class="info-t"><h2>De lo que cobraste este mes, una parte ya es de SUNAT</h2><Foto clip="monedas" alt="Frasco lleno de monedas junto a un teclado" /></div>
+    <div class="info-c">
+      <label for="ventas"><span>Vendiste, con IGV</span><output data-o-v for="ventas"></output></label>
+      <input type="range" id="ventas" min="0" max="50000" step="500" value="23500" />
+      <label for="compras"><span>Compraste con factura</span><output data-o-c for="compras"></output></label>
+      <input type="range" id="compras" min="0" max="50000" step="500" value="11500" />
+    </div>
+    <div class="barra" aria-hidden="true"><i class="q-c" data-b="compras"></i><i class="q-i" data-b="igv"></i><i class="q-r" data-b="renta"></i><i class="q-t" data-b="tuyo"></i></div>
+    <dl aria-live="polite">
+      <div><dt><i class="q-c"></i>Compras</dt><dd data-r="compras"></dd></div>
+      <div><dt><i class="q-i"></i>IGV por pagar</dt><dd data-r="igv"></dd></div>
+      <div><dt><i class="q-r"></i>Renta a cuenta, 1%</dt><dd data-r="renta"></dd></div>
+      <div class="tot"><dt><i class="q-t"></i>Te queda para operar</dt><dd data-r="tuyo"></dd></div>
+    </dl>
+    <p class="nota" data-info-n></p>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+import LlamadaFinal from '../componentes/LlamadaFinal.astro';
+import { frases } from '../datos/portada.js';
+import { ruta } from '../datos/sitio.js';
+---
+
+<LlamadaFinal
+  inicio
+  titular="¿Revisamos juntos los números de este mes?"
+  frase="Una reunión de 30 minutos para entender tu negocio. Si encaja, recibes una propuesta en 48 horas."
+  boton={{ t: 'Agendar una reunión', href: ruta('contacto') }}
+  clips={frases}
+/>

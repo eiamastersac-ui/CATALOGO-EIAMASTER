@@ -1,0 +1,42 @@
+---
+ 
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Volver from '../componentes/Volver.astro';
+import { situaciones, frentes } from '../datos/situaciones.js';
+import { anio } from '../datos/anio.js';
+import { marca } from '../datos/sitio.js';
+export const titulo = 'Simula tu año | Doce Casillas';
+export const descripcion = 'Doce decisiones tributarias y laborales, de enero a diciembre, con la regla que se aplica en cada una.';
+const total = (k: string) => situaciones.filter((s) => s.tipo === k).length;
+---
+<Marco pagina="partida" aviso={false}>
+  <section class="simula" data-simula data-wa={marca.whatsapp}>
+    <div class="sim-c"><Volver /><h1>Simula tu año</h1><p data-guia>Doce decisiones, de enero a diciembre. Elige qué harías y mira qué regla se aplica.</p></div>
+    <div class="capas sim-m" data-capas>{situaciones.map((s, i) => <div data-capa class:list={[{ on: i === 0 }]}><Medio clip={s.clip} decorativo /></div>)}</div>
+    <div class="sim-p" data-panel>
+      {situaciones.map((s, i) => (
+        <article data-mes={i} data-tipo={s.tipo} class:list={[{ on: i === 0 }]}>
+          <p class="sim-mes">{anio[i].m}</p>
+          <h2 tabindex="-1">{s.t}</h2>
+          <p>{s.x}</p>
+          <div class="ops">{s.op.map((o) => <button type="button" data-ok={'ok' in o ? '' : undefined}>{o.t}</button>)}</div>
+          <div class="fallo" data-fallo><p class="fallo-t" data-veredicto>La regla</p><p>{s.regla}</p><p class="fallo-h"><b>Para hacerlo bien:</b> <span>{s.hacer}</span></p><button type="button" class="boton" data-sigue>{i < 11 ? `Pasar a ${anio[i + 1].m.toLowerCase()}` : 'Ver cómo termina el año'}</button></div>
+        </article>
+      ))}
+      <div class="final" data-final hidden>
+        <h2 tabindex="-1" data-final-t>Así termina tu año</h2>
+        <p data-final-x></p>
+        <ul data-final-l tabindex="0" aria-label="Meses por corregir"></ul>
+        <p class="acc"><a class="boton" data-final-wa href={`https://wa.me/${marca.whatsapp}`} target="_blank" rel="noopener">Enviar por WhatsApp</a><button type="button" class="boton linea" data-copia>Copiar el resumen</button><button type="button" class="boton linea" data-otra>Empezar de nuevo</button></p>
+        <p class="copia" role="status" data-copia-t></p>
+      </div>
+    </div>
+    <ul class="frentes" aria-label="Avance por frente">{Object.entries(frentes).map(([k, n]) => <li data-frente={k} data-n={total(k)}><span>{n}</span><b><em data-v>0</em> de {total(k)} en regla</b></li>)}</ul>
+    <div class="meses" role="group" aria-label="Meses del año">{anio.map((a, i) => <button type="button" data-ver={i} aria-label={`${a.m}, sin decidir`} disabled={i > 0}><i aria-hidden="true"></i><span>{a.a}</span></button>)}</div>
+    <p class="nota">Las reglas resumen la norma general. Antes de decidir en tu empresa, revisa tu caso con un contador.</p>
+  </section>
+</Marco>
+<script>
+  import '../scripts/simula.js';
+</script>

@@ -1,0 +1,42 @@
+---
+ 
+import Video from '../componentes/Video.astro';
+import { servicios } from '../datos/servicios.js';
+import { media, ruta } from '../datos/sitio.js';
+---
+
+<section class="lista" data-lista>
+  <div class="lista-h"><h2>Seis servicios para una empresa en marcha</h2><p>Entra a cualquiera para ver qué recibes y qué necesitamos de ti.</p></div>
+  <ul>
+    {servicios.map((s, i) => <li><a href={`${ruta('servicios')}#${s.id}`} data-i={i}><img src={media(`${s.clip}.jpg`)} alt="" width="120" height="120" loading="lazy" /><span>{s.nombre}</span><svg viewBox="0 0 24 16" aria-hidden="true"><path d="m15 1 7 7-7 7M22 8H1" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>)}
+  </ul>
+  <div class="lupa" data-lupa aria-hidden="true">{servicios.map((s) => <div data-apagado><Video clip={s.clip} /></div>)}</div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { $, $$, reduce } from '../scripts/util.js';
+  const raiz = $('[data-lista]'), lupa = $('[data-lupa]', raiz), vs = $$('div', lupa);
+  if (matchMedia('(hover: hover) and (min-width: 900px)').matches) {
+    raiz.classList.add('con-lupa');
+    const d = reduce ? 0.01 : 0.55;
+    const x = gsap.quickTo(lupa, 'x', { duration: d, ease: 'power3' }), y = gsap.quickTo(lupa, 'y', { duration: d, ease: 'power3' });
+    let z = 5;
+    $$('a', raiz).forEach((a) => {
+      const ver = () => {
+        const v = vs[+a.dataset.i];
+        vs.forEach((o) => o.toggleAttribute('data-apagado', o !== v));
+        document.dispatchEvent(new Event('pe-videos'));
+        v.style.zIndex = String(++z);
+        gsap.fromTo(v, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(50% at 50% 50%)', duration: reduce ? 0 : 0.5, ease: 'power3.out' });
+        raiz.classList.add('mira');
+      };
+      a.addEventListener('pointerenter', ver);
+      a.addEventListener('focus', () => { if (!a.matches(':focus-visible')) return; const r = raiz.getBoundingClientRect(), q = a.getBoundingClientRect(); x(r.width * 0.76); y(q.top - r.top + q.height / 2); ver(); });
+    });
+    raiz.addEventListener('pointermove', (e: PointerEvent) => { const r = raiz.getBoundingClientRect(); x(Math.min(r.width - 170, Math.max(r.width * 0.62, e.clientX - r.left + 190))); y(e.clientY - r.top); });
+    const ul = $('ul', raiz);
+    const fuera = () => { raiz.classList.remove('mira'); vs.forEach((o) => o.setAttribute('data-apagado', '')); document.dispatchEvent(new Event('pe-videos')); };
+    ul.addEventListener('pointerleave', fuera); ul.addEventListener('focusout', fuera);
+  }
+</script>

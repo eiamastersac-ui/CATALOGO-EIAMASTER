@@ -1,0 +1,12 @@
+{
+  "titulo": "Doce Casillas",
+  "categoria": "contabilidad",
+  "descripcion": "Estudio contable sobre una retícula de doce columnas: una sola imagen partida en doce meses que se abren al bajar, calendario anual de SUNAT por dígito de RUC y un simulador del año tributario.",
+  "thumbnail": "/previews/contabilidad-tablero.jpg",
+  "tags": ["contabilidad", "multipágina", "interactivo", "video", "gsap", "simulador"],
+  "paleta": ["#1b34ff", "#ffffff", "#0a1033", "#e6ecff"],
+  "destacada": false,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 8
+}

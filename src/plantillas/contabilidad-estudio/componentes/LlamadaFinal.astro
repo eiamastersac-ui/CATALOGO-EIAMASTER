@@ -1,0 +1,35 @@
+---
+
+import { media, ruta } from '../datos/sitio.js';
+
+interface Props {
+  titular?: string;
+  frase?: string;
+  boton?: { t: string; href: string };
+  clips: { t?: string; clip: string }[];
+  inicio?: boolean;
+}
+const {
+  titular = 'Hablemos de la contabilidad de tu empresa',
+  frase = 'Una reunión de 30 minutos para entender tu negocio y tu situación con SUNAT. Si encaja, te enviamos una propuesta en menos de 48 horas.',
+  boton = { t: 'Agendar reunión', href: ruta('contacto') },
+  clips,
+  inicio = false,
+} = Astro.props;
+
+const datos = clips.map((c) => ({ t: c.t ?? '', video: media(`${c.clip}.mp4`), poster: media(`${c.clip}.jpg`) }));
+---
+
+<section class:list={['st-sec', 'st-cta', !inicio && 'st-cta-in']}>
+  <div class="st-cta-card">
+    <div class="st-cta-media" data-cta aria-hidden="true">
+      <script is:inline type="application/json" class="st-cta-data" set:html={JSON.stringify(datos)} />
+      <div class="st-cta-frame"></div>
+    </div>
+    <h2 class="fx-words">{titular}</h2>
+    <p class="fx fx-blur fx-up fx-d2">{frase}</p>
+    <div class="st-botones fx fx-blur fx-up fx-d3">
+      <a class="st-btn" href={boton.href}>{boton.t}</a>
+    </div>
+  </div>
+</section>

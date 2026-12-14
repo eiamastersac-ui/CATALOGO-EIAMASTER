@@ -1,0 +1,77 @@
+.tpl-contabilidad-triplicado {
+  --tinta: #2b0a1c;
+  --tinta-2: #5d4150;
+  --vino: #5a1236;
+  --vino-2: #420b27;
+  --blanco: #fff;
+  --naranja: #ff9f68;
+  --celeste: #9fcdf0;
+  --amarillo: #ffd550;
+  --menta: #a3dcb9;
+  --lima: #d6e06c;
+  --rosa: #f7a8c4;
+  --azul: #1f3fd0;
+  --raya: rgb(43 10 28 / 0.2);
+  --c: var(--rosa);
+  --sobre: var(--tinta);
+  --titulo: 'Besley Variable', 'Besley', Rockwell, 'Roboto Slab', Georgia, serif;
+  --texto: 'Libre Franklin Variable', 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
+  --ancho: 1280px;
+  --borde: max(clamp(18px, 4vw, 56px), calc((100vw - var(--ancho)) / 2));
+  --aire: clamp(72px, 9vw, 136px);
+  --sale: cubic-bezier(0.2, 0.8, 0.2, 1);
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--blanco);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.6 var(--texto);
+  -webkit-font-smoothing: antialiased;
+
+  &[data-color='naranja'], & [data-color='naranja'] { --c: var(--naranja); }
+  &[data-color='celeste'], & [data-color='celeste'] { --c: var(--celeste); }
+  &[data-color='amarillo'], & [data-color='amarillo'] { --c: var(--amarillo); }
+  &[data-color='menta'], & [data-color='menta'] { --c: var(--menta); }
+  &[data-color='lima'], & [data-color='lima'] { --c: var(--lima); }
+  &[data-color='rosa'], & [data-color='rosa'] { --c: var(--rosa); }
+  & [data-color='blanco'] { --c: #fff; }
+  &[data-color='azul'], & [data-color='azul'] { --c: var(--azul); --sobre: #fff; }
+
+  & *, & *::before, & *::after { box-sizing: border-box; }
+  & :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, table) { margin: 0; padding: 0; }
+  & :where(ul, ol) { list-style: none; }
+  & :where(fieldset) { border: 0; min-width: 0; }
+  & :where(a) { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+  & :where(button, input, select, textarea) { font: inherit; color: inherit; }
+  & :where(button) { cursor: pointer; }
+  & :where(h1, h2, h3) { font-family: var(--titulo); font-weight: 800; letter-spacing: -0.02em; line-height: 1.04; text-wrap: balance; }
+  & h1 { font-size: clamp(2.5rem, 5.6vw, 5.2rem); }
+  & h2 { font-size: clamp(1.9rem, 3.6vw, 3.3rem); }
+  & h3 { font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.2; letter-spacing: -0.01em; }
+  & :where(p) { text-wrap: pretty; }
+  & ::selection { background: var(--tinta); color: #fff; }
+  & :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 3px; }
+  & [hidden] { display: none !important; }
+  & .num { font-variant-numeric: tabular-nums; }
+  & .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .frase { max-width: 48ch; font-size: clamp(1.06rem, 1.35vw, 1.25rem); line-height: 1.5; }
+  & .sec { padding: var(--aire) var(--borde); }
+  & .nota { font-size: 0.875rem; color: var(--tinta-2); }
+
+  & .bt { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 50px; padding: 0.7em 1.35em; border: 2px solid var(--tinta); border-radius: 6px; background: var(--tinta); color: #fff; font-weight: 700; line-height: 1.2; text-decoration: none; transition: background-color 0.18s, color 0.18s, transform 0.18s; }
+  & .bt:hover { background: transparent; color: var(--tinta); }
+  & .bt[aria-pressed='true'] { background: var(--tinta); color: #fff; }
+  & .bt:active { transform: translateY(2px); }
+  & .bt:disabled { opacity: 0.45; cursor: default; }
+  & .bt-linea { background: transparent; color: var(--tinta); }
+  & .bt-linea:hover { background: var(--tinta); color: #fff; }
+  & .oscuro .bt, & .bt.claro { border-color: var(--rosa); background: var(--rosa); color: var(--tinta); }
+  & .oscuro .bt:hover, & .bt.claro:hover { background: transparent; color: #fff; }
+  & .oscuro .bt-linea { border-color: #fff; background: transparent; color: #fff; }
+  & .oscuro .bt-linea:hover { background: #fff; color: var(--tinta); }
+}
+html:has(.tpl-contabilidad-triplicado) { scroll-behavior: smooth; scroll-padding-top: 90px; }
+@media (prefers-reduced-motion: reduce) {
+
+  html:has(.tpl-contabilidad-triplicado) { scroll-behavior: auto; }
+  .tpl-contabilidad-triplicado *, .tpl-contabilidad-triplicado *::before, .tpl-contabilidad-triplicado *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

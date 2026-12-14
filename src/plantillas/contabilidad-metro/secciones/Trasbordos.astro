@@ -1,0 +1,20 @@
+---
+ 
+import Medio from '../componentes/Medio.astro';
+import Letra from '../componentes/Letra.astro';
+const cruces = [
+  { a: 'C', b: 'B', t: 'Tu planilla y tu IGV salen el mismo día', d: 'PLAME y Formulario Virtual 621 comparten vencimiento. Los preparamos juntos para que sepas el total a pagar de una sola vez.', clip: 'pantalla', alt: 'Persona revisando una hoja de cálculo en la computadora' },
+  { a: 'D', b: 'B', t: 'Una factura con error te cuesta crédito fiscal', d: 'Validamos cada comprobante que recibes antes de usarlo en la declaración. Si algo falla, se lo pedimos corregido a tu proveedor.', clip: 'reportes', alt: 'Dos personas revisando reportes impresos con una laptop' },
+  { a: 'A', b: 'E', t: 'Sin bancos conciliados no hay balance que firmar', d: 'Los estados financieros salen de los meses cerrados. Por eso conciliamos todo el año, no solo en diciembre.', clip: 'hojas', alt: 'Manos buscando una hoja en una pila de documentos' },
+];
+---
+<section class="tras" data-ocupa>
+  <h2>Aquí se cruzan tus cuentas</h2>
+  {cruces.map((c, i) => (
+    <article class:list={['cruce', { inv: i % 2 }]} data-cruce>
+      <div class="ventana"><Medio clip={c.clip} alt={c.alt} /></div>
+      <div class="nodo"><i data-via data-via-x={i % 2 ? 'c2' : 'c1'}></i></div>
+      <div class="cruce-t"><p class="pareja"><Letra l={c.a} /><Letra l={c.b} /></p><h3>{c.t}</h3><p>{c.d}</p></div>
+    </article>
+  ))}
+</section>

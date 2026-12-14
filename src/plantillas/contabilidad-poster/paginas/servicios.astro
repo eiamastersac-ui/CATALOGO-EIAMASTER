@@ -1,0 +1,30 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import { servicios, situaciones } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Servicios | Cuadra';
+export const descripcion = 'Seis servicios contables en una retícula que se ordena según tu situación.';
+---
+<Marco pagina="servicios">
+  <section class="serv" data-serv data-herramienta>
+    <div class="serv-t"><h1>Dinos cómo estás y la retícula se ordena</h1>
+      <div class="sits" role="group" aria-label="Tu situación">{situaciones.map((s, i) => <button type="button" class="bot" data-va={s.va} aria-pressed={i === 0 ? 'true' : 'false'}>{s.t}</button>)}</div></div>
+    <div class="reti" data-reti>
+      {servicios.map((s, i) => (
+        <article class:list={['celda pl', { on: i === 0 }]} data-s={s.id} id={s.id}>
+          <div class="celda-m"><Medio clip={s.clip} decorativo /></div>
+          <button type="button" class="celda-b" aria-expanded={i === 0 ? 'true' : 'false'}><h2>{s.n}</h2></button>
+          <div class="celda-x"><p>{s.frase}</p><ul>{s.da.map((d) => <li>{d}</li>)}</ul><a class="bot lleno" href={`${ruta('contacto')}?tema=${s.id}`}>Pedir este servicio</a></div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="mes">
+    <h2>Un mes de trabajo, de izquierda a derecha</h2>
+    <ol><li style="--a:1;--b:4"><b>Días 1 al 5</b>Nos envías comprobantes y estados de cuenta.</li><li style="--a:3;--b:8"><b>Días 5 al 12</b>Registramos, validamos y conciliamos.</li><li style="--a:7;--b:11"><b>Días 10 al 14</b>Recibes el borrador de impuestos.</li><li style="--a:9;--b:13"><b>Antes de tu fecha</b>Declaramos con tu visto bueno.</li></ol>
+  </section>
+</Marco>
+<script>
+  import '../scripts/reticula.js';
+</script>

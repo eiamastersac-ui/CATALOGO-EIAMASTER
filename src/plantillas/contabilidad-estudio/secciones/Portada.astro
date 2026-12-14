@@ -1,0 +1,44 @@
+---
+import { areas } from '../datos/portada.js';
+import { media, ruta } from '../datos/sitio.js';
+
+const clips = JSON.stringify(
+  areas.map(({ clip, ...a }) => ({ ...a, video: media(`${clip}.mp4`), poster: media(`${clip}.jpg`) })),
+);
+---
+
+<section aria-label="Portada" class="st-hero">
+  <div class="st-hero-in">
+    <h1 class="fx-words">La contabilidad ya no llega <em>a fin de mes.</em></h1>
+    <p class="st-hero-lead fx fx-blur fx-up fx-d4">Registramos tus compras y ventas cada día, preparamos tus declaraciones ante SUNAT y llevamos tu planilla. Tú ves el avance en un panel, servicio por servicio.</p>
+    <div class="st-hero-actions fx fx-blur fx-up fx-d5"><a class="st-btn st-btn-main" data-tip="Sin registro: eliges un servicio y ves datos de ejemplo" href={ruta('app')}>Probar el sistema demo</a> <a class="st-btn st-btn-ghost" href={ruta('contacto')}>Agendar una reunión</a> </div>
+    <div aria-hidden="true" class="st-seal fx fx-zoom fx-d6">
+      <svg viewBox="0 0 120 120">
+        <defs>
+          <path d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" id="st-seal-c"></path>
+        </defs>
+        <text lengthAdjust="spacing" textLength="286">
+          <textPath href="#st-seal-c">contabilidad al día · revisada por contadores ·</textPath>
+        </text>
+      </svg>
+      <i>
+        <svg fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2c.6 5.2 2.8 7.4 10 10-7.2 2.6-9.4 4.8-10 10-.6-5.2-2.8-7.4-10-10 7.2-2.6 9.4-4.8 10-10z"></path>
+        </svg>
+      </i>
+    </div>
+  </div>
+  <div class="st-stage" data-orbit>
+    <svg aria-hidden="true" class="st-links"></svg>
+    <div class="st-side st-side-l fx fx-blur fx-up fx-d6"><span aria-hidden="true" class="st-side-ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"></path></svg></span> <strong>Todos tus comprobantes, no un resumen.</strong> <span>Cada noche descargamos tus comprobantes electrónicos de SUNAT y los registramos al día siguiente.</span> </div>
+    <div class="st-side st-side-r fx fx-blur fx-up fx-d6"><span aria-hidden="true" class="st-side-ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"></path></svg></span> <strong>Un contador colegiado revisa cada declaración.</strong> <span>Nada se presenta a SUNAT sin pasar antes por un CPC.</span> </div>
+    <div class="st-reel fx fx-up fx-d3" data-ms="2200" data-reel>
+      <script is:inline type="application/json" class="st-reel-data" set:html={clips} />
+      <div class="st-reel-frame">
+        <div class="st-reel-media"></div>
+        <div class="st-reel-bars"></div>
+      </div>
+    </div>
+    <div aria-label="Servicios que llevamos" class="st-orbit" role="group"></div>
+  </div>
+</section>

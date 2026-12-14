@@ -1,0 +1,60 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import Pieza from '../componentes/Pieza.astro';
+import { tiras } from '../datos/equipo.js';
+import { media, ruta } from '../datos/sitio.js';
+import { rasga } from '../dibujo/papel.js';
+
+export const titulo = 'Nosotros | Retazo';
+export const descripcion = 'Combina las tres tiras y conoce quién hace tu contabilidad, cómo trabaja y con qué.';
+---
+
+<Marco pagina="nosotros">
+  <section class="figura" data-herramienta data-figura>
+    <div class="fig-t"><Volver /><h1>Arma a tu contador</h1><p>Mueve cada tira con sus flechas. Cualquier combinación trabaja aquí.</p>
+      <p class="fig-f" aria-live="polite"><span data-f0></span> <span data-f1></span> <span data-f2></span>.</p>
+      <ul class="fig-d">{tiras.map((t) => <li><h2>{t.t}</h2><p data-d={t.id}></p></li>)}</ul>
+      <button class="boton" type="button" data-mezcla>Mezclar las tiras</button>
+    </div>
+    <div class="fig-v">
+      {tiras.map((t, i) => (
+        <div class={`fila c-${t.color}`} data-fila={t.id} role="group" aria-label={`${t.t}, tres opciones`}>
+          <i class="fila-p" style={`clip-path:${rasga(100 + i, 'tb', 16, 34)}`}></i>
+          <button type="button" data-m="-1" aria-label={`Anterior: ${t.t}`}><svg viewBox="0 0 20 24" width="22"><path d="M16 2 3 12l13 10" fill="none" stroke="currentColor" stroke-width="4.500"/></svg></button>
+          <div class="fila-v">{t.op.map((o, k) => <img src={media(`${o.pz}.webp`)} alt={o.n} data-k={k} class:list={[`i-${o.pz}`]} />)}</div>
+          <button type="button" data-m="1" aria-label={`Siguiente: ${t.t}`}><svg viewBox="0 0 20 24" width="22"><path d="m4 2 13 10L4 22" fill="none" stroke="currentColor" stroke-width="4.500"/></svg></button>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="trato" data-grupo>
+    <h2>Lo que no recortamos</h2>
+    <div class="tr-v" data-pega><Video clip="v-senora" alt="Señora que revisa papeles con una calculadora" corte={rasga(110, 'tblr', 15, 24)} /><i class="cinta" aria-hidden="true"></i></div>
+    <ul><li><h3>Las malas noticias</h3><p>Si un gasto no pasa o viene una multa, te lo decimos apenas lo vemos.</p></li><li><h3>La revisión</h3><p>No presentamos nada que no haya visto una segunda persona.</p></li><li><h3>Tus archivos</h3><p>Los libros y constancias son tuyos. Si te vas, te los llevas completos.</p></li><li><h3>Tu tiempo</h3><p>Te pedimos los papeles que faltan una sola vez y en una sola lista.</p></li></ul>
+    <Pieza id="apreton" clase="tr-a" />
+    <a class="boton" href={ruta('contacto')}>Conversar con nosotros</a>
+  </section>
+</Marco>
+
+<script>
+  import { gsap } from 'gsap';
+  import { tiras } from '../datos/equipo.js';
+  import { $, $$, reduce } from '../scripts/util.js';
+  const raiz = $('[data-figura]'), en = [0, 0, 0];
+  const texto = (f: number) => { const o = tiras[f].op[en[f]]; $(`[data-f${f}]`, raiz).textContent = o.n; $(`[data-d="${tiras[f].id}"]`, raiz).textContent = o.d; };
+  const ir = (f: number, k: number, dir: number) => {
+    const fila = $$('[data-fila]', raiz)[f], im = $$('img', fila), sale = im[en[f]], n = (k + 3) % 3;
+    if (n === en[f]) return;
+    en[f] = n; texto(f);
+    const entra = im[n];
+    im.forEach((x, i) => x.classList.toggle('es', i === n));
+    if (reduce) return;
+    gsap.killTweensOf(im); gsap.set(im, { clearProps: 'all' });
+    gsap.fromTo(sale, { xPercent: 0, visibility: 'visible' }, { xPercent: -130 * dir, rotation: -8 * dir, duration: 0.35, ease: 'power2.in', clearProps: 'all' });
+    gsap.fromTo(entra, { xPercent: 130 * dir, rotation: 10 * dir }, { xPercent: 0, rotation: 0, duration: 0.55, ease: 'back.out(1.25)', clearProps: 'all' });
+  };
+  $$('[data-fila]', raiz).forEach((fila, f) => { $('img', fila).classList.add('es'); texto(f); $$('[data-m]', fila).forEach((b) => b.addEventListener('click', () => ir(f, en[f] + +b.dataset.m!, +b.dataset.m!))); });
+  $('[data-mezcla]', raiz).addEventListener('click', () => { const s = 1 + Math.floor(Math.random() * 2); [0, 1, 2].forEach((f) => setTimeout(() => ir(f, en[f] + (f === 1 ? 3 - s : s), f % 2 ? -1 : 1), reduce ? 0 : f * 110)); });
+</script>

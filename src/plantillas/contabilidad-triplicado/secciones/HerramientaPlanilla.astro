@@ -1,0 +1,51 @@
+---
+ 
+---
+
+<div class="pla" data-planilla>
+  <label class="desliza">
+    <span>Sueldo bruto mensual <output class="num" data-v="bruto"></output></span>
+    <input type="range" min="1200" max="6000" step="50" value="2500" />
+  </label>
+  <div class="pla-c">
+    <table>
+      <caption>Recibe el trabajador</caption>
+      <tbody class="num">
+        <tr><th scope="row">Sueldo bruto</th><td data-v="b2"></td></tr>
+        <tr><th scope="row">Aporte a la ONP, 13 %</th><td data-v="onp"></td></tr>
+      </tbody>
+      <tfoot class="num"><tr><th scope="row">Neto a pagar</th><td data-v="neto"></td></tr></tfoot>
+    </table>
+    <table>
+      <caption>Paga la empresa, en promedio por mes</caption>
+      <tbody class="num">
+        <tr><th scope="row">Sueldo bruto</th><td data-v="b3"></td></tr>
+        <tr><th scope="row">EsSalud, 9 %</th><td data-v="es"></td></tr>
+        <tr><th scope="row">Dos gratificaciones con bonificación</th><td data-v="gra"></td></tr>
+        <tr><th scope="row">CTS</th><td data-v="cts"></td></tr>
+      </tbody>
+      <tfoot class="num"><tr><th scope="row">Costo real del mes</th><td data-v="costo"></td></tr></tfoot>
+    </table>
+  </div>
+  <p class="nota">Referencia para el régimen laboral general y un año completo. No incluye asignación familiar, renta de quinta categoría, AFP ni horas extra. En el régimen MYPE los beneficios cambian.</p>
+</div>
+
+<script>
+  import { $, $$, soles } from '../scripts/util.js';
+  const raiz = $('[data-planilla]');
+  const rango = $('input', raiz);
+  const pintar = () => {
+    const b = +rango.value;
+    const onp = b * 0.13;
+    const es = b * 0.09;
+    const gra = (2 * b * 1.09) / 12;
+    const cts = (b + b / 6) / 12;
+    const v: Record<string, number> = { bruto: b, b2: b, b3: b, onp: -onp, neto: b - onp, es, gra, cts, costo: b + es + gra + cts };
+    for (const e of $$('[data-v]', raiz)) {
+      const n = v[e.dataset.v];
+      e.textContent = n < 0 ? `(${soles(-n)})` : soles(n);
+    }
+  };
+  rango.addEventListener('input', pintar);
+  pintar();
+</script>

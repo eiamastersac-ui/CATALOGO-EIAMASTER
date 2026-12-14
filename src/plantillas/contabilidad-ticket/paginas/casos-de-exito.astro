@@ -1,0 +1,37 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Volver from '../componentes/Volver.astro';
+import { casos } from '../datos/casos.js';
+import { servicios } from '../datos/servicios.js';
+import { media, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Casos | Vuelto';
+export const descripcion = 'Cinco situaciones frecuentes en negocios que cobran a diario y cómo se resuelven.';
+---
+<Marco pagina="casos-de-exito">
+  <section class="casos" data-casos data-ocupa>
+    <div class="casos-t"><Volver /><h1>Cinco pedidos que siempre están en el riel</h1><p>Son situaciones frecuentes, no clientes reales. Toca un pedido para bajarlo.</p></div>
+    <div class="riel" aria-hidden="true"></div>
+    <ul class="casos-r" role="tablist" aria-label="Situaciones">
+      {casos.map((c, i) => (
+        <li role="presentation"><button class="papel" type="button" role="tab" id={`r-${c.id}`} aria-controls={c.id} aria-selected={i === 0 ? 'true' : 'false'} data-caso={c.id}>
+          <span class="mono">{c.mesa}</span><b>{c.t}</b><img class="termica" src={media(`${c.foto}.png`)} alt="" width="230" height="160" />
+        </button></li>
+      ))}
+    </ul>
+  </section>
+  <section class="caso-z">
+    {casos.map((c, i) => (
+      <article class="papel" id={c.id} role="tabpanel" aria-labelledby={`r-${c.id}`} data-detalle data-off={i === 0 ? undefined : ''}>
+        <div class="caso-v"><Medio clip={c.clip} alt={c.alt} /></div>
+        <div class="caso-a"><p class="mono">{c.mesa}</p><h2>{c.t}</h2><h3>Así llega</h3><p>{c.llega}</p></div>
+        <div class="caso-b"><h3>Lo que hacemos</h3><ol>{c.pasos.map((p) => <li>{p}</li>)}</ol></div>
+        <div class="caso-c"><p class="renglon"><span>Queda</span><span></span></p><p class="caso-q">{c.queda}</p><a class="tecla" href={`${ruta('servicios')}#${c.s}`}>{servicios.find((s) => s.id === c.s)?.nombre}</a><a class="tecla roja" href={ruta('contacto')}>Me pasa lo mismo</a></div>
+      </article>
+    ))}
+  </section>
+</Marco>
+<script>
+  import '../scripts/casos.js';
+</script>

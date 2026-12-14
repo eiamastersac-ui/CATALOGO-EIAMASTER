@@ -1,0 +1,101 @@
+---
+ 
+import { marca, nav, ruta } from '../datos/sitio.js';
+
+const aqui = Astro.url.pathname.replace(/\/?$/, '/');
+const esta = (href: string) => (href === aqui ? 'page' : undefined);
+---
+
+<header class="st-cab" data-cabecera>
+  <div class="st-cab-in">
+    <a class="st-logo" href={ruta()}>{marca.nombre}</a>
+    <button class="st-ham" type="button" aria-expanded="false" aria-controls="st-nav" aria-label="Abrir el menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 8h16M4 16h16"></path>
+      </svg>
+    </button>
+    <nav class="st-nav" id="st-nav" aria-label="Principal">
+      <ul class="st-menu">
+        {
+          nav.map((n) => (
+            <li class:list={[n.hijos && 'st-con-sub']}>
+              <a
+                href={n.href}
+                aria-current={esta(n.href)}
+                class:list={[n.boton && 'st-menu-cta', n.hijos?.some((h) => h.href === aqui) && 'is-actual']}
+              >
+                {n.t}
+              </a>
+              {n.hijos && (
+                <>
+                  <button class="st-sub-b" type="button" aria-expanded="false" aria-label={`Ver ${n.t}`}>
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path d="M1.5 4 6 8l4.5-4" />
+                    </svg>
+                  </button>
+                  <ul class="st-sub">
+                    {n.hijos.map((h) => (
+                      <li>
+                        <a href={h.href} aria-current={esta(h.href)}>{h.t}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const cab = document.querySelector<HTMLElement>('[data-cabecera]')!;
+  const html = document.documentElement;
+  const menu = cab.querySelector<HTMLElement>('.st-nav')!;
+  const ham = cab.querySelector<HTMLButtonElement>('.st-ham')!;
+  const ancho = window.matchMedia('(min-width: 1001px)');
+  const raton = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function abrirMenu(si: boolean) {
+    menu.classList.toggle('is-abierto', si);
+    html.classList.toggle('st-menu-abierto', si);
+    ham.setAttribute('aria-expanded', String(si));
+    ham.setAttribute('aria-label', si ? 'Cerrar el menú' : 'Abrir el menú');
+    ham.querySelector('path')!.setAttribute('d', si ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16');
+  }
+  ham.addEventListener('click', () => abrirMenu(!menu.classList.contains('is-abierto')));
+  ancho.addEventListener('change', () => abrirMenu(false));
+
+  for (const li of cab.querySelectorAll<HTMLElement>('.st-con-sub')) {
+    const boton = li.querySelector<HTMLButtonElement>('.st-sub-b')!;
+    const abrir = (si: boolean) => {
+      li.classList.toggle('is-abierto', si);
+      boton.setAttribute('aria-expanded', String(si));
+    };
+    boton.addEventListener('click', () => {
+       
+      if (ancho.matches && raton.matches && li.matches(':hover')) return abrir(true);
+      abrir(!li.classList.contains('is-abierto'));
+    });
+    li.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && ancho.matches && abrir(true));
+    li.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && ancho.matches && abrir(false));
+    li.addEventListener('focusout', (e) => {
+      if (ancho.matches && !li.contains(e.relatedTarget as Node)) abrir(false);
+    });
+    li.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && li.classList.contains('is-abierto')) {
+        e.stopPropagation();
+        abrir(false);
+        boton.focus();
+      }
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('is-abierto')) {
+      abrirMenu(false);
+      ham.focus();
+    }
+  });
+</script>

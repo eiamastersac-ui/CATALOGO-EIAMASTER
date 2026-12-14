@@ -1,0 +1,17 @@
+---
+import Cifra from '../componentes/Cifra.astro';
+import Medio from '../componentes/Medio.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="panel p6" data-panel data-herramienta data-seis>
+  <div class="p6-t"><Cifra n="6" clip="libros" columnas={6} /><h2>Seis servicios que se abren cuando los necesitas</h2></div>
+  <div class="cols">
+    {servicios.map((s, i) => (
+      <div class:list={['col', { on: i === 0 }]} data-col={i}>
+        <button type="button" aria-expanded={i === 0 ? 'true' : 'false'}>{s.corto}</button>
+        <div class="col-c"><div class="col-m pl"><Medio clip={s.clip} /></div><div class="col-x"><p>{s.frase}</p><a class="bot" href={`${ruta('servicios')}#${s.id}`}>Qué incluye</a></div></div>
+      </div>
+    ))}
+  </div>
+</section>

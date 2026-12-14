@@ -1,0 +1,11 @@
+---
+ 
+import { ruta } from '../datos/sitio.js';
+interface Props { titular?: string; frase?: string; boton?: string; a?: string }
+const { titular = 'Cuéntanos cómo llevas tus cuentas', frase = 'Con tu última declaración basta para empezar. Si todavía no tienes empresa, trae solo la idea.', boton = 'Escribir al estudio', a = 'contacto' } = Astro.props;
+---
+
+<section class="cierre" data-cierre>
+  <i class="cierre-c" aria-hidden="true"></i>
+  <div><h2>{titular}</h2><p>{frase}</p><a class="boton" href={ruta(a)}>{boton}</a></div>
+</section>

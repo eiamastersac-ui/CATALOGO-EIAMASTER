@@ -1,0 +1,14 @@
+---
+import Cifra from '../componentes/Cifra.astro';
+import { ruta } from '../datos/sitio.js';
+const r = [['Nuevo RUS', 'S/ 96,000', 18], ['Especial', 'S/ 525,000', 34], ['MYPE Tributario', 'S/ 9,350,000', 70], ['General', 'sin tope', 100]];
+---
+<section class="panel p4" data-panel>
+  <Cifra n="4" clip="renta" columnas={8} />
+  <div class="p4-t">
+    <h2>Cuatro regímenes, y uno le calza mejor a tu negocio</h2>
+    <p>Mueve tus ventas y mira cuáles te aceptan y cuánto pagarías de renta en cada uno. Aquí abajo, el tope de ventas al año (alturas sin escala).</p>
+    <p class="acc"><a class="bot lleno" href={ruta('regimenes')}>Comparar con mis ventas</a></p>
+  </div>
+  <ol class="topes" aria-label="Tope de ventas anuales por régimen">{r.map((x) => <li style={`--h:${x[2]}%`}><span>{x[0]}</span><b>{x[1]}</b></li>)}</ol>
+</section>

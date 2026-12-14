@@ -1,0 +1,28 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Cifra from '../componentes/Cifra.astro';
+import { casos } from '../datos/casos.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Casos | Cuadra';
+export const descripcion = 'Cuatro situaciones frecuentes: desliza y compara cómo llega y cómo queda cada una.';
+---
+<Marco pagina="casos-de-exito">
+  <section class="cas-t"><h1>Compara cómo llega y cómo queda</h1><p>Son situaciones frecuentes, no clientes reales. Reemplázalas por casos propios cuando tengas permiso para contarlos.</p></section>
+  {casos.map((c, i) => (
+    <section class:list={['compara', { par: i % 2 }]} data-compara data-herramienta style="--p:50%">
+      <div class="comp-n"><Cifra n={String(i + 1)} clip={c.clip} columnas={5} /><h2>{c.n}</h2></div>
+      <div class="comp-c">
+        <div class="lado desp"><Medio clip={c.clip2} decorativo /><div class="lado-t"><h3>Cómo queda</h3><ol>{c.pasos.map((p) => <li>{p}</li>)}</ol><p class="movil">{c.queda}</p></div><p class="grande">{c.queda}</p></div>
+        <div class="lado ant"><Medio clip={c.clip} decorativo /><div class="lado-t"><h3>Cómo llega</h3><p>{c.antes}</p></div><p class="grande">{c.pesa}</p></div>
+        <span class="asa" aria-hidden="true"><svg viewBox="0 0 40 24" width="40" height="24"><path d="M12 3 3 12l9 9M28 3l9 9-9 9" fill="none" stroke="currentColor" stroke-width="4"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label={`${c.n}: comparar cómo llega y cómo queda`} />
+      </div>
+      <div class="comp-b" role="group" aria-label={c.n}><button type="button" class="bot" data-a="100">Cómo llega</button><button type="button" class="bot" data-a="0">Cómo queda</button></div>
+    </section>
+  ))}
+  <section class="cas-f"><h2>¿Tu caso es otro?</h2><a class="bot lleno" href={ruta('contacto')}>Contarlo a un contador</a></section>
+</Marco>
+<script>
+  import '../scripts/compara.js';
+</script>

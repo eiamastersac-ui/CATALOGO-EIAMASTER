@@ -1,0 +1,12 @@
+---
+import Medio from '../componentes/Medio.astro';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="invita" data-entra>
+  <div class="invita-t">
+    <h2>Decide doce veces y mira cómo termina tu año</h2>
+    <p>Una venta que pasa el tope, una factura con error, una esquela en agosto. Elige qué harías y revisa la regla de cada mes.</p>
+    <a class="boton" href={ruta('partida')}>Simular mi año</a>
+  </div>
+  <div class="invita-m"><div><Medio clip="libros" /></div><div><Medio clip="balance" /></div><div><Medio clip="cuentas" foto /></div></div>
+</section>

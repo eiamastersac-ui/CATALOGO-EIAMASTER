@@ -1,0 +1,56 @@
+---
+import Marco from '../componentes/Marco.astro';
+import CabeceraPagina from '../componentes/CabeceraPagina.astro';
+import LlamadaFinal from '../componentes/LlamadaFinal.astro';
+
+export const titulo = 'Casos de éxito | Contabilidad';
+export const descripcion = 'Casos de ejemplo de empresas que ordenaron su contabilidad con un contador y automatizaciones.';
+---
+
+<Marco>
+  <CabeceraPagina
+    titular="Resultados <em>medibles</em>"
+    frase="Casos de ejemplo que muestran cómo cambia la contabilidad de una empresa cuando un contador y las automatizaciones trabajan juntos."
+    clip="reel-renta"
+  />
+
+  <section class="st-sec">
+    <div class="st-cases fx-stagger fx-up">
+      <div class="st-case">
+        <h3>Libros al día en tres meses</h3>
+        <p>Una distribuidora con once meses de libros electrónicos atrasados se puso al día y se acogió a la gradualidad de las multas. Caso de ejemplo.</p>
+        <p class="st-case-r"><strong class="fx-count">11</strong>meses regularizados</p>
+      </div>
+      <div class="st-case">
+        <h3>Detracciones bajo control</h3>
+        <p>Una constructora concilia cada mes su cuenta de detracciones en el Banco de la Nación; gestionamos la liberación de los fondos acumulados. Caso de ejemplo.</p>
+        <p class="st-case-r"><strong class="fx-count">S/ 86,400</strong>liberados</p>
+      </div>
+      <div class="st-case">
+        <h3>Planilla en regla antes de SUNAFIL</h3>
+        <p>Una cadena de tres restaurantes incorporó a todo su personal en planilla y ordenó contratos y boletas antes de una inspección. Caso de ejemplo.</p>
+        <p class="st-case-r"><strong class="fx-count">0</strong>multas en la inspección</p>
+      </div>
+      <div class="st-case">
+        <h3>Saldo a favor recuperado</h3>
+        <p>Ordenamos los registros de compras y exportaciones de una agroexportadora y sustentamos su solicitud de devolución ante SUNAT. Caso de ejemplo.</p>
+        <p class="st-case-r"><strong class="fx-count">S/ 212,750</strong>devueltos</p>
+      </div>
+      <div class="st-case">
+        <h3>Cierre mensual en cinco días</h3>
+        <p>Con la descarga automática de comprobantes y la conciliación bancaria, una consultora pasó de cerrar el mes en tres semanas a cerrarlo en cinco días. Caso de ejemplo.</p>
+        <p class="st-case-r"><strong class="fx-count">5</strong>días de cierre</p>
+      </div>
+      <div class="st-case">
+        <h3>Cuentas claras para los donantes</h3>
+        <p>Una asociación tiene un panel con el gasto de cada proyecto y su comprobante validado ante SUNAT, listo para cada rendición de cuentas. Caso de ejemplo.</p>
+        <p class="st-case-r"><strong class="fx-count">100 %</strong>de gastos sustentados</p>
+      </div>
+    </div>
+  </section>
+
+  <LlamadaFinal
+    titular="¿Tu empresa será el próximo caso?"
+    clips={[{ clip: 'reel-renta' }]}
+  />
+</Marco>

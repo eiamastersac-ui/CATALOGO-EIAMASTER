@@ -1,0 +1,65 @@
+---
+ 
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import Cierre from '../secciones/Cierre.astro';
+import { servicios } from '../datos/servicios.js';
+import { niveles, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Servicios | Cinco Pisos';
+export const descripcion = 'Contabilidad mensual, impuestos, planillas, facturación electrónica, estados financieros y constitución: qué recibes y qué necesitamos de ti.';
+const area = (n: number) => niveles.find((p) => p.n === n)!.area;
+---
+
+<Marco pagina="servicios">
+  <section class="srv-h">
+    <Volver />
+    <h1>Qué hacemos y qué te entregamos</h1>
+    <nav aria-label="Ir a un servicio">{servicios.map((s) => <a href={`#${s.id}`}>{s.nombre}</a>)}</nav>
+  </section>
+  <section class="srv" data-srv data-herramienta>
+    <div class="srv-c">
+      <div class="srv-o" data-circulo>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="none" stroke="#e4e4e4" stroke-width="6" /><circle data-anillo cx="100" cy="100" r="97" fill="none" stroke="#ffd000" stroke-width="6" pathLength="100" stroke-dasharray="17 100" transform="rotate(-90 100 100)" /></svg>
+        {servicios.map((s, i) => <div data-v={i} data-apagado={i ? '' : undefined}><Video clip={s.clip} alt={s.alt} /></div>)}
+      </div>
+    </div>
+    <div class="srv-l">
+      {servicios.map((s, i) => (
+        <article id={s.id} data-s={i}>
+          <div class="srv-m"><Video clip={s.clip} alt={s.alt} /></div>
+          <h2>{s.nombre}</h2>
+          <p class="srv-d">{s.d}</p>
+          <div class="srv-2">
+            <div><h3>Recibes</h3><ul>{s.recibes.map((r) => <li>{r}</li>)}</ul></div>
+            <div><h3>Necesitamos</h3><p>{s.pides}.</p><h3>Lo atiende</h3><p>{area(s.piso)}, nivel {s.piso}.</p></div>
+          </div>
+          <a class="enlace" href={`${ruta('contacto')}?piso=${s.piso}`}>Consultar por este servicio</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <Cierre titular="¿No sabes cuál necesitas?" frase="Dinos a qué se dedica tu empresa y cuántas personas trabajan en ella. Te respondemos con lo que sí hace falta." />
+</Marco>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { $, $$, reduce } from '../scripts/util.js';
+  gsap.registerPlugin(ScrollTrigger);
+  const raiz = $('[data-srv]'), vs = $$('[data-v]', raiz), anillo = $('[data-anillo]', raiz);
+  let z = 1, va = 0;
+  const ver = (i: number) => {
+    if (i === va) return;
+    const baja = i > va;
+    va = i;
+    vs.forEach((v, j) => v.toggleAttribute('data-apagado', j !== i));
+    document.dispatchEvent(new Event('pe-videos'));
+    vs[i].style.zIndex = String(++z);
+    const d = reduce ? 0 : 0.8;
+    gsap.fromTo(vs[i], { clipPath: `circle(0% at 50% ${baja ? 100 : 0}%)` }, { clipPath: 'circle(102% at 50% 50%)', duration: d, ease: 'power3.inOut' });
+    gsap.to(anillo, { attr: { 'stroke-dasharray': `${((i + 1) / vs.length) * 100} 100` }, duration: d, ease: 'power3.inOut' });
+  };
+  $$('[data-s]', raiz).forEach((a, i) => ScrollTrigger.create({ trigger: a, start: 'top 55%', end: 'bottom 55%', onToggle: (s) => s.isActive && ver(i) }));
+</script>

@@ -1,0 +1,46 @@
+---
+
+import Video from '../componentes/Video.astro';
+import Recorte from '../componentes/Recorte.astro';
+import { niveles, ruta } from '../datos/sitio.js';
+const pos = (n: number) => `--dx:var(--x${n});--dy:var(--y${n})`;
+---
+
+<section class="viaje" data-viaje data-herramienta>
+  <div class="escena">
+    <div class="cifras" aria-hidden="true">{niveles.map((p) => <b class="cifra" style={pos(p.n)}>{p.n}</b>)}</div>
+    <div class="disco" aria-hidden="true"><div class="espejo">{niveles.map((p) => <b class="cifra" style={pos(p.n)}>{p.n}</b>)}</div></div>
+
+    <div class="porta">
+      <h1><span class="palabra" data-palabra>Contabilidad</span> <span class="bajo">en cinco niveles</span></h1>
+      <div class="porta-t">
+        <p>Llevamos los libros, los impuestos y la planilla de empresas en Lima. Baja y mira qué hace cada área.</p>
+        <a class="boton" href={ruta('contacto')}>Hablar con un contador</a>
+      </div>
+      <Recorte clip="sentado" alt="Hombre de traje que voltea a mirar" w={532} h={568} class="r-portada" />
+    </div>
+
+    {niveles.map((p, i) => (
+      <article class={`nivel nivel-${p.n}`} id={`nivel-${p.n}`} data-nivel={i + 1}>
+        <b class="cifra-q" aria-hidden="true">{p.n}</b>
+        {p.clip
+          ? <figure class="ventana"><Video clip={p.clip} alt={p.alt} /><div class="espejo" aria-hidden="true"><b class="cifra" style={pos(p.n)}>{p.n}</b></div></figure>
+          : <Recorte clip="senora" alt="Mujer con lentes que revisa sus documentos" w={882} h={580} class="r-senora" />}
+        <div class="nivel-t">
+          <p class="area">{p.area}</p>
+          <h2>{p.titular}</h2>
+          <p>{p.d}</p>
+          <a class="enlace" href={ruta(p.ir)}>{p.boton}</a>
+        </div>
+      </article>
+    ))}
+
+    <nav class="niveles" aria-label="Niveles del estudio">
+      <ol>{niveles.map((p, i) => <li><a href={`#nivel-${p.n}`} data-ir={i + 1}><b>{p.n}</b><span>{p.area}</span></a></li>)}</ol>
+    </nav>
+  </div>
+</section>
+
+<script>
+  import '../scripts/viaje.js';
+</script>

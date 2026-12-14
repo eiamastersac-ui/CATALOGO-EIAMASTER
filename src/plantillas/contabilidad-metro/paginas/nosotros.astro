@@ -1,0 +1,50 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Vagon from '../componentes/Vagon.astro';
+import Volver from '../componentes/Volver.astro';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Nosotros | Trasbordo';
+export const descripcion = 'Tres personas llevan cada declaración. Recorre el tren y mira qué hace cada una.';
+
+const vagones = [
+  { b: 'Prepara', t: 'Asistente contable', d: 'Descarga tus comprobantes, concilia el banco y anota cada cosa que no cuadra.', clip: 'calculo', alt: 'Manos sobre una calculadora junto a gráficos impresos', destino: 'Registro', letra: 'A', n: 'A 01' },
+  { b: 'Revisa', t: 'Contador a cargo', d: 'Compara los registros contra el sustento. Si algo no cierra, lo devuelve antes de seguir.', clip: 'equipo', alt: 'Equipo de cuatro personas reunido en una mesa', destino: 'Revisión', letra: 'E', n: 'E 02' },
+  { b: 'Firma', t: 'Contador público colegiado', d: 'Va en la cabina: responde por el documento con su nombre y su colegiatura.', clip: 'reunion', alt: 'Reunión de trabajo frente a una pizarra con gráficos', destino: 'Firma', letra: 'B', n: 'B 03', punta: true },
+];
+const azul = [
+  ['Te avisamos el monto antes', 'M30 34h40v34H30zM30 44h40M40 28v10M60 28v10M42 56h16'],
+  ['Guardamos el sustento', 'M28 34h16l6 7h22v28H28zM28 46h44'],
+  ['Alcance por escrito', 'M34 26h24l10 10v38H34zM42 46h18M42 55h18M42 64h10'],
+];
+const rojo = [
+  ['Comprar facturas', 'M32 26h36v48l-6-5-6 5-6-5-6 5-6-5-6 5zM42 40h16M42 50h16'],
+  ['Pedir tu Clave SOL principal', 'M40 50a9 9 0 1 1 0 .1M49 50h24v9M64 50v7'],
+  ['Declarar sin mostrarte', 'M26 50q24-24 48 0q-24 24-48 0zM50 43a7 7 0 1 1 0 14a7 7 0 1 1 0-14'],
+];
+---
+<Marco pagina="nosotros">
+  <section class="nos" data-nos data-ocupa>
+    <div class="nos-t"><Volver /><h1>Tres personas conducen cada declaración</h1></div>
+    <div class="nos-b" role="group" aria-label="Vagones">{vagones.map((v, i) => <button type="button" data-ir={i} aria-pressed={i === 0 ? 'true' : 'false'}>{v.b}</button>)}</div>
+    <div class="nos-v" data-ventana-tren><div class="tren" data-tren-nos>{vagones.map((v) => <Vagon clip={v.clip} alt={v.alt} destino={v.destino} letra={v.letra} numero={v.n} punta={v.punta} />)}</div></div>
+    <div class="nos-d"><div aria-live="polite">{vagones.map((v, i) => <div data-dice={i} hidden={i !== 0}><h2>{v.t}</h2><p>{v.d}</p></div>)}</div><p class="nota">Arrastra el tren o usa los botones.</p></div>
+  </section>
+  <section class="senales">
+    <div class="cont">
+      <h2>Reglas a bordo</h2>
+      <div class="sen-g">
+        <div><h3>Siempre</h3><ul>{azul.map(([t, d]) => <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#0a5fb8" /><path d={d} fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /></svg><span>{t}</span></li>)}</ul></div>
+        <div><h3>Nunca</h3><ul>{rojo.map(([t, d]) => <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="#fff" stroke="#d0202a" stroke-width="10" /><path d={d} fill="none" stroke="#15171a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M20 20l60 60" stroke="#d0202a" stroke-width="10" /></svg><span>{t}</span></li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="cabina">
+    <div class="ventana"><Medio clip="acuerdo" alt="Dos personas se dan la mano en una oficina" /></div>
+    <div><h2>Sube en la estación que te toque</h2><p>No hace falta tener todo en orden para empezar. Revisamos dónde estás y seguimos desde ahí.</p><a class="bt" href={ruta('ruta')}>Planificar mi ruta</a></div>
+  </section>
+</Marco>
+<script>
+  import '../scripts/nosotros.js';
+</script>

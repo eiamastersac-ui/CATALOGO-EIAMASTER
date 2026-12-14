@@ -1,0 +1,44 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import { escenas } from '../datos/escenas.js';
+import { media, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Casos | Corte Final';
+export const descripcion = 'Cuatro situaciones frecuentes con SUNAT, el banco y la planilla, contadas paso a paso.';
+const clips = [...new Set(escenas.flatMap((e) => e.lineas.map((l) => l[2])))];
+---
+
+<Marco pagina="casos-de-exito">
+  <section class="cine-r" data-herramienta data-escenas>
+    <div class="cr-h"><Volver /><h1>Casos que se repiten</h1><p>Son situaciones frecuentes, no clientes reales. Elige una y mira cómo se resuelve.</p></div>
+    <ul class="cr-l" role="group" aria-label="Elegir caso">
+      {escenas.map((e, i) => <li><button type="button" data-esc={i} aria-pressed={i === 0 ? 'true' : 'false'}><img src={media(`${e.clip}.jpg`)} alt="" width="160" height="90" /><span>{e.t}</span></button></li>)}
+    </ul>
+    <div class="cr-p">
+      {clips.map((c) => <Video clip={c} data-clip={c} data-apagado />)}
+      <p class="sub es" data-sub></p>
+    </div>
+    <div class="cr-c">
+      <button type="button" data-ant aria-label="Línea anterior"><svg viewBox="0 0 20 20" width="22"><path d="M3 3h3v14H3zM18 3v14L7 10z" fill="currentColor"/></svg></button>
+      <button class="boton" type="button" data-play><svg viewBox="0 0 20 20" width="20" aria-hidden="true"><path data-ico d="M4 2v16l14-8z" fill="currentColor"/></svg><span>Ver el caso</span></button>
+      <button type="button" data-sig aria-label="Línea siguiente"><svg viewBox="0 0 20 20" width="22"><path d="M14 3h3v14h-3zM2 3v14l11-7z" fill="currentColor"/></svg></button>
+      <div class="cr-b" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <i><b></b></i>)}</div>
+    </div>
+  </section>
+  <section class="guion">
+    {escenas.map((e, i) => (
+      <article data-guion={i} hidden={i !== 0}>
+        <h2>{e.t}</h2>
+        <p class="acot">{e.lugar}.</p>
+        <ol>{e.lineas.map((l) => <li><b>{l[0]}</b><p>{l[1]}</p></li>)}</ol>
+        <a class="boton" href={`${ruta('contacto')}?servicio=${e.servicio}`}>Me pasa algo parecido</a>
+      </article>
+    ))}
+  </section>
+</Marco>
+
+<script>
+  import '../scripts/escenas.js';
+</script>

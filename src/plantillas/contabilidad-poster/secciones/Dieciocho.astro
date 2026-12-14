@@ -1,0 +1,16 @@
+---
+import Cifra from '../componentes/Cifra.astro';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="panel p18" data-panel>
+  <Cifra n="18" clip="estados" columnas={12} ancla="der" />
+  <div class="p18-t">
+    <h1>Cobras 18 % de IGV que no es tuyo</h1>
+    <p>Llevamos la cuenta de lo que vendes, lo que compras y lo que toca entregar a SUNAT cada mes.</p>
+    <p class="acc"><a class="bot lleno" href={ruta('contacto')}>Hablar con un contador</a></p>
+  </div>
+  <div class="parte" data-igv>
+    <label>Precio que cobraste, en soles<input type="text" inputmode="decimal" value="118" data-precio /></label>
+    <div class="parte-b" aria-live="polite"><p class="tuyo"><span>Tu venta</span><b data-base>100.00</b></p><p class="igv"><span>IGV</span><b data-imp>18.00</b></p></div>
+  </div>
+</section>

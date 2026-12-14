@@ -1,0 +1,29 @@
+---
+import { media } from '../datos/medios.js';
+import { marca, ruta } from '../datos/sitio.js';
+
+const fotos: Record<number, string> = { 1: 'reel-libros', 3: 'reel-estados', 6: 'reel-contabilidad', 8: 'reel-renta', 10: 'reel-tesoreria' };
+
+interface Props {
+  titular?: string;
+  frase?: string;
+}
+const {
+  titular = 'Trae tus papeles como estén',
+  frase = 'En la primera reunión los ordenamos contigo y te decimos qué falta, qué vence y cuánto cobraríamos.',
+} = Astro.props;
+---
+
+<section class="cierre oscuro">
+  <div class="cierre-p" aria-hidden="true">
+    {['naranja', 'celeste', 'amarillo', 'menta', 'blanco', 'lima', 'rosa', 'celeste', 'amarillo', 'blanco', 'naranja', 'menta'].map((c, i) => <i class={fotos[i] && 'con'} style={`--h:var(--${c})` + (fotos[i] ? `;--img:url(${media(fotos[i] + '.jpg')})` : '')} />)}
+  </div>
+  <h2>{titular}</h2>
+  <div>
+    <p class="frase">{frase}</p>
+    <div class="acc">
+      <a class="bt" href={ruta('contacto')}>Pedir una reunión</a>
+      <a class="bt bt-linea" href={`mailto:${marca.correo}`}>Escribir un correo</a>
+    </div>
+  </div>
+</section>

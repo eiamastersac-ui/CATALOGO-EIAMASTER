@@ -1,0 +1,36 @@
+---
+ 
+import Video from '../componentes/Video.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+---
+
+<section class="cartelera" data-cartelera>
+  <div class="cart-h"><h2>Seis servicios, un mismo equipo</h2><p>Arrastra hacia los lados y entra al que necesitas.</p></div>
+  <div class="rollo" data-rollo tabindex="0" role="group" aria-label="Servicios, desplázate hacia los lados">
+    <ul>
+      {servicios.map((s) => (
+        <li><a href={`${ruta('servicios')}#${s.id}`} draggable="false"><span class="rollo-v"><Video clip={s.clip} /></span><strong>{s.nombre}</strong><span>{s.cuando.split(';')[0]}</span></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { $, reduce } from '../scripts/util.js';
+  const r = $('[data-rollo]');
+   
+  let x0 = 0, s0 = 0, baja = false, movio = false, suelto = false;
+  r.addEventListener('pointerdown', (e: PointerEvent) => { if (e.pointerType !== 'mouse') { suelto = true; return; } baja = true; movio = false; suelto = true; x0 = e.clientX; s0 = r.scrollLeft; });
+  addEventListener('pointermove', (e) => { if (!baja) return; const d = e.clientX - x0; if (Math.abs(d) > 5) { movio = true; r.classList.add('agarrado'); } r.scrollLeft = s0 - d; });
+  addEventListener('pointerup', () => { baja = false; r.classList.remove('agarrado'); });
+  r.addEventListener('click', (e: Event) => { if (movio) { e.preventDefault(); e.stopPropagation(); } }, true);
+  r.addEventListener('wheel', () => { suelto = true; }, { passive: true });
+  r.addEventListener('focusin', () => { suelto = true; });
+   
+  if (!reduce) addEventListener('scroll', () => {
+    if (suelto) return;
+    const c = r.getBoundingClientRect(), p = (innerHeight - c.top) / (innerHeight + c.height);
+    if (p > 0 && p < 1) r.scrollLeft = (r.scrollWidth - r.clientWidth) * Math.max(0, p - 0.2) * 1.1;
+  }, { passive: true });
+</script>

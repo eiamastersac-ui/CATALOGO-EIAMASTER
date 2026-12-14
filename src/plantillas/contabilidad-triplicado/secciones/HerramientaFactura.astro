@@ -1,0 +1,46 @@
+---
+ 
+---
+
+<div class="fac" data-factura>
+  <div class="doc fac-doc num">
+    <div class="doc-h"><b>Factura electrónica</b><button type="button" data-k="serie">F001-000482</button></div>
+    <div class="fac-d">
+      <button type="button" data-k="cliente">Cliente: Comercial de Ejemplo S.A.C.</button>
+      <button type="button" data-k="ruc">RUC: 2060123456</button>
+      <button type="button" data-k="fecha">Emisión: 12/11/2026</button>
+    </div>
+    <dl>
+      <div><dt>10 cajas de papel</dt><dd><button type="button" data-k="venta">1,000.00</button></dd></div>
+      <div><dt>IGV 18 %</dt><dd><button type="button" data-k="igv">160.00</button></dd></div>
+      <div class="tot"><dt>Total S/</dt><dd><button type="button" data-k="total">1,160.00</button></dd></div>
+    </dl>
+  </div>
+  <div class="fac-r" aria-live="polite">
+    <h3>Toca un dato de la factura</h3>
+    <p>Te decimos qué revisamos en él.</p>
+  </div>
+</div>
+
+<script>
+  import { $, $$ } from '../scripts/util.js';
+  const raiz = $('[data-factura]');
+  const R: Record<string, [string, string, boolean?]> = {
+    serie: ['Serie y número: bien', 'Las facturas electrónicas empiezan con F o con E, y la numeración sigue a la anterior.'],
+    cliente: ['Razón social: bien', 'Debe coincidir con la ficha RUC del cliente, con la misma forma societaria.'],
+    ruc: ['Error: el RUC tiene 10 dígitos', 'Un RUC tiene 11. Con un RUC errado tu cliente no puede usar la factura, así que hay que corregirla con el documento que corresponda.', true],
+    fecha: ['Fecha de emisión: bien', 'Determina en qué mes se declara la venta.'],
+    venta: ['Valor de venta: bien', 'Es el monto sin IGV. Sobre él se calcula el impuesto.'],
+    igv: ['Error: el IGV no es 18 %', 'El 18 % de 1,000.00 es 180.00. Aquí dice 160.00, y la declaración no cuadraría.', true],
+    total: ['El total arrastra el error del IGV', 'Suma bien lo que tiene arriba. Al corregir el IGV, el total pasa a 1,180.00.'],
+  };
+  const hallados = new Set<string>();
+  raiz.addEventListener('click', (e: Event) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    const [t, d, mal] = R[b.dataset.k!];
+    $$('button', raiz).forEach((x: HTMLElement) => x.classList.toggle('es', x === b));
+    if (mal) { b.classList.add('mal'); hallados.add(b.dataset.k!); }
+    $('.fac-r', raiz).innerHTML = `<h3>${t}</h3><p>${d}</p><p class="fac-n">${hallados.size} de 2 errores encontrados</p>`;
+  });
+</script>

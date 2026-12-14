@@ -1,0 +1,29 @@
+---
+ 
+import Rosca from '../componentes/Rosca.astro';
+import Video from '../componentes/Video.astro';
+import { costo, partes } from '../datos/planilla.js';
+import { PARTES } from '../datos/partes.js';
+import { ruta } from '../datos/sitio.js';
+const p = partes([costo({ sueldo: 1600, hijos: false }, 'general')]) as Record<string, number>;
+const total = Object.values(p).reduce((a, b) => a + b, 0);
+const s = (n: number) => 'S/\u00a0' + Math.round(n).toLocaleString('en-US');
+---
+
+<section class="contratar" data-contratar>
+  <div class="contratar-r"><Rosca valores={p} /><div class="contratar-v"><Video clip="renta" alt="Mano que escribe en una calculadora" /></div></div>
+  <div class="contratar-t">
+    <h2>Un sueldo de {s(1600)} cuesta {s(total)} al mes</h2>
+    <p>En el régimen general se suman el seguro, dos gratificaciones y la CTS. Repartido en doce meses queda así:</p>
+    <ul>{PARTES.filter((x) => p[x.k] > 0).map((x) => <li><i style={`background:${x.c}`}></i>{x.k === 'sueldo' ? 'Sueldo' : x.t}<b>{s(p[x.k])}</b></li>)}</ul>
+    <a class="boton" href={ruta('arma-tu-equipo')}>Calcular mi planilla</a>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { $, reduce } from '../scripts/util.js';
+  gsap.registerPlugin(ScrollTrigger);
+  if (!reduce) gsap.fromTo($('[data-contratar] .rosca'), { rotation: -250 }, { rotation: -90, ease: 'none', scrollTrigger: { trigger: '[data-contratar]', start: 'top bottom', end: 'center center', scrub: 0.6 } });
+</script>

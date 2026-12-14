@@ -1,0 +1,17 @@
+---
+ 
+import { archivadores, ruta } from '../datos/sitio.js';
+
+interface Props {
+  pagina?: string;
+}
+const padre = archivadores.find((a) => a.hijos?.some((h) => h.id === Astro.props.pagina));
+---
+
+<nav class="miga" aria-label="Volver">
+  <a href={ruta()}>
+    <svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.500" aria-hidden="true"><path d="M8 1 1 8l7 7M1 8h18"></path></svg>
+    Volver a Inicio
+  </a>
+  {padre && <a href={ruta(padre.id)}>{padre.t}</a>}
+</nav>

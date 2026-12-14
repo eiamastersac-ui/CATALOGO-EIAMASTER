@@ -1,0 +1,24 @@
+---
+import Marco from './componentes/Marco.astro';
+import Dieciocho from './secciones/Dieciocho.astro';
+import Doce from './secciones/Doce.astro';
+import Seis from './secciones/Seis.astro';
+import Cuatro from './secciones/Cuatro.astro';
+import Uno from './secciones/Uno.astro';
+const pasos = [['18', 'IGV'], ['12', 'fechas'], ['6', 'servicios'], ['4', 'regímenes'], ['1', 'contador']];
+---
+<Marco>
+  <div class="tira" data-tira>
+    <div class="pista" data-pista>
+      <Dieciocho />
+      <Doce />
+      <Seis />
+      <Cuatro />
+      <Uno />
+    </div>
+    <nav class="saltos" aria-label="Paneles de esta página" data-saltos>{pasos.map((p, i) => <button type="button" data-ir={i} aria-current={i === 0 ? 'true' : undefined}><b>{p[0]}</b> {p[1]}</button>)}</nav>
+  </div>
+</Marco>
+<script>
+  import './scripts/inicio.js';
+</script>

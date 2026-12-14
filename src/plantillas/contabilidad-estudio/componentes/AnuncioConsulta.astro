@@ -1,0 +1,72 @@
+---
+
+import '../estilos/anuncio.css';
+import { mensajes } from '../datos/anuncio.js';
+import { media, ruta } from '../datos/sitio.js';
+
+const soloPestana = ['contacto', 'politica-de-privacidad', 'libro-de-reclamaciones'].some((p) =>
+  Astro.url.pathname.includes(`/${p}`),
+);
+
+const datos = JSON.stringify(
+  mensajes.map((m) => [m.titulo, m.texto, media(`${m.clip}.mp4`), media(`${m.clip}.jpg`)]),
+);
+---
+
+<aside class="st-promo" data-promo data-mensajes={datos} data-solo-pestana={soloPestana ? '' : undefined} hidden>
+  <div class="st-promo-card" role="dialog" aria-labelledby="st-promo-t">
+    <div class="st-promo-media">
+      <button class="st-promo-x" type="button" aria-label="Ocultar la tarjeta">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+      <span class="st-promo-line" aria-hidden="true"><i></i></span>
+    </div>
+    <div class="st-promo-body">
+      <h3 class="st-promo-h" id="st-promo-t">{mensajes[0].titulo}</h3>
+      <p class="st-promo-p">{mensajes[0].texto}</p>
+      <button class="st-btn st-promo-go" type="button">Cuéntanos qué necesitas</button>
+      <div class="st-promo-form" hidden>
+        <form aria-label="Consulta contable" data-formulario data-gracias="Recibido." novalidate>
+          <div class="st-pf">
+            <label>
+              <span>Nombre</span>
+              <span class="st-campo"><input type="text" name="nombre" autocomplete="name" maxlength="400" placeholder="Tu nombre" required /></span>
+            </label>
+            <label>
+              <span>Celular o correo</span>
+              <span class="st-campo"><input type="text" name="contacto" autocomplete="email" maxlength="400" placeholder="Para responderte" required /></span>
+            </label>
+            <label>
+              <span>¿Qué necesitas?</span>
+              <span class="st-campo">
+                <select name="caso">
+                  {mensajes.map((m) => <option>{m.opcion}</option>)}
+                  <option>Otra consulta</option>
+                </select>
+              </span>
+            </label>
+            <div class="st-pf-c st-campo">
+              <label>
+                <input type="checkbox" name="privacidad" value="1" required />
+                <span>Acepto la <a href={ruta('politica-de-privacidad')}>política de privacidad</a>.</span>
+              </label>
+            </div>
+            <button class="st-enviar" type="submit">Enviar consulta</button>
+          </div>
+          <div class="st-respuesta" role="status" hidden></div>
+        </form>
+      </div>
+      <div class="st-promo-ok" hidden>
+        <strong>Formulario de muestra.</strong> Los datos están bien, pero no se envió ningún mensaje.
+      </div>
+    </div>
+  </div>
+  <button class="st-promo-tab" type="button" aria-label="Abrir la tarjeta de consulta contable"><span>Consulta contable</span></button>
+</aside>
+
+<script>
+  import '../scripts/anuncio.js';
+  import '../scripts/formularios.js';
+</script>

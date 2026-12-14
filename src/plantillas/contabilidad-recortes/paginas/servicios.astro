@@ -1,0 +1,29 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import Pieza from '../componentes/Pieza.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+import { rasga, tijera } from '../dibujo/papel.js';
+
+export const titulo = 'Servicios | Retazo';
+export const descripcion = 'Seis servicios contables en hojas que se apilan: qué incluye cada uno y qué te llevas.';
+---
+
+<Marco pagina="servicios">
+  <section class="mues-h"><Volver /><h1>Muestrario de servicios</h1>
+    <nav aria-label="Ir a un servicio"><ul>{servicios.map((s, i) => <li><a href={`#${s.id}`} class={`c-${s.color}`} style={`clip-path:${tijera(i + 120, 5)}`}>{s.nombre}</a></li>)}</ul></nav>
+  </section>
+  <div class="pila-h">
+    {servicios.map((s, i) => (
+      <>
+        <span class="ancla" id={s.id}></span>
+        <section class={`hoja-s c-${s.color}`} style={`--i:${i};clip-path:${rasga(130 + i, 't', 17, 60)}`}>
+          <div class="hs-t"><h2>{s.nombre}</h2><p>{s.d}</p><h3>Te llevas</h3><ul>{s.recibes.map((r) => <li>{r}</li>)}</ul><a class="boton" href={`${ruta('contacto')}?servicio=${s.id}`}>Pedir este servicio</a></div>
+          <div class="hs-v"><Video clip={s.clip} alt={s.alt} corte={tijera(i + 140, 4)} /><Pieza id={s.recorte} clase={`hs-p hp-${s.recorte}`} /><span class="mano">{s.nota}</span></div>
+        </section>
+      </>
+    ))}
+  </div>
+</Marco>

@@ -1,0 +1,421 @@
+.tpl-contabilidad-estudio{
+  --st-ink:#0E1A16;--st-forest:#12332A;--st-pine:#1C4D3F;--st-jade:#2F8F6F;--st-mint:#BDEBD3;
+  --st-apricot:#FF9B6A;--st-peach:#FFD3B6;--st-cream:#F6F2EA;--st-sand:#ECE4D6;--st-paper:#FFFDF8;
+  --st-line:rgba(14,26,22,.12);--st-mut:#56655E;
+  --st-max:1320px;--st-gut:clamp(20px,4.2vw,64px);
+  --st-sans:"Manrope",system-ui,sans-serif;
+  --st-serif:"Literata",Georgia,serif;
+  --st-ease:cubic-bezier(.22,1,.36,1);
+  --st-spring:linear(0,.007,.028 2.4%,.113 5.1%,.45 11.6%,.682 16.9%,.837 22.2%,.938 28%,.993 34.5%,1.019 41.4%,1.026 49.5%,1.012 64.5%,1.003 79.6%,1);
+  --st-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+
+.tpl-contabilidad-estudio{background:var(--st-cream);color:var(--st-ink);font-family:var(--st-sans);-webkit-font-smoothing:antialiased}
+.tpl-contabilidad-estudio ::selection{background:var(--st-apricot);color:var(--st-ink)}
+:where(.tpl-contabilidad-estudio) .st-main :is(h1,h2,h3,h4):not(.pc *){font-family:var(--st-sans);font-weight:800;letter-spacing:-.04em;line-height:1.02;color:inherit;text-wrap:balance}
+:where(.tpl-contabilidad-estudio) .st-main p:not(.pc *){text-wrap:pretty}
+
+:where(.tpl-contabilidad-estudio) .st-sec{position:relative;padding:clamp(84px,11vw,168px) var(--st-gut)!important}
+:where(.tpl-contabilidad-estudio) .st-sec>*{max-width:var(--st-max);margin-inline:auto!important}
+:where(.tpl-contabilidad-estudio) .st-sec>*+*{margin-block-start:0}
+:where(.tpl-contabilidad-estudio) .st-alt{background:var(--st-sand)}
+:where(.tpl-contabilidad-estudio) .st-dark{background:var(--st-forest);color:var(--st-cream)}
+:where(.tpl-contabilidad-estudio) .st-sec h2{font-size:clamp(2.3rem,5vw,4.6rem);margin:0}
+:where(.tpl-contabilidad-estudio) .st-lead{font-size:clamp(1.05rem,1.35vw,1.22rem);line-height:1.6;color:var(--st-mut);max-width:46ch;margin:0}
+:where(.tpl-contabilidad-estudio) .st-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end;gap:28px clamp(32px,6vw,96px);margin-bottom:clamp(44px,6vw,84px)!important}
+:where(.tpl-contabilidad-estudio) .st-head>*{margin:0}
+
+:where(.tpl-contabilidad-estudio) .st-btn{--bub:var(--st-ink);--bub-t:var(--st-cream);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6em;font-family:var(--st-sans);font-weight:700;font-size:1rem;line-height:1.25;padding:1.05em 1.75em;border-radius:999px;border:0;background:var(--st-apricot);color:var(--st-ink);text-decoration:none;cursor:pointer;transition:color .4s var(--st-ease),box-shadow .5s var(--st-ease),translate .6s var(--st-spring),transform .6s var(--st-spring)}
+:where(.tpl-contabilidad-estudio) .st-btn::before{content:"";position:absolute;left:var(--bx,50%);top:var(--by,50%);width:var(--bs,300px);height:var(--bs,300px);border-radius:50%;background:var(--bub);transform:translate(-50%,-50%) scale(0);transition:transform .65s var(--st-ease);z-index:-1;pointer-events:none}
+:where(.tpl-contabilidad-estudio) .st-btn.is-hov{color:var(--bub-t);box-shadow:0 18px 36px -18px rgba(14,26,22,.55)}
+:where(.tpl-contabilidad-estudio) .st-btn.is-hov::before{transform:translate(-50%,-50%) scale(1)}
+:where(.tpl-contabilidad-estudio) .st-btn:focus-visible{outline:2px solid var(--st-jade);outline-offset:3px}
+:where(.tpl-contabilidad-estudio) .st-btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:where(.tpl-contabilidad-estudio) .st-dark .st-btn,:where(.tpl-contabilidad-estudio) .st-hero .st-btn{--bub:var(--st-cream);--bub-t:var(--st-ink)}
+:where(.tpl-contabilidad-estudio) .st-roll{display:inline-flex;overflow:hidden;height:1.25em;line-height:1.25}
+:where(.tpl-contabilidad-estudio) .st-roll>span{display:inline-block;white-space:pre;text-shadow:0 1.25em currentColor;transition:transform .6s var(--st-spring);transition-delay:calc(var(--i)*13ms)}
+:where(.tpl-contabilidad-estudio) .is-hov .st-roll>span{transform:translateY(-1.25em)}
+:where(.tpl-contabilidad-estudio) .st-main .st-botones:not(.pc *){gap:14px 18px}
+
+:where(.tpl-contabilidad-estudio) .st-main :is(p,li) a:not(.st-btn):not(.st-link-arrow):not(.pc *),:where(.tpl-contabilidad-estudio) .st-link{color:inherit;text-decoration:none;background:linear-gradient(var(--st-jade),var(--st-jade)) 0 100%/0 1.5px no-repeat,linear-gradient(color-mix(in srgb,currentColor 28%,transparent),color-mix(in srgb,currentColor 28%,transparent)) 0 100%/100% 1px no-repeat;transition:background-size .55s var(--st-ease),color .3s}
+:where(.tpl-contabilidad-estudio) .st-main :is(p,li) a:not(.st-btn):not(.st-link-arrow):not(.pc *):hover,:where(.tpl-contabilidad-estudio) .st-link:hover{background-size:100% 1.5px,100% 1px;color:var(--st-jade)}
+:where(.tpl-contabilidad-estudio) .st-dark :is(p,li) a:hover,:where(.tpl-contabilidad-estudio) .st-hero .st-link:hover{color:var(--st-mint)!important}
+:where(.tpl-contabilidad-estudio) .st-link-arrow{display:inline-flex;align-items:center;gap:.55em;font-weight:700;color:inherit;text-decoration:none;padding:.4em 0}
+:where(.tpl-contabilidad-estudio) .st-link-arrow::after{content:"";width:1.1em;height:1.1em;background:currentColor;-webkit-mask:var(--st-arrow) center/contain no-repeat;mask:var(--st-arrow) center/contain no-repeat;transition:transform .55s var(--st-spring)}
+:where(.tpl-contabilidad-estudio) .st-link-arrow:hover::after{transform:translateX(6px)}
+
+:where(.tpl-contabilidad-estudio) .st-tip{position:fixed;left:0;top:0;z-index:9999;pointer-events:none}
+:where(.tpl-contabilidad-estudio) .st-tip>span{display:block;max-width:240px;padding:9px 14px;border-radius:14px 14px 14px 4px;background:var(--st-ink);color:var(--st-cream);font:600 .82rem/1.35 var(--st-sans);box-shadow:0 14px 30px -14px rgba(0,0,0,.5);transform:scale(.4);transform-origin:0 0;opacity:0;transition:transform .45s var(--st-spring),opacity .2s}
+:where(.tpl-contabilidad-estudio) .st-tip.is-on>span{transform:scale(1);opacity:1}
+
+:where(.tpl-contabilidad-estudio) .fx{--fx-o0:0;--fx-b0:0px;--fx-x0:0px;--fx-y0:30px;--fx-s0:1;transition:opacity .9s var(--st-ease),filter .9s var(--st-ease),transform 1.2s var(--st-spring),clip-path 1.1s var(--st-ease);transition-delay:var(--fx-d,0s)}
+:where(.tpl-contabilidad-estudio) .fx.fx-fade{--fx-y0:0px}
+:where(.tpl-contabilidad-estudio) .fx.fx-blur{--fx-b0:12px}
+:where(.tpl-contabilidad-estudio) .fx.fx-zoom{--fx-s0:.86;--fx-y0:0px}
+:where(.tpl-contabilidad-estudio) .fx.fx-left{--fx-x0:-56px;--fx-y0:0px}
+:where(.tpl-contabilidad-estudio) .fx.fx-right{--fx-x0:56px;--fx-y0:0px}
+:where(.tpl-contabilidad-estudio) .fx.fx-down{--fx-y0:-30px}
+:where(.tpl-contabilidad-estudio) .fx.fx-up{--fx-y0:44px}
+:where(.tpl-contabilidad-estudio) .fx-d1{--fx-d:.1s}:where(.tpl-contabilidad-estudio) .fx-d2{--fx-d:.2s}:where(.tpl-contabilidad-estudio) .fx-d3{--fx-d:.3s}:where(.tpl-contabilidad-estudio) .fx-d4{--fx-d:.4s}:where(.tpl-contabilidad-estudio) .fx-d5{--fx-d:.5s}:where(.tpl-contabilidad-estudio) .fx-d6{--fx-d:.6s}
+html.st-js :where(.tpl-contabilidad-estudio) .fx:not(.is-in){opacity:var(--fx-o0);filter:blur(var(--fx-b0));transform:translate3d(var(--fx-x0),var(--fx-y0),0) scale(var(--fx-s0))}
+html.st-js :where(.tpl-contabilidad-estudio) .fx.fx-wipe:not(.is-in){opacity:1;filter:none;transform:none}
+:where(.tpl-contabilidad-estudio) .fx.fx-wipe>*{transition:clip-path 1.2s var(--st-ease),transform 1.8s var(--st-ease);transition-delay:var(--fx-d,0s)}
+html.st-js :where(.tpl-contabilidad-estudio) .fx.fx-wipe:not(.is-in)>*{clip-path:inset(0 0 100% 0);transform:scale(1.08)}
+:where(.tpl-contabilidad-estudio) .st-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.22em;margin-bottom:-.22em}
+:where(.tpl-contabilidad-estudio) .st-w>span{display:inline-block;transition:transform 1.1s var(--st-spring),filter .9s var(--st-ease),opacity .9s var(--st-ease);transition-delay:calc(var(--i)*65ms + var(--fx-d,0s))}
+html.st-js :where(.tpl-contabilidad-estudio) .fx-words:not(.is-in) .st-w>span{transform:translateY(108%);filter:blur(8px);opacity:0}
+:where(.tpl-contabilidad-estudio) .fx-tilt{transition:transform .5s var(--st-ease);transform-style:preserve-3d;will-change:transform}
+:where(.tpl-contabilidad-estudio) .fx-tilt.is-tilt{transition:transform .12s linear}
+:where(.tpl-contabilidad-estudio) .fx-magnet,:where(.tpl-contabilidad-estudio) .st-hero .st-btn-main{transition:translate .6s var(--st-spring),color .4s,box-shadow .5s}
+@media (prefers-reduced-motion:reduce){
+  html.st-js :where(.tpl-contabilidad-estudio) .fx:not(.is-in),html.st-js :where(.tpl-contabilidad-estudio) .fx-words:not(.is-in) .st-w>span{transform:none!important;filter:none!important;clip-path:none!important}
+  :where(.tpl-contabilidad-estudio) .fx,:where(.tpl-contabilidad-estudio) .st-w>span{transition:opacity .5s!important}
+}
+
+:where(.tpl-contabilidad-estudio) .st-hero{box-sizing:border-box;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;background:var(--st-cream);color:var(--st-ink);padding:clamp(100px,9vw,132px) var(--st-gut) 0;min-height:min(100svh,1000px)}
+:where(.tpl-contabilidad-estudio) .st-hero-in{position:relative;z-index:6;width:100%;max-width:1200px;margin:0 auto;text-align:center}
+:where(.tpl-contabilidad-estudio) .st-main .st-hero h1{font-family:var(--st-serif)!important;font-weight:400!important;font-size:clamp(2.5rem,5.2vw,5.5rem)!important;line-height:1!important;letter-spacing:-.035em!important;margin:0 auto .34em;max-width:none;text-wrap:balance}
+:where(.tpl-contabilidad-estudio) .st-hero h1 em{display:block;font-style:italic;letter-spacing:-.025em}
+:where(.tpl-contabilidad-estudio) .st-hero-lead{font-size:clamp(1rem,1.25vw,1.16rem);line-height:1.6;color:var(--st-mut);max-width:56ch;margin:0 auto 1.6em}
+:where(.tpl-contabilidad-estudio) .st-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 14px}
+:where(.tpl-contabilidad-estudio) .st-hero .st-btn{--bub:var(--st-apricot);--bub-t:var(--st-ink);padding:.95em 1.6em}
+:where(.tpl-contabilidad-estudio) .st-hero .st-btn-main{background:var(--st-ink);color:var(--st-cream)}
+:where(.tpl-contabilidad-estudio) .st-hero .st-btn-ghost{background:rgba(255,253,248,.72);color:var(--st-ink);box-shadow:inset 0 0 0 1px rgba(14,26,22,.16);--bub:var(--st-ink);--bub-t:var(--st-cream)}
+ 
+:where(.tpl-contabilidad-estudio) .st-seal{position:absolute;right:0;top:calc(clamp(2.5rem,5.2vw,5.5rem) * 1.15);width:116px;height:116px;color:var(--st-ink)}
+:where(.tpl-contabilidad-estudio) .st-seal>svg{display:block;width:100%;height:100%;animation:stSpin 28s linear infinite}
+:where(.tpl-contabilidad-estudio) .st-seal text{font:600 10px var(--st-sans);fill:currentColor}
+:where(.tpl-contabilidad-estudio) .st-seal i{position:absolute;inset:0;display:grid;place-items:center}
+:where(.tpl-contabilidad-estudio) .st-seal i svg{width:22px;height:22px}
+@keyframes stSpin{to{transform:rotate(1turn)}}
+ 
+:where(.tpl-contabilidad-estudio) .st-stage{position:relative;flex:1 0 auto;width:100%;max-width:var(--st-max);min-height:clamp(340px,29vw,420px);margin:clamp(14px,1.8vw,26px) auto 0}
+:where(.tpl-contabilidad-estudio) .st-hero .st-reel{position:absolute;left:0;right:0;bottom:0;margin-inline:auto;width:clamp(210px,20vw,300px);z-index:3}
+:where(.tpl-contabilidad-estudio) .st-hero .st-reel::before{content:"";position:absolute;inset:-16px -16px 0;border:1px solid rgba(14,26,22,.14);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+:where(.tpl-contabilidad-estudio) .st-reel-frame{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:var(--st-sand);transform:translateZ(0)}
+:where(.tpl-contabilidad-estudio) .st-reel-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;clip-path:inset(100% 0 0 0);transform:scale(1.14);filter:grayscale(1) contrast(1.05);transition:none}
+:where(.tpl-contabilidad-estudio) .st-reel-frame video.is-prev{opacity:1;clip-path:inset(0);transform:scale(1);z-index:1}
+:where(.tpl-contabilidad-estudio) .st-reel-frame video.is-on{opacity:1;clip-path:inset(0);transform:scale(1);z-index:2;transition:clip-path .85s var(--st-ease),transform 2.8s var(--st-ease),filter .6s}
+:where(.tpl-contabilidad-estudio) .st-hero .st-reel:hover video.is-on{filter:none}
+:where(.tpl-contabilidad-estudio) .st-reel-bars{display:none}
+ 
+:where(.tpl-contabilidad-estudio) .st-orbit{position:absolute;inset:0;pointer-events:none}
+:where(.tpl-contabilidad-estudio) .st-oc{position:absolute;left:0;top:0;box-sizing:border-box;width:206px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:3px 12px;align-items:center;margin:0;padding:11px 14px 11px 11px;border:0;border-radius:18px;background:rgba(255,253,248,.74);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 22px 44px -26px rgba(14,26,22,.45),inset 0 0 0 1px rgba(14,26,22,.07);color:var(--st-ink);font:inherit;text-align:left;cursor:pointer;pointer-events:auto;overflow:hidden;opacity:0;will-change:transform,opacity;transition:background-color .4s}
+:where(.tpl-contabilidad-estudio) .st-oc:focus-visible{outline:2px solid var(--st-jade);outline-offset:3px}
+:where(.tpl-contabilidad-estudio) .st-oc-ic{grid-row:1/3;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--st-sand);color:var(--st-forest);transition:background-color .4s,color .4s}
+:where(.tpl-contabilidad-estudio) .st-oc-ic svg{width:18px;height:18px}
+:where(.tpl-contabilidad-estudio) .st-oc b{font-size:.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+:where(.tpl-contabilidad-estudio) .st-oc small{display:block;font-size:.74rem;line-height:1.3;color:var(--st-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(.tpl-contabilidad-estudio) .st-oc .st-oc-v{display:none;color:var(--st-jade);font-weight:700}
+:where(.tpl-contabilidad-estudio) .st-oc:hover,:where(.tpl-contabilidad-estudio) .st-oc.is-on{background:rgba(255,253,248,.97)}
+:where(.tpl-contabilidad-estudio) .st-oc.is-on .st-oc-ic{background:var(--st-apricot);color:var(--st-ink)}
+:where(.tpl-contabilidad-estudio) .st-oc.is-on .st-oc-d{display:none}
+:where(.tpl-contabilidad-estudio) .st-oc.is-on .st-oc-v{display:block}
+:where(.tpl-contabilidad-estudio) .st-oc::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--st-apricot);transform:scaleX(0);transform-origin:0 50%}
+:where(.tpl-contabilidad-estudio) .st-oc.is-on::after{animation:stGrow var(--dur,2s) linear forwards}
+@keyframes stGrow{to{transform:scaleX(1)}}
+ 
+:where(.tpl-contabilidad-estudio) .st-side{position:absolute;z-index:5;box-sizing:border-box;width:240px;padding:18px 18px 17px;border-radius:22px;background:rgba(255,253,248,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 30px 60px -36px rgba(14,26,22,.45),inset 0 0 0 1px rgba(14,26,22,.07);text-align:left}
+:where(.tpl-contabilidad-estudio) .st-side-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--st-ink);color:var(--st-cream);margin-bottom:14px}
+:where(.tpl-contabilidad-estudio) .st-side-ic svg{width:17px;height:17px}
+:where(.tpl-contabilidad-estudio) .st-side strong{display:block;font-size:1.06rem;font-weight:800;letter-spacing:-.025em;line-height:1.22;margin-bottom:6px}
+:where(.tpl-contabilidad-estudio) .st-side>span:last-child{display:block;font-size:.84rem;line-height:1.45;color:var(--st-mut)}
+:where(.tpl-contabilidad-estudio) .st-side-l{left:clamp(0px,1.5vw,30px);top:calc(-1 * clamp(90px,10.5vw,160px));rotate:-4deg}
+:where(.tpl-contabilidad-estudio) .st-side-r{right:clamp(0px,1.5vw,30px);top:calc(-1 * clamp(20px,3vw,50px));rotate:3deg}
+:where(.tpl-contabilidad-estudio) .st-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+:where(.tpl-contabilidad-estudio) .st-links path{fill:none;stroke:rgba(14,26,22,.24);stroke-width:1;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.6s var(--st-ease)}
+:where(.tpl-contabilidad-estudio) .st-links.is-in path{stroke-dashoffset:0}
+:where(.tpl-contabilidad-estudio) .st-links circle{fill:var(--st-ink)}
+@media (prefers-reduced-motion:reduce){:where(.tpl-contabilidad-estudio) .st-seal>svg{animation:none}:where(.tpl-contabilidad-estudio) .st-links path{transition:none;stroke-dashoffset:0}}
+
+:where(.tpl-contabilidad-estudio) .is-swap{animation:stSwap .6s var(--st-ease) both}
+@keyframes stSwap{from{transform:translateY(70%);opacity:0;filter:blur(6px)}}
+
+:where(.tpl-contabilidad-estudio) .st-marquee{padding:clamp(26px,3.6vw,44px) 0!important;background:var(--st-cream);border-top:1px solid var(--st-line);border-bottom:1px solid var(--st-line);overflow:hidden;white-space:nowrap}
+:where(.tpl-contabilidad-estudio) .st-track{display:flex;width:max-content;will-change:transform}
+:where(.tpl-contabilidad-estudio) .st-half{display:flex;flex:none}
+:where(.tpl-contabilidad-estudio) .st-marquee p{flex:none;margin:0!important;font-size:clamp(2.2rem,5.4vw,4.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.12;padding-right:.55em}
+:where(.tpl-contabilidad-estudio) .st-marquee em{font-family:var(--st-serif);font-weight:400;letter-spacing:-.02em;color:var(--st-jade)}
+:where(.tpl-contabilidad-estudio) .st-marquee :is(strong,em)::after{content:"";display:inline-block;width:.3em;height:.3em;margin:0 .5em;border-radius:50% 50% 50% 18%;background:var(--st-apricot);vertical-align:.2em}
+
+:where(.tpl-contabilidad-estudio) .st-show{background:linear-gradient(180deg,var(--st-cream) 0%,var(--st-sand) 100%);overflow:hidden}
+:where(.tpl-contabilidad-estudio) .st-show-frame{position:relative;perspective:1700px;perspective-origin:50% 0}
+:where(.tpl-contabilidad-estudio) .st-show-frame>.pc{transform-origin:50% 0;will-change:transform}
+
+:where(.tpl-contabilidad-estudio) .st-rows{border-top:1px solid var(--st-line)}
+:where(.tpl-contabilidad-estudio) .st-rows>*{margin:0}
+:where(.tpl-contabilidad-estudio) .st-row{position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 48px;align-items:center;gap:24px;padding:clamp(24px,2.8vw,36px) clamp(10px,1.6vw,22px)!important;border-bottom:1px solid var(--st-line);transition:color .45s var(--st-ease)}
+:where(.tpl-contabilidad-estudio) .st-row>*{margin:0}
+:where(.tpl-contabilidad-estudio) .st-row::before{content:"";position:absolute;inset:0;background:var(--st-ink);transform:scaleY(0);transform-origin:50% 100%;transition:transform .6s var(--st-ease);z-index:-1}
+:where(.tpl-contabilidad-estudio) .st-row::after{content:"";justify-self:end;width:26px;height:26px;background:currentColor;-webkit-mask:var(--st-arrow) center/contain no-repeat;mask:var(--st-arrow) center/contain no-repeat;transform:rotate(-45deg);transition:transform .6s var(--st-spring)}
+:where(.tpl-contabilidad-estudio) .st-row:hover{color:var(--st-cream)}
+:where(.tpl-contabilidad-estudio) .st-row:hover::before{transform:scaleY(1);transform-origin:50% 0}
+:where(.tpl-contabilidad-estudio) .st-row:hover::after{transform:rotate(0)}
+:where(.tpl-contabilidad-estudio) .st-row h3{font-size:clamp(1.5rem,3vw,2.6rem)!important;margin:0;transition:transform .7s var(--st-spring)}
+:where(.tpl-contabilidad-estudio) .st-row h3 a{color:inherit;text-decoration:none}
+:where(.tpl-contabilidad-estudio) .st-row h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+:where(.tpl-contabilidad-estudio) .st-row:hover h3{transform:translateX(16px)}
+:where(.tpl-contabilidad-estudio) .st-row-d{color:var(--st-mut);font-size:1rem;line-height:1.55;max-width:44ch;transition:color .45s}
+:where(.tpl-contabilidad-estudio) .st-row:hover .st-row-d{color:#aebfb6}
+:where(.tpl-contabilidad-estudio) .st-row-media{display:none!important}
+:where(.tpl-contabilidad-estudio) .st-preview{position:fixed;left:0;top:0;width:320px;z-index:85;pointer-events:none}
+:where(.tpl-contabilidad-estudio) .st-preview-in{aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:var(--st-pine);box-shadow:0 30px 60px -25px rgba(0,0,0,.6);transform:scale(.3);opacity:0;transition:transform .55s var(--st-spring),opacity .25s}
+:where(.tpl-contabilidad-estudio) .st-preview.is-on .st-preview-in{transform:scale(1);opacity:1}
+:where(.tpl-contabilidad-estudio) .st-preview video,:where(.tpl-contabilidad-estudio) .st-preview img{width:100%;height:100%;object-fit:cover;display:block}
+
+:where(.tpl-contabilidad-estudio) .st-story-cols{gap:clamp(40px,7vw,120px)!important;margin-block:0!important}
+:where(.tpl-contabilidad-estudio) .st-story-l{position:sticky;top:130px}
+:where(.tpl-contabilidad-estudio) .st-story-l>*+*{margin-top:22px}
+:where(.tpl-contabilidad-estudio) .st-story-l h2{font-size:clamp(2.2rem,4vw,3.9rem)!important}
+:where(.tpl-contabilidad-estudio) .st-prog{height:2px;background:var(--st-line);border-radius:2px;margin-top:36px!important;max-width:340px;overflow:hidden}
+:where(.tpl-contabilidad-estudio) .st-prog i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--st-jade);transition:width .7s var(--st-ease)}
+:where(.tpl-contabilidad-estudio) .st-steps>*+*{margin-top:18px}
+:where(.tpl-contabilidad-estudio) .st-step{padding:clamp(28px,3vw,42px)!important;border-radius:28px;border:1px solid var(--st-line);opacity:.42;transition:opacity .5s,background-color .5s,box-shadow .6s,transform .7s var(--st-spring)}
+:where(.tpl-contabilidad-estudio) .st-step>*{margin:0}
+:where(.tpl-contabilidad-estudio) .st-step.is-on{opacity:1;background:var(--st-paper);border-color:transparent;box-shadow:0 34px 70px -40px rgba(14,26,22,.4);transform:translateX(-10px)}
+:where(.tpl-contabilidad-estudio) .st-step h3{font-size:clamp(1.4rem,2vw,1.75rem)!important;margin-bottom:10px!important}
+:where(.tpl-contabilidad-estudio) .st-step p:last-child{color:var(--st-mut);line-height:1.65}
+
+:where(.tpl-contabilidad-estudio) .st-band{min-height:clamp(540px,74vh,780px)!important;padding:clamp(84px,10vw,150px) var(--st-gut)!important;overflow:hidden;align-items:flex-end!important}
+:where(.tpl-contabilidad-estudio) .st-band .st-band-v{transform:scale(1.15);will-change:transform}
+:where(.tpl-contabilidad-estudio) .st-band .st-band-velo{background:linear-gradient(105deg,rgba(14,26,22,.94) 8%,rgba(18,51,42,.74) 52%,rgba(47,143,111,.3))!important;opacity:1!important}
+:where(.tpl-contabilidad-estudio) .st-band .st-band-in{max-width:var(--st-max)!important;width:100%;margin:0 auto;color:var(--st-cream)}
+:where(.tpl-contabilidad-estudio) .st-band .st-band-in>*{margin:0}
+:where(.tpl-contabilidad-estudio) .st-band h2{font-size:clamp(2.2rem,4.6vw,4.2rem)!important;max-width:16ch}
+:where(.tpl-contabilidad-estudio) .st-band-p{max-width:46ch;margin-top:26px!important;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.6;color:#c6d4cd}
+
+:where(.tpl-contabilidad-estudio) .st-quote-cols{gap:clamp(32px,6vw,96px)!important;align-items:center!important;margin-block:0!important}
+:where(.tpl-contabilidad-estudio) .st-quote-t{font-family:var(--st-serif);font-size:clamp(1.8rem,3.4vw,3.1rem);line-height:1.18;letter-spacing:-.02em;margin:0 0 28px!important}
+:where(.tpl-contabilidad-estudio) .st-quote-a{color:var(--st-mut);font-size:.95rem;margin:0}
+:where(.tpl-contabilidad-estudio) .st-quote-a strong{display:block;color:var(--st-ink);font-size:1.05rem}
+
+:where(.tpl-contabilidad-estudio) .st-cta{padding-top:0!important}
+:where(.tpl-contabilidad-estudio) .st-cta-card{position:relative;overflow:hidden;isolation:isolate;border-radius:clamp(28px,4vw,46px);padding:clamp(52px,7vw,112px) clamp(28px,6vw,92px)!important;background:var(--st-peach)}
+:where(.tpl-contabilidad-estudio) .st-cta-card>*{margin:0}
+:where(.tpl-contabilidad-estudio) .st-cta-card h2{font-size:clamp(2.4rem,5.6vw,5.3rem)!important;max-width:13ch;margin-bottom:22px!important}
+:where(.tpl-contabilidad-estudio) .st-cta-card>p{font-size:clamp(1.05rem,1.3vw,1.2rem);line-height:1.6;color:#3d4c45;max-width:44ch;margin-bottom:36px!important}
+:where(.tpl-contabilidad-estudio) .st-cta-card .st-btn{background:var(--st-ink);color:var(--st-cream);--bub:var(--st-jade);--bub-t:#fff}
+
+:where(.tpl-contabilidad-estudio) .st-cite-media{position:relative;margin:0 auto;max-width:440px}
+:where(.tpl-contabilidad-estudio) .st-cite-media::before{content:"";position:absolute;inset:-14px -14px -14px;border:1px solid var(--st-line);border-radius:999px 999px 38px 38px;pointer-events:none}
+:where(.tpl-contabilidad-estudio) .st-cite-frame{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--st-sand);clip-path:inset(calc((1 - var(--pf,1)) * 12%) calc((1 - var(--pf,1)) * 9%) round 999px 999px 28px 28px)}
+:where(.tpl-contabilidad-estudio) .st-cite-frame video{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(calc(1 - var(--p,1))) contrast(1.04);transform:scale(calc(1.24 - var(--pf,1) * .24))}
+:where(.tpl-contabilidad-estudio) .st-read .st-w{transition:opacity .3s linear}
+html.st-js :where(.tpl-contabilidad-estudio) .st-read .st-w{opacity:.16}
+html.st-js :where(.tpl-contabilidad-estudio) .st-quote-a{opacity:0;transform:translateY(18px);transition:opacity .7s var(--st-ease),transform .9s var(--st-spring)}
+html.st-js :where(.tpl-contabilidad-estudio) .st-quote-a.is-lit{opacity:1;transform:none}
+
+:where(.tpl-contabilidad-estudio) .st-cta-card>*:not(.st-cta-media){position:relative;z-index:1}
+:where(.tpl-contabilidad-estudio) .st-cta-media{position:absolute;z-index:0;right:clamp(28px,6vw,92px);bottom:0;width:clamp(220px,24vw,340px);translate:0 calc((1 - var(--p,1)) * 26%)}
+:where(.tpl-contabilidad-estudio) .st-cta-media::before{content:"";position:absolute;inset:-12px -12px 0;border:1px solid rgba(14,26,22,.22);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+:where(.tpl-contabilidad-estudio) .st-cta-frame{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:#F2BE9C;isolation:isolate}
+:where(.tpl-contabilidad-estudio) .st-cta-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;clip-path:inset(100% 0 0 0);transform:scale(1.14)}
+:where(.tpl-contabilidad-estudio) .st-cta-frame video.is-prev{opacity:1;clip-path:inset(0);transform:scale(1);z-index:1}
+:where(.tpl-contabilidad-estudio) .st-cta-frame video.is-on{opacity:1;clip-path:inset(0);transform:scale(1);z-index:2;transition:clip-path .85s var(--st-ease),transform 2.8s var(--st-ease)}
+:where(.tpl-contabilidad-estudio) .st-w.st-w-rot{display:block;padding-right:.12em}
+:where(.tpl-contabilidad-estudio) .st-rot{display:block;position:relative;font-family:var(--st-serif);font-style:italic;font-weight:400;letter-spacing:-.025em;white-space:nowrap}
+:where(.tpl-contabilidad-estudio) .st-rot-w{display:block}
+:where(.tpl-contabilidad-estudio) .st-rot-w i{display:inline-block;font-style:inherit;transition:transform .75s var(--st-spring),opacity .4s var(--st-ease);transition-delay:calc(var(--k) * 26ms)}
+:where(.tpl-contabilidad-estudio) .st-rot-w.is-out{position:absolute;left:0;top:0}
+:where(.tpl-contabilidad-estudio) .st-rot-w.is-out i{transform:translateY(-1em) rotate(-6deg);opacity:0}
+:where(.tpl-contabilidad-estudio) .st-rot-w.is-new i{transform:translateY(1em) rotate(6deg);opacity:0;transition:none}
+@media (min-width:901px){:where(.tpl-contabilidad-estudio) .st-cta-card:has(.st-cta-media){padding-right:calc(clamp(220px,24vw,340px) + clamp(64px,10vw,160px))!important}}
+@media (max-width:900px){
+  :where(.tpl-contabilidad-estudio) .st-cta-card:has(.st-cta-media){padding-bottom:calc(min(210px,58vw) * 1.25 + 52px)!important}
+  :where(.tpl-contabilidad-estudio) .st-cta-card .st-cta-media{left:0;right:0;margin:0 auto;width:min(210px,58vw)}
+  :where(.tpl-contabilidad-estudio) .st-cite-media{max-width:300px;margin-bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  :where(.tpl-contabilidad-estudio) .st-cite-frame{clip-path:none}:where(.tpl-contabilidad-estudio) .st-cite-frame video{filter:none;transform:none}
+  html.st-js :where(.tpl-contabilidad-estudio) .st-read .st-w,html.st-js :where(.tpl-contabilidad-estudio) .st-quote-a{opacity:1;transform:none}
+  :where(.tpl-contabilidad-estudio) .st-cta-media{translate:none}:where(.tpl-contabilidad-estudio) .st-rot-w i{transition:none}
+}
+
+@media (max-width:1180px){:where(.tpl-contabilidad-estudio) .st-side,:where(.tpl-contabilidad-estudio) .st-links{display:none}}
+@media (max-width:900px){:where(.tpl-contabilidad-estudio) .st-seal{display:none}}
+@media (max-width:700px){
+  :where(.tpl-contabilidad-estudio) .st-hero{padding-top:100px}
+  :where(.tpl-contabilidad-estudio) .st-stage{min-height:300px;margin-top:8px}
+  :where(.tpl-contabilidad-estudio) .st-hero .st-reel{width:196px}
+  :where(.tpl-contabilidad-estudio) .st-hero .st-reel::before{inset:-10px -10px 0}
+  :where(.tpl-contabilidad-estudio) .st-oc{width:150px;grid-template-columns:28px minmax(0,1fr);gap:1px 9px;padding:8px 10px 8px 8px;border-radius:14px}
+  :where(.tpl-contabilidad-estudio) .st-oc-ic{width:28px;height:28px;border-radius:9px}
+  :where(.tpl-contabilidad-estudio) .st-oc-ic svg{width:15px;height:15px}
+  :where(.tpl-contabilidad-estudio) .st-oc b{font-size:.76rem}
+  :where(.tpl-contabilidad-estudio) .st-oc small{font-size:.64rem}
+}
+@media (max-width:900px){
+  :where(.tpl-contabilidad-estudio) .st-head{grid-template-columns:1fr}
+  :where(.tpl-contabilidad-estudio) .st-story-l{position:static}
+  :where(.tpl-contabilidad-estudio) .st-step{opacity:1;transform:none!important}
+}
+@media (max-width:780px){
+  :where(.tpl-contabilidad-estudio) .st-row{grid-template-columns:minmax(0,1fr) 26px;gap:8px 14px}
+  :where(.tpl-contabilidad-estudio) .st-row-d{grid-column:1/3;grid-row:2}
+  :where(.tpl-contabilidad-estudio) .st-row::after{grid-column:2;grid-row:1}
+}
+
+:where(.tpl-contabilidad-estudio) .st-alt{--st-bg:var(--st-sand)}
+:where(.tpl-contabilidad-estudio) .st-dark .st-lead{color:#b9c9c1}
+:where(.tpl-contabilidad-estudio) .st-ph>*,:where(.tpl-contabilidad-estudio) .st-ph-in>*,:where(.tpl-contabilidad-estudio) .st-ph-t>*,:where(.tpl-contabilidad-estudio) .st-ph-acc>*,:where(.tpl-contabilidad-estudio) .st-split-l>*,:where(.tpl-contabilidad-estudio) .st-list>*,:where(.tpl-contabilidad-estudio) .st-li>*,:where(.tpl-contabilidad-estudio) .st-receipt>*,:where(.tpl-contabilidad-estudio) .st-trio>*,:where(.tpl-contabilidad-estudio) .st-tri>*,:where(.tpl-contabilidad-estudio) .st-faq>*,:where(.tpl-contabilidad-estudio) .st-plans>*,:where(.tpl-contabilidad-estudio) .st-plan>*,:where(.tpl-contabilidad-estudio) .st-cases>*,:where(.tpl-contabilidad-estudio) .st-case>*,:where(.tpl-contabilidad-estudio) .st-people>*,:where(.tpl-contabilidad-estudio) .st-person>*,:where(.tpl-contabilidad-estudio) .st-formcard>*,:where(.tpl-contabilidad-estudio) .st-prose>*,:where(.tpl-contabilidad-estudio) .st-contact-l>*{margin-block:0}
+
+:where(.tpl-contabilidad-estudio) .st-ph{padding:clamp(128px,12vw,176px) var(--st-gut) clamp(72px,9vw,132px)!important;background:var(--st-cream);overflow:hidden}
+:where(.tpl-contabilidad-estudio) .st-ph-in{max-width:var(--st-max);margin:0 auto!important;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(40px,6vw,110px);align-items:end}
+:where(.tpl-contabilidad-estudio) .st-ph-solo .st-ph-in{grid-template-columns:minmax(0,1fr)}
+:where(.tpl-contabilidad-estudio) .st-main .st-ph h1{font-family:var(--st-serif);font-weight:400;font-size:clamp(2.7rem,6.2vw,6.2rem);line-height:.98;letter-spacing:-.035em;margin:0 0 .42em!important;max-width:12.5ch}
+:where(.tpl-contabilidad-estudio) .st-ph-solo h1{max-width:15ch!important}
+:where(.tpl-contabilidad-estudio) .st-ph h1 em{font-style:italic;letter-spacing:-.025em}
+:where(.tpl-contabilidad-estudio) .st-ph .st-lead{max-width:50ch}
+:where(.tpl-contabilidad-estudio) .st-ph-acc{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:36px!important}
+:where(.tpl-contabilidad-estudio) .st-ph-acc .st-botones{margin:0}
+:where(.tpl-contabilidad-estudio) .st-ph-media{position:relative;justify-self:end;width:min(100%,380px);margin-bottom:6px!important}
+:where(.tpl-contabilidad-estudio) .st-ph-media::before{content:"";position:absolute;inset:-14px;border:1px solid var(--st-line);border-radius:999px 999px 40px 40px;pointer-events:none}
+:where(.tpl-contabilidad-estudio) .st-ph-media .st-video{position:relative;margin:0;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--st-sand);transform:translateZ(0)}
+:where(.tpl-contabilidad-estudio) .st-ph-media video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.04 + var(--p,0) * .16)) translateY(calc(var(--p,0) * -5%));will-change:transform}
+@media (max-width:900px){
+  :where(.tpl-contabilidad-estudio) .st-ph-in{grid-template-columns:minmax(0,1fr)}
+  :where(.tpl-contabilidad-estudio) .st-ph-media{justify-self:start;width:min(62vw,260px);order:-1;margin:0 0 8px 14px!important}
+}
+
+:where(.tpl-contabilidad-estudio) .st-split{gap:clamp(40px,7vw,120px)!important;margin-block:0!important}
+:where(.tpl-contabilidad-estudio) .st-split-l{position:sticky;top:130px}
+:where(.tpl-contabilidad-estudio) .st-split-l>*+*{margin-top:22px!important}
+:where(.tpl-contabilidad-estudio) .st-split-l h2{font-size:clamp(2.2rem,4vw,3.9rem)!important}
+@media (max-width:900px){:where(.tpl-contabilidad-estudio) .st-split-l{position:static}}
+
+:where(.tpl-contabilidad-estudio) .st-list{border-top:1px solid var(--st-line)}
+:where(.tpl-contabilidad-estudio) .st-li{position:relative;display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px clamp(24px,4vw,64px);padding:clamp(22px,2.6vw,34px) 0!important;border-bottom:1px solid var(--st-line)}
+:where(.tpl-contabilidad-estudio) .st-li h3{font-size:clamp(1.2rem,1.9vw,1.6rem)!important;letter-spacing:-.03em;line-height:1.15;transition:transform .7s var(--st-spring)}
+:where(.tpl-contabilidad-estudio) .st-li p{color:var(--st-mut);line-height:1.62}
+:where(.tpl-contabilidad-estudio) .st-li p a{font-weight:700}
+:where(.tpl-contabilidad-estudio) :is(.st-li,.st-case)::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--st-ink);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--st-ease)}
+:where(.tpl-contabilidad-estudio) :is(.st-li,.st-case):hover::before{transform:scaleX(1)}
+:where(.tpl-contabilidad-estudio) .st-li:hover h3{transform:translateX(10px)}
+:where(.tpl-contabilidad-estudio) .st-list-stack .st-li{grid-template-columns:minmax(0,1fr)}
+:where(.tpl-contabilidad-estudio) .st-list-2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,88px);border-top:0}
+:where(.tpl-contabilidad-estudio) .st-list-2 .st-li{grid-template-columns:minmax(0,1fr);border-top:1px solid var(--st-line);border-bottom:0;padding-bottom:clamp(28px,3vw,40px)!important}
+@media (max-width:780px){:where(.tpl-contabilidad-estudio) .st-li{grid-template-columns:minmax(0,1fr)}:where(.tpl-contabilidad-estudio) .st-list-2{grid-template-columns:minmax(0,1fr)}}
+
+:where(.tpl-contabilidad-estudio) .st-receipt{position:relative;margin-top:40px!important;padding:clamp(24px,2.8vw,34px)!important;background:var(--st-paper);border-radius:22px;box-shadow:0 30px 60px -40px rgba(14,26,22,.45),inset 0 0 0 1px rgba(14,26,22,.06)}
+:where(.tpl-contabilidad-estudio) .st-receipt h3{font-size:1.1rem!important;letter-spacing:-.02em;padding-bottom:16px!important;border-bottom:1px dashed rgba(14,26,22,.24)}
+:where(.tpl-contabilidad-estudio) .st-ticks{list-style:none;padding:0!important;margin:0!important}
+:where(.tpl-contabilidad-estudio) .st-ticks li{position:relative;padding:13px 0 13px 36px;border-bottom:1px dashed rgba(14,26,22,.14);font-weight:600;line-height:1.4}
+:where(.tpl-contabilidad-estudio) .st-ticks li:last-child{border-bottom:0;padding-bottom:0}
+:where(.tpl-contabilidad-estudio) .st-ticks li:last-child::before{margin-top:-4.5px}
+:where(.tpl-contabilidad-estudio) .st-ticks li::before{content:"";position:absolute;left:0;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--st-jade) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center/12px no-repeat;transition:transform .6s var(--st-spring);transition-delay:.25s}
+:where(.tpl-contabilidad-estudio) .st-ticks li:nth-child(2)::before{transition-delay:.37s}:where(.tpl-contabilidad-estudio) .st-ticks li:nth-child(3)::before{transition-delay:.49s}:where(.tpl-contabilidad-estudio) .st-ticks li:nth-child(4)::before{transition-delay:.61s}:where(.tpl-contabilidad-estudio) .st-ticks li:nth-child(n+5)::before{transition-delay:.73s}
+html.st-js :where(.tpl-contabilidad-estudio) .st-receipt:not(.is-in) .st-ticks li::before{transform:scale(0)}
+:where(.tpl-contabilidad-estudio) .st-receipt+p{margin-top:22px!important}
+
+:where(.tpl-contabilidad-estudio) .st-trio{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(28px,4vw,64px)}
+:where(.tpl-contabilidad-estudio) .st-tri{padding-top:24px!important;border-top:1px solid currentColor}
+:where(.tpl-contabilidad-estudio) .st-tri h3{font-size:clamp(1.4rem,2.2vw,1.9rem)!important;margin-bottom:14px!important}
+:where(.tpl-contabilidad-estudio) .st-tri p{color:var(--st-mut);line-height:1.65}
+:where(.tpl-contabilidad-estudio) .st-dark .st-tri p{color:#b9c9c1}
+
+:where(.tpl-contabilidad-estudio) .st-say{font-family:var(--st-serif);font-size:clamp(2rem,4.6vw,4.4rem);line-height:1.12;letter-spacing:-.025em;margin:0;text-wrap:balance}
+:where(.tpl-contabilidad-estudio) .st-sec>.st-say{box-sizing:border-box;max-width:var(--st-max)!important;padding-right:clamp(0px,16vw,280px)}
+
+:where(.tpl-contabilidad-estudio) .st-tl{list-style:none;position:relative;padding:0 0 0 38px!important;margin:0!important}
+:where(.tpl-contabilidad-estudio) .st-tl::before,:where(.tpl-contabilidad-estudio) .st-tl::after{content:"";position:absolute;left:5px;top:10px;width:1px;background:var(--st-line)}
+:where(.tpl-contabilidad-estudio) .st-tl::before{bottom:10px}
+:where(.tpl-contabilidad-estudio) .st-tl::after{height:calc((100% - 20px) * var(--p,1));background:var(--st-jade)}
+:where(.tpl-contabilidad-estudio) .st-tl li{position:relative;padding:0 0 clamp(28px,3vw,40px);color:var(--st-mut);line-height:1.6}
+:where(.tpl-contabilidad-estudio) .st-tl li:last-child{padding-bottom:0}
+:where(.tpl-contabilidad-estudio) .st-tl li::before{content:"";position:absolute;left:-38px;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--st-bg,var(--st-cream));box-shadow:inset 0 0 0 1.5px rgba(14,26,22,.3);transition:background-color .4s,box-shadow .4s,transform .6s var(--st-spring)}
+:where(.tpl-contabilidad-estudio) .st-tl li.is-on::before{background:var(--st-jade);box-shadow:inset 0 0 0 1.5px var(--st-jade);transform:scale(1.25)}
+:where(.tpl-contabilidad-estudio) .st-tl li strong{display:block;font-family:var(--st-serif);font-weight:400;font-size:clamp(2rem,3vw,2.8rem);line-height:1;letter-spacing:-.02em;color:var(--st-ink);margin-bottom:8px}
+html.st-js :where(.tpl-contabilidad-estudio) .st-tl{--p:0}
+html.st-js :where(.tpl-contabilidad-estudio) .st-tl li:not(.is-on){opacity:.45}
+:where(.tpl-contabilidad-estudio) .st-tl li{transition:opacity .5s}
+
+:where(.tpl-contabilidad-estudio) .st-faq{border-top:1px solid var(--st-line);interpolate-size:allow-keywords}
+:where(.tpl-contabilidad-estudio) .st-faq .st-duda{border-bottom:1px solid var(--st-line);padding:0;margin:0}
+:where(.tpl-contabilidad-estudio) .st-faq summary{list-style:none;cursor:pointer;position:relative;padding:clamp(22px,2.4vw,30px) 64px clamp(22px,2.4vw,30px) 0;font-weight:800;font-size:clamp(1.08rem,1.55vw,1.35rem);letter-spacing:-.025em;line-height:1.28;transition:color .3s}
+:where(.tpl-contabilidad-estudio) .st-faq summary::-webkit-details-marker{display:none}
+:where(.tpl-contabilidad-estudio) .st-faq summary::before,:where(.tpl-contabilidad-estudio) .st-faq summary::after{content:"";position:absolute;right:14px;top:50%;width:18px;height:1.5px;background:currentColor;transition:transform .5s var(--st-spring)}
+:where(.tpl-contabilidad-estudio) .st-faq summary::after{transform:rotate(90deg)}
+:where(.tpl-contabilidad-estudio) .st-faq details[open] summary::after{transform:rotate(0)}
+:where(.tpl-contabilidad-estudio) .st-faq summary:hover{color:var(--st-jade)}
+:where(.tpl-contabilidad-estudio) .st-faq summary:focus-visible{outline:2px solid var(--st-jade);outline-offset:4px;border-radius:4px}
+:where(.tpl-contabilidad-estudio) .st-faq details>:not(summary){margin:0!important;padding:0 64px 28px 0;color:var(--st-mut);line-height:1.68;max-width:68ch}
+:where(.tpl-contabilidad-estudio) .st-faq details::details-content{block-size:0;overflow:hidden;transition:block-size .55s var(--st-ease),content-visibility .55s allow-discrete}
+:where(.tpl-contabilidad-estudio) .st-faq details[open]::details-content{block-size:auto}
+
+:where(.tpl-contabilidad-estudio) .st-plans{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--st-ink)}
+:where(.tpl-contabilidad-estudio) .st-plan{position:relative;isolation:isolate;padding:clamp(28px,3vw,44px) clamp(22px,2.6vw,38px) clamp(34px,3.6vw,52px)!important;border-right:1px solid var(--st-line);transition:color .45s var(--st-ease)}
+:where(.tpl-contabilidad-estudio) .st-plan:last-child{border-right:0}
+:where(.tpl-contabilidad-estudio) .st-plan::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--st-forest);border-radius:0 0 28px 28px;transform:scaleY(0);transform-origin:50% 100%;transition:transform .7s var(--st-ease)}
+:where(.tpl-contabilidad-estudio) .st-plan:hover{color:var(--st-cream)}
+:where(.tpl-contabilidad-estudio) .st-plan:hover::before{transform:scaleY(1);transform-origin:50% 0}
+:where(.tpl-contabilidad-estudio) .st-plan h3{font-size:clamp(1.6rem,2.6vw,2.3rem)!important;margin-bottom:14px!important}
+:where(.tpl-contabilidad-estudio) .st-plan p{color:var(--st-mut);line-height:1.62;transition:color .45s}
+:where(.tpl-contabilidad-estudio) .st-plan:hover p{color:#b9c9c1}
+:where(.tpl-contabilidad-estudio) .st-plan ul{list-style:none;padding:0!important;margin:28px 0 0!important}
+:where(.tpl-contabilidad-estudio) .st-plan li{padding:11px 0;border-top:1px solid var(--st-line);font-weight:600;transition:border-color .45s}
+:where(.tpl-contabilidad-estudio) .st-plan:hover li{border-color:rgba(246,242,234,.16)}
+@media (max-width:900px){:where(.tpl-contabilidad-estudio) .st-plans{grid-template-columns:minmax(0,1fr)}:where(.tpl-contabilidad-estudio) .st-plan{border-right:0;border-bottom:1px solid var(--st-line)}}
+
+:where(.tpl-contabilidad-estudio) .st-cases{border-top:1px solid var(--st-line)}
+:where(.tpl-contabilidad-estudio) .st-case{position:relative;display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.75fr);gap:14px clamp(24px,4vw,64px);align-items:start;padding:clamp(28px,3.2vw,46px) 0!important;border-bottom:1px solid var(--st-line)}
+:where(.tpl-contabilidad-estudio) .st-case h3{font-size:clamp(1.4rem,2.4vw,2.1rem)!important}
+:where(.tpl-contabilidad-estudio) .st-case p{color:var(--st-mut);line-height:1.62}
+:where(.tpl-contabilidad-estudio) .st-case .st-case-r{color:var(--st-ink);text-align:right;font-weight:600}
+:where(.tpl-contabilidad-estudio) .st-case-r strong{display:block;font-family:var(--st-serif);font-weight:400;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1;letter-spacing:-.02em;margin-bottom:6px;font-variant-numeric:tabular-nums}
+@media (max-width:900px){:where(.tpl-contabilidad-estudio) .st-case{grid-template-columns:minmax(0,1fr)}:where(.tpl-contabilidad-estudio) .st-case .st-case-r{text-align:left}}
+
+:where(.tpl-contabilidad-estudio) .st-people{border-top:1px solid var(--st-line)}
+:where(.tpl-contabilidad-estudio) .st-person{position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1.15fr);gap:8px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(24px,2.8vw,34px) clamp(10px,1.4vw,20px)!important;border-bottom:1px solid var(--st-line);transition:color .45s var(--st-ease)}
+:where(.tpl-contabilidad-estudio) .st-person::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--st-ink);transform:scaleY(0);transform-origin:50% 100%;transition:transform .6s var(--st-ease)}
+:where(.tpl-contabilidad-estudio) .st-person:hover{color:var(--st-cream)}
+:where(.tpl-contabilidad-estudio) .st-person:hover::before{transform:scaleY(1);transform-origin:50% 0}
+:where(.tpl-contabilidad-estudio) .st-person h3{font-size:clamp(1.5rem,3vw,2.6rem)!important;transition:transform .7s var(--st-spring)}
+:where(.tpl-contabilidad-estudio) .st-person:hover h3{transform:translateX(14px)}
+:where(.tpl-contabilidad-estudio) .st-person .st-person-r{font-weight:700}
+:where(.tpl-contabilidad-estudio) .st-person p:last-child{color:var(--st-mut);line-height:1.6;transition:color .45s}
+:where(.tpl-contabilidad-estudio) .st-person:hover p:last-child{color:#aebfb6}
+@media (max-width:900px){:where(.tpl-contabilidad-estudio) .st-person{grid-template-columns:minmax(0,1fr)}}
+
+:where(.tpl-contabilidad-estudio) .st-contact{gap:clamp(40px,6vw,96px)!important;margin-block:0!important}
+:where(.tpl-contabilidad-estudio) .st-formcard{padding:clamp(28px,4vw,54px)!important;background:var(--st-paper);border-radius:30px;box-shadow:0 40px 80px -50px rgba(14,26,22,.45),inset 0 0 0 1px rgba(14,26,22,.06)}
+:where(.tpl-contabilidad-estudio) .st-formcard h3{font-size:clamp(1.6rem,2.6vw,2.3rem)!important;margin-bottom:10px!important}
+:where(.tpl-contabilidad-estudio) .st-formcard>p{color:var(--st-mut);margin-bottom:28px!important}
+:where(.tpl-contabilidad-estudio) .st-form{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+:where(.tpl-contabilidad-estudio) .st-form>p,:where(.tpl-contabilidad-estudio) .st-form>div>p{display:contents}
+:where(.tpl-contabilidad-estudio) .st-form br{display:none}
+:where(.tpl-contabilidad-estudio) .st-form label{display:grid;gap:6px;font-size:.84rem;font-weight:700;color:var(--st-ink)}
+:where(.tpl-contabilidad-estudio) .st-form .full{grid-column:1/-1}
+:where(.tpl-contabilidad-estudio) .st-form .st-campo{display:block}
+:where(.tpl-contabilidad-estudio) .st-form :is(input[type=text],input[type=email],input[type=tel],select,textarea){font:inherit;font-weight:500;font-size:1.02rem;width:100%;box-sizing:border-box;padding:10px 0 12px;border:0;border-radius:0;color:var(--st-ink);background:linear-gradient(var(--st-jade),var(--st-jade)) 0 100%/0 2px no-repeat,linear-gradient(rgba(14,26,22,.22),rgba(14,26,22,.22)) 0 100%/100% 1px no-repeat;transition:background-size .6s var(--st-ease)}
+:where(.tpl-contabilidad-estudio) .st-form :is(input,select,textarea):focus{outline:0;background-size:100% 2px,100% 1px}
+:where(.tpl-contabilidad-estudio) .st-form textarea{resize:vertical;min-height:120px}
+:where(.tpl-contabilidad-estudio) .st-form ::placeholder{color:#8a978f}
+:where(.tpl-contabilidad-estudio) .st-consent label{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:.88rem;line-height:1.5;color:var(--st-mut);cursor:pointer}
+:where(.tpl-contabilidad-estudio) .st-consent input[type=checkbox]{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--st-jade);cursor:pointer}
+:where(.tpl-contabilidad-estudio) .st-form .st-enviar,:where(.tpl-contabilidad-estudio) .st-form button{font:inherit;font-weight:700;font-size:1rem;border:0;cursor:pointer;padding:1.05em 1.9em;border-radius:999px;background:var(--st-apricot);color:var(--st-ink);transition:background-color .35s,color .35s,transform .6s var(--st-spring),opacity .3s}
+:where(.tpl-contabilidad-estudio) .st-form .st-enviar:hover,:where(.tpl-contabilidad-estudio) .st-form button:hover{background:var(--st-ink);color:var(--st-cream);transform:translateY(-2px)}
+:where(.tpl-contabilidad-estudio) .st-form .st-enviar:focus-visible{outline:2px solid var(--st-jade);outline-offset:3px}
+:where(.tpl-contabilidad-estudio) form.is-enviando .st-form .st-enviar{opacity:.55;pointer-events:none}
+:where(.tpl-contabilidad-estudio) .st-form .st-mal{background-image:linear-gradient(#b42318,#b42318),linear-gradient(#b42318,#b42318)!important}
+:where(.tpl-contabilidad-estudio) .st-form .st-mal-t{display:block;font-size:.8rem;font-weight:600;color:#b42318;margin-top:6px}
+:where(.tpl-contabilidad-estudio) .st-formcard form .st-respuesta{margin:24px 0 0;padding:14px 18px;border-radius:14px;border:1.5px solid var(--st-line);background:var(--st-cream);font-size:.9rem;font-weight:600;color:var(--st-ink)}
+:where(.tpl-contabilidad-estudio) .st-formcard form.is-ok .st-respuesta{border-color:var(--st-jade)}
+:where(.tpl-contabilidad-estudio) .st-formcard form.is-mal .st-respuesta{border-color:#b42318;color:#b42318;background:#fff5f4}
+@media (max-width:640px){:where(.tpl-contabilidad-estudio) .st-form{grid-template-columns:1fr}}
+
+:where(.tpl-contabilidad-estudio) .st-prose{max-width:72ch!important}
+:where(.tpl-contabilidad-estudio) .st-sec>.st-prose{margin-left:max(0px,calc((100% - var(--st-max)) / 2))!important}
+:where(.tpl-contabilidad-estudio) .st-prose h2{font-size:clamp(1.4rem,2.2vw,1.9rem)!important;margin:2.2em 0 .6em!important}
+:where(.tpl-contabilidad-estudio) .st-prose h2:first-child{margin-top:0!important}
+:where(.tpl-contabilidad-estudio) .st-prose p{color:#33423b;line-height:1.78;margin:0 0 1em!important}
+
+:where(.tpl-contabilidad-estudio) .st-cta-in{padding-top:clamp(56px,7vw,110px)!important}
+:where(.tpl-contabilidad-estudio) .st-cta-card h2+p{margin-top:0}
+
+@media (prefers-reduced-motion:reduce){
+  :where(.tpl-contabilidad-estudio) .st-ph-media video{transform:none}
+  :where(.tpl-contabilidad-estudio) .st-ticks li::before,:where(.tpl-contabilidad-estudio) .st-tl li::before{transition:none}
+  html.st-js :where(.tpl-contabilidad-estudio) .st-receipt:not(.is-in) .st-ticks li::before{transform:none}
+  html.st-js :where(.tpl-contabilidad-estudio) .st-tl li:not(.is-on){opacity:1}
+  :where(.tpl-contabilidad-estudio) .st-faq details::details-content{transition:none}
+}

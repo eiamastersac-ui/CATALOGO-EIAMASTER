@@ -1,0 +1,21 @@
+---
+ 
+import datos from '../datos/panel.json';
+
+const json = JSON.stringify(datos).replace(/</g, '\\u003c');
+---
+
+<div class="pc" data-pc>
+  <script is:inline type="application/json" class="pc-datos" set:html={json} />
+  <div class="pc-bg" aria-hidden="true"><i></i><i></i></div>
+  <div class="pc-shell">
+    <header class="pc-top"></header>
+    <div class="pc-ctx"></div>
+    <div class="pc-body" aria-live="polite"></div>
+  </div>
+  <div class="pc-toast" role="status"></div>
+</div>
+
+<script>
+  import '../scripts/panel.js';
+</script>

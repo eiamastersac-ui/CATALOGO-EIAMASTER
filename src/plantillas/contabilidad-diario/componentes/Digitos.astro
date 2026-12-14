@@ -1,0 +1,6 @@
+---
+ 
+interface Props { pregunta: string }
+const { pregunta } = Astro.props;
+---
+<div class="digitos" role="group" aria-label="Último dígito del RUC"><span>{pregunta}</span><div>{Array.from({ length: 10 }, (_, i) => <button type="button" data-digito={i} aria-pressed="false">{i}</button>)}</div></div>

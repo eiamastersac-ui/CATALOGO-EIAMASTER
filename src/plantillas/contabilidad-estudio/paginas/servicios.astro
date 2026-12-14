@@ -1,0 +1,65 @@
+---
+import Marco from '../componentes/Marco.astro';
+import CabeceraPagina from '../componentes/CabeceraPagina.astro';
+import FilasServicios from '../componentes/FilasServicios.astro';
+import LlamadaFinal from '../componentes/LlamadaFinal.astro';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Servicios | Contabilidad';
+export const descripcion = 'Seis servicios contables con un solo equipo y un solo panel: contabilidad, impuestos, planillas, facturación, estados financieros y constitución.';
+---
+
+<Marco>
+  <CabeceraPagina
+    titular="Contabilidad a la medida de <em>tu empresa</em>"
+    frase="Desde el registro mensual de tus compras y ventas hasta la constitución de una nueva empresa: elige un servicio o combínalos con un solo equipo y un solo panel."
+    clip="reel-contabilidad"
+    boton={{ t: 'Solicitar propuesta', href: ruta('contacto') }}
+  />
+
+  <section class="st-sec">
+    <div class="st-head">
+      <h2 class="fx-words">Seis servicios, un mismo método</h2>
+      <p class="st-lead fx fx-blur fx-up fx-d2">Entender tu negocio, registrar todos tus comprobantes y explicarte los números sin jerga.</p>
+    </div>
+    <FilasServicios />
+  </section>
+
+  <section class="st-sec st-alt">
+    <div class="st-head">
+      <h2 class="fx-words">Elige cómo quieres trabajar con nosotros</h2>
+      <p class="st-lead fx fx-blur fx-up fx-d2">Siempre con una propuesta cerrada en soles antes de empezar.</p>
+    </div>
+    <div class="st-plans fx-stagger fx-up">
+      <div class="st-plan">
+        <h3>Encargo único</h3>
+        <p>Un trabajo concreto con alcance, plazo y honorarios cerrados: tu renta anual, una constitución o ponerte al día con SUNAT.</p>
+        <ul>
+          <li>Propuesta en 48 h</li>
+          <li>Plazo fijo</li>
+          <li>Entrega firmada</li>
+        </ul>
+      </div>
+      <div class="st-plan">
+        <h3>Iguala mensual</h3>
+        <p>Contabilidad, impuestos y planilla por una tarifa fija al mes, con acceso permanente a tu panel.</p>
+        <ul>
+          <li>Contador responsable</li>
+          <li>Declaraciones a tiempo</li>
+          <li>Automatizaciones incluidas</li>
+        </ul>
+      </div>
+      <div class="st-plan">
+        <h3>Apoyo a tu contador</h3>
+        <p>Si ya tienes un contador interno, lo apoyamos en el cierre, la renta anual o la planilla durante el tiempo que necesites.</p>
+        <ul>
+          <li>Revisión por un CPC</li>
+          <li>Horas flexibles</li>
+          <li>Capacitación a tu equipo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <LlamadaFinal clips={[{ clip: 'reel-contabilidad' }]} />
+</Marco>

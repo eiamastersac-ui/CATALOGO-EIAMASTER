@@ -1,0 +1,9 @@
+---
+ 
+interface Props {
+  texto: string;
+}
+const palabras = Astro.props.texto.split(' ');
+---
+
+<h1 class="sube">{palabras.map((p, i) => <><span class="pal"><span style={`--n:${i}`}>{p}</span></span>{' '}</>)}</h1>

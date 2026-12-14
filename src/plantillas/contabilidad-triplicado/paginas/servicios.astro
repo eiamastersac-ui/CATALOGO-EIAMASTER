@@ -1,0 +1,45 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Tapa from '../componentes/Tapa.astro';
+import Cierre from '../componentes/Cierre.astro';
+import Medio from '../componentes/Medio.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Servicios | Triplicado';
+export const descripcion = 'Contabilidad mensual, tributos, planillas, facturación, estados financieros y constitución de empresas.';
+
+const prueba: Record<string, string> = {
+  'contabilidad-mensual': 'Conciliar cuatro movimientos',
+  'asesoria-tributaria': 'Ver mi fecha de vencimiento',
+  planillas: 'Calcular el costo de un sueldo',
+  'facturacion-electronica': 'Encontrar los errores',
+  'estados-financieros': 'Mover el resultado',
+  'constitucion-de-empresas': 'Elegir el tipo de empresa',
+};
+---
+
+<Marco pagina="servicios">
+  <Tapa
+    lomo="Servicios"
+    titular="Abre la carpeta que necesitas"
+    frase="Son seis servicios. Puedes contratar uno o varios, y en cada página hay algo que puedes probar antes de hablar con nosotros."
+    clip="srv-contabilidad"
+  />
+  <section class="cajon">
+    {
+      servicios.map((s, i) => (
+        <details class="carpeta" name="carpeta" open={i === 0} style={`--i:${i}`}>
+          <summary><span>{s.nombre}</span></summary>
+          <div class="carpeta-in">
+            <div class="carpeta-m"><Medio clip={s.clips[1]} decorativo /></div>
+            <p class="frase">{s.resumen}</p>
+            <ul>{s.entregables.map((e) => <li>{e}</li>)}</ul>
+            <a class="bt" href={ruta(s.id)}>{prueba[s.id]}</a>
+          </div>
+        </details>
+      ))
+    }
+  </section>
+  <Cierre titular="¿No sabes en cuál estás?" frase="Cuéntanos qué te pidieron o qué te preocupa. Te decimos qué carpeta abrir y si de verdad te hace falta." />
+</Marco>

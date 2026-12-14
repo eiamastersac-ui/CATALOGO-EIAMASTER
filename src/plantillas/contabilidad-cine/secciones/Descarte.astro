@@ -1,0 +1,28 @@
+---
+ 
+import { planos } from '../datos/montaje.js';
+import { media, ruta } from '../datos/sitio.js';
+const revuelto = [3, 0, 5, 1, 6, 2, 4];
+---
+
+<section class="descarte" data-descarte>
+  <div class="desc-t"><h2>El mes llega desordenado. Ponlo en orden</h2><p>Arrastra los siete pasos del cierre hasta que funcionen y mira en qué fecha cae cada uno.</p><a class="boton" href={ruta('mesa-de-montaje')}>Ordenar el cierre</a></div>
+  <ol aria-hidden="true">{revuelto.map((i, k) => <li data-o={i} style={`--y:${[34, -22, 48, -8, 30, -30, 16][k]}px`}><img src={media(`${planos[i].clip}.jpg`)} alt="" loading="lazy" width="240" height="135" /><span>{planos[i].t}</span></li>)}</ol>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { Flip } from 'gsap/Flip';
+  import { $, $$, reduce } from '../scripts/util.js';
+  gsap.registerPlugin(Flip);
+  const raiz = $('[data-descarte]'), lista = $('ol', raiz);
+  const ordenar = () => {
+    const li = $$('li', lista), e = reduce ? null : Flip.getState(li);
+    li.sort((a, b) => a.dataset.o - b.dataset.o).forEach((x) => lista.append(x));
+    raiz.classList.add('montado');
+    gsap.set(li, { clearProps: 'transform,translate,rotate,scale' });  
+    if (e) Flip.from(e, { duration: 1.1, ease: 'power3.inOut', stagger: 0.04 });
+  };
+  const ojo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { ojo.disconnect(); setTimeout(ordenar, reduce ? 0 : 650); } }, { threshold: 0.5 });
+  ojo.observe(lista);
+</script>

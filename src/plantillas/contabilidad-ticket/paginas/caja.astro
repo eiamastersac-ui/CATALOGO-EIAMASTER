@@ -1,0 +1,57 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Volver from '../componentes/Volver.astro';
+import { negocios } from '../datos/productos.js';
+import { marca, ruta } from '../datos/sitio.js';
+
+export const titulo = 'Caja con IGV | Vuelto';
+export const descripcion = 'Suma productos, cobra, calcula el vuelto, separa el IGV y arranca tu ticket.';
+---
+<Marco pagina="caja" aviso={false}>
+  <section class="pos" data-pos data-ocupa>
+    <div class="pos-i">
+      <Volver />
+      <h1>Vende algo y mira cuánto es IGV</h1>
+      <div class="pos-n" role="group" aria-label="Tipo de negocio">{negocios.map((n, i) => <button type="button" data-negocio={n.id} aria-pressed={i === 0 ? 'true' : 'false'}>{n.t}</button>)}</div>
+      {negocios.map((n, i) => (
+        <div class="pos-k" data-productos={n.id} hidden={i !== 0}>{n.p.map(([t, p]) => <button class="tecla" type="button" data-prod={t} data-precio={p}><span>{t}</span><b>{(p as number).toFixed(2)}</b></button>)}</div>
+      ))}
+      <form class="pos-otro" data-otro><label><span>Otro monto, S/</span><input inputmode="decimal" maxlength="9" placeholder="0.00" /></label><button class="tecla gris" type="submit">Sumar</button></form>
+    </div>
+    <div class="pos-c">
+      <div class="pos-ticket papel" data-ticket>
+        <div class="tk-h"><b>{marca.nombre}</b><span class="mono" data-tk-fecha></span><span class="mono" data-tk-doc>Boleta de muestra B001-00001</span></div>
+        <ul class="tk-l" data-lineas></ul>
+        <p class="tk-v" data-vacio>Toca un producto para empezar a imprimir.</p>
+        <div class="tk-t" data-totales hidden>
+          <p class="renglon"><span>Op. gravada</span><span data-base></span></p>
+          <p class="renglon"><span>IGV 18 %</span><span data-igv></span></p>
+          <p class="renglon tot"><span>Total</span><span data-total></span></p>
+        </div>
+        <div class="tk-p" data-pagado hidden></div>
+        <div class="tk-tira" data-tirador hidden><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M12 21V4M5 10l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"></path></svg>Arrastra hacia arriba para arrancar</div>
+      </div>
+    </div>
+    <div class="pos-d">
+      <div class="pos-doc" role="group" aria-label="Comprobante"><button class="tecla" type="button" data-doc="Boleta" aria-pressed="true">Boleta</button><button class="tecla" type="button" data-doc="Factura" aria-pressed="false">Factura</button></div>
+      <div class="visor-g" aria-live="polite"><span data-v-t>Por cobrar</span><b data-v-n>S/ 0.00</b><small data-v-d>Suma productos a la izquierda</small></div>
+      <div class="pos-b" data-cobro>
+        <p>¿Con cuánto te pagan?</p>
+        <div class="billetes">{[10, 20, 50, 100, 200].map((b) => <button type="button" data-billete={b}>{b}</button>)}<button type="button" data-exacto>Pago exacto</button></div>
+        <button class="tecla roja grande-t" type="button" data-cobrar>Cobrar e imprimir</button>
+        <button class="tecla gris" type="button" data-limpiar>Anular venta</button>
+      </div>
+      <div class="pos-f" data-final hidden><button class="tecla roja grande-t" type="button" data-arrancar>Arrancar el ticket</button></div>
+      <div class="dia" aria-live="polite"><p class="renglon"><span>Tickets de hoy</span><span data-dia-n>0</span></p><p class="renglon"><span>Ventas</span><span data-dia-v>S/ 0.00</span></p><p class="renglon dia-i"><span>IGV por separar</span><span data-dia-i>S/ 0.00</span></p></div>
+    </div>
+  </section>
+  <section class="pos-e">
+    <div class="pos-ev"><Medio clip="frasco" alt="Frasco lleno de monedas junto a un teclado" ancho={440} alto={440} /></div>
+    <div><h2>Separa ese IGV el mismo día</h2><p>El IGV por separar que marca la caja no es todo lo que pagarás: antes se resta el IGV de tus compras con factura. Guardarlo aparte evita que se vaya en mercadería.</p><a class="tecla grande-t" href={`${ruta('servicios')}#impuestos`}>Ver cómo declaramos tu IGV</a></div>
+    <ul><li><b>Boletas de más de S/ 700</b> llevan el nombre y el documento del comprador.</li><li><b>Facturas</b> llevan RUC, razón social y el IGV por separado.</li><li><b>Restaurantes y hoteles MYPE</b> pueden tener una tasa menor por un régimen temporal. Lo revisamos contigo.</li></ul>
+  </section>
+</Marco>
+<script>
+  import '../scripts/caja.js';
+</script>

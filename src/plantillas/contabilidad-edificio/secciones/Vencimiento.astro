@@ -1,0 +1,43 @@
+---
+ 
+const dig = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+---
+
+<section class="vence" data-herramienta data-vence>
+  <div class="vence-t">
+    <h2>¿Cuándo vence tu próxima declaración?</h2>
+    <p>Elige el último dígito de tu RUC en la esfera.</p>
+    <p class="vence-r" data-txt aria-live="polite">Aquí verás la fecha de tu IGV y renta mensual.</p>
+    <noscript><p>Para usar la esfera activa JavaScript, o pregúntanos tu fecha por WhatsApp.</p></noscript>
+    <p class="nota">Cronograma SUNAT 2026, Formulario Virtual 621. Los buenos contribuyentes tienen otra fecha.</p>
+  </div>
+  <div class="esfera">
+    <i class="marcador" data-marcador aria-hidden="true"></i>
+    <p class="esfera-f" aria-hidden="true"><b data-dia>?</b><span data-mes>elige un dígito</span></p>
+    <div role="group" aria-label="Último dígito de tu RUC">{dig.map((d) => <button type="button" aria-pressed="false" data-d={d} style={`--a:${d * 36}deg`}>{d}</button>)}</div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { DIA, MESL, daysTo, due, faltan, grupo, nextPeriod } from '../datos/sunat.js';
+  import { $, $$, reduce } from '../scripts/util.js';
+  const raiz = $('[data-vence]');
+  const dia = $('[data-dia]', raiz), mes = $('[data-mes]', raiz), txt = $('[data-txt]', raiz), marca = $('[data-marcador]', raiz);
+  const botones = $$('[data-d]', raiz);
+  let giro = 0;
+  botones.forEach((b) => b.addEventListener('click', () => {
+    botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const va = +b.dataset.d * 36;
+    giro += ((((va - giro) % 360) + 540) % 360) - 180;  
+    marca.classList.add('es');
+    if (reduce) gsap.set(marca, { rotation: giro }); else gsap.to(marca, { rotation: giro, duration: 0.9, ease: 'power3.inOut' });
+    const g = grupo(+b.dataset.d), p = nextPeriod(g);
+    if (p < 0) { dia.textContent = '?'; mes.textContent = 'sin fecha'; txt.textContent = 'Falta cargar el cronograma del siguiente año.'; return; }
+    const f = due(p, g), n = daysTo(f), o = { n: +dia.textContent || 1 };
+    mes.textContent = `${DIA[f.getDay()]}, ${MESL[f.getMonth()]}`;
+    txt.textContent = n === 0 ? `Hoy, ${f.getDate()} de ${MESL[f.getMonth()]}, vence la declaración de ${MESL[p]}.` : `${f.getDate()} de ${MESL[f.getMonth()]}. ${faltan(n)} para declarar ${MESL[p]}.`;
+    if (reduce) dia.textContent = String(f.getDate());
+    else gsap.to(o, { n: f.getDate(), duration: 0.9, ease: 'power3.inOut', onUpdate: () => { dia.textContent = String(Math.round(o.n)); } });
+  }));
+</script>

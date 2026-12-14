@@ -1,0 +1,14 @@
+---
+ 
+import { ruta } from '../datos/sitio.js';
+---
+<aside class="aviso" data-aviso aria-labelledby="aviso-t" hidden>
+  <div class="aviso-p papel">
+    <button class="aviso-x" type="button" aria-label="Cerrar el aviso"><svg viewBox="0 0 16 16" width="16" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button>
+    <h2 id="aviso-t">¿Cuándo vence tu IGV?</h2>
+    <p>Marca el último dígito de tu RUC.</p>
+    <div class="digitos" role="group" aria-label="Último dígito del RUC">{Array.from({ length: 10 }, (_, i) => <button type="button" data-d={i} aria-pressed="false">{i}</button>)}</div>
+    <p class="aviso-r" aria-live="polite"></p>
+    <a href={ruta('contacto')}>Que la presente un contador</a>
+  </div>
+</aside>

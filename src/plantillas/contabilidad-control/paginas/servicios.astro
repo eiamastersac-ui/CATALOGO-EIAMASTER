@@ -1,0 +1,33 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Remate from '../componentes/Remate.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Servicios | Canal 621';
+export const descripcion = 'Seis servicios contables: qué entregamos y qué necesitamos de ti.';
+---
+<Marco pagina="servicios">
+  <section class="ofertas" data-lista>
+    <div class="lado">
+      <h1>Servicios</h1>
+      <div class="mazo" data-mazo aria-hidden="true">{servicios.map((s, i) => <div class="foto" style={`--k:${i}`}><Medio clip={s.clip} decorativo /></div>)}</div>
+      <nav aria-label="Elegir servicio">{servicios.map((s, i) => <a href={`#${s.id}`} aria-current={i === 0 ? 'true' : undefined}>{s.breve}</a>)}</nav>
+    </div>
+    <div class="arts">
+      {servicios.map((s) => (
+        <article id={s.id}>
+          <div class="foto"><Medio clip={s.clip} /></div>
+          <h2>{s.nombre}</h2>
+          <p class="largo">{s.largo}</p>
+          <div class="dos"><div><h3>Recibes</h3><ul>{s.entregas.map((e) => <li>{e}</li>)}</ul></div><div><h3>Te pedimos</h3><p>{s.pide}</p></div></div>
+          <a class="bt" href={`${ruta('contacto')}?tema=${s.id}`}>Consultar por este servicio</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <Remate titular="¿No sabes cuál te toca?" frase="Cuéntanos lo que te preocupa con tus palabras. Nosotros vemos qué servicio corresponde." clip="equipo" />
+</Marco>
+<script>
+  import '../scripts/mazo.js';
+</script>

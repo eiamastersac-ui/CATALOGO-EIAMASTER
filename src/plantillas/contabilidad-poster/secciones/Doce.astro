@@ -1,0 +1,13 @@
+---
+import Cifra from '../componentes/Cifra.astro';
+---
+<section class="panel p12" id="doce" data-panel data-herramienta data-fechas>
+  <Cifra n="12" clip="tributo" columnas={8} />
+  <div class="p12-t">
+    <h2>Doce fechas al año, según tu RUC</h2>
+    <p>Toca el último dígito de tu RUC y las columnas marcan el día de cada mes.</p>
+    <div class="digs" role="group" aria-label="Último dígito del RUC">{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => <button type="button" data-d={d} aria-pressed={d === 0 ? 'true' : 'false'}>{d}</button>)}</div>
+    <p class="prox" aria-live="polite" data-prox></p>
+  </div>
+  <ol class="barras" data-barras aria-label="Día de vencimiento por mes"></ol>
+</section>

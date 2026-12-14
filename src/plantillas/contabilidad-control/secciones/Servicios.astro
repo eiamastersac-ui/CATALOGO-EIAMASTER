@@ -1,0 +1,15 @@
+---
+ 
+import Medio from '../componentes/Medio.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+const v = [70, -30, 120, 20, 90, -20];
+---
+<section class="serv">
+  <h2><span data-desliza="-7">Seis servicios,</span> <span data-desliza="8">un responsable</span></h2>
+  <ul>
+    {servicios.map((s, i) => (
+      <li data-v={v[i]}><a href={`${ruta('servicios')}#${s.id}`}><span class="foto"><Medio clip={s.clip} decorativo /></span><b>{s.nombre}</b><span>{s.corto}</span></a></li>
+    ))}
+  </ul>
+</section>

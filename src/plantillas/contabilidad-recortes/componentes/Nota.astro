@@ -1,0 +1,18 @@
+---
+ 
+import { ruta } from '../datos/sitio.js';
+import { rasga } from '../dibujo/papel.js';
+---
+
+<aside class="nota-p" data-aviso hidden aria-labelledby="cr-nota-t">
+  <i class="cinta" aria-hidden="true"></i>
+  <div class="nota-h" style={`clip-path:${rasga(17, 'b', 11, 18)}`}>
+    <button type="button" aria-label="Cerrar la nota"><svg viewBox="0 0 16 16" width="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button>
+    <h2 id="cr-nota-t" data-t>Pide tus facturas</h2>
+    <p>Lo que compraste con boleta todavía puedes pedirlo con factura si el vendedor acepta. Mira cuáles te sirven.</p>
+    <a href={ruta('pizarra-de-gastos')}>Revisar mis gastos</a>
+  </div>
+</aside>
+<script>
+  import '../scripts/aviso.js';
+</script>

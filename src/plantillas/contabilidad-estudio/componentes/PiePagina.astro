@@ -1,0 +1,43 @@
+---
+import { marca, pie, ruta } from '../datos/sitio.js';
+---
+
+<footer class="au-foot">
+  <div class="au-foot-top">
+    <div class="au-foot-brand">
+      <p class="au-foot-logo">{marca.nombre}</p>
+      <p>{marca.frase}</p>
+    </div>
+    <div class="au-foot-cols">
+      {
+        pie.map((c) => (
+          <div class="au-foot-col">
+            <p class="au-foot-h">{c.t}</p>
+            <ul>
+              {c.enlaces.map((e) => (
+                <li>
+                  <a href={e.href}>{e.t}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <div class="au-foot-col">
+        <p class="au-foot-h">Contacto</p>
+        <ul>
+          <li><a href={`mailto:${marca.correo}`}>{marca.correo}</a></li>
+          <li>{marca.direccion}</li>
+          <li>{marca.horario}</li>
+          <li><a href={ruta('contacto')}>Escribirnos</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="au-foot-bottom">
+    <p>© 2026 {marca.nombre} · sitio de muestra</p>
+    <p><a href={ruta('politica-de-privacidad')}>Política de privacidad</a></p>
+    <p><a href={ruta('libro-de-reclamaciones')}>Libro de reclamaciones</a></p>
+    <p><a class="au-foot-up" href="#top">Volver arriba</a></p>
+  </div>
+</footer>

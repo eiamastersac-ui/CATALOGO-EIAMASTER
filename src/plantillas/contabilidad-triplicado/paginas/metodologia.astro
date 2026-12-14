@@ -1,0 +1,98 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Tapa from '../componentes/Tapa.astro';
+import Medio from '../componentes/Medio.astro';
+import Cierre from '../componentes/Cierre.astro';
+
+export const titulo = 'Metodología | Triplicado';
+export const descripcion = 'Un mes de trabajo del estudio: qué días pedimos documentos, conciliamos, declaramos y cerramos.';
+
+const fases = [
+  { id: 'a', t: 'Reunimos', clip: 'reel-libros', dias: [1, 5], tu: 'Envías los estados de cuenta y avisas si hubo algo fuera de lo normal.', nos: 'Descargamos tus comprobantes electrónicos y hacemos la lista de lo que falta.' },
+  { id: 'b', t: 'Conciliamos', clip: 'srv-contabilidad', dias: [6, 13], tu: 'Respondes las preguntas sobre movimientos sin comprobante.', nos: 'Registramos compras y ventas, y cruzamos cada una con el banco.' },
+  { id: 'c', t: 'Declaramos', clip: 'srv-tributacion', dias: [14, 23], tu: 'Revisas el monto y lo pagas.', nos: 'Te enviamos el cálculo, lo presentamos antes de tu fecha y guardamos la constancia.' },
+  { id: 'd', t: 'Cerramos', clip: 'band-oficina', dias: [24, 30], tu: 'Nos reunimos media hora para ver cómo quedó el mes.', nos: 'Cerramos los libros y anotamos lo que conviene corregir el mes siguiente.' },
+];
+const fase = (d: number) => fases.find((f) => d >= f.dias[0] && d <= f.dias[1])!;
+---
+
+<Marco pagina="metodologia">
+  <Tapa lomo="Metodología" titular="Un mes nuestro, del 1 al 30" frase="Toca un día cualquiera para saber en qué estamos, qué hacemos nosotros y qué necesitamos de ti." clip="promo-libros" />
+  <section class="sec mes" data-mes-trabajo>
+    <div class="mes-g" role="group" aria-label="Días del mes">
+      {
+        Array.from({ length: 30 }, (_, i) => i + 1).map((d) => (
+          <button type="button" class="num" data-fase={fase(d).id} aria-pressed="false" aria-label={`Día ${d}, ${fase(d).t}`}>{d}</button>
+        ))
+      }
+    </div>
+    <div class="mes-f">
+      {
+        fases.map((f, i) => (
+          <article data-panel={f.id} hidden={i > 0}>
+            <div class="mes-v"><Medio clip={f.clip} decorativo /></div>
+            <h2>{f.t}</h2>
+            <p class="num">Del {f.dias[0]} al {f.dias[1]}</p>
+            <h3>Nosotros</h3>
+            <p>{f.nos}</p>
+            <h3>Tú</h3>
+            <p>{f.tu}</p>
+          </article>
+        ))
+      }
+      <div class="mes-n">
+        <button class="bt bt-linea" type="button" data-ir="-1">Anterior</button>
+        <button class="bt" type="button" data-ir="1">Siguiente etapa</button>
+        <button class="bt bt-linea" type="button" data-toca>Recorrer el mes</button>
+      </div>
+    </div>
+    <p class="nota">Las fechas son de referencia. El día exacto de tu declaración depende del último dígito de tu RUC.</p>
+  </section>
+  <section class="primer">
+    <h2>El primer mes es distinto</h2>
+    <ol>
+      <li><h3>Revisamos cómo estás</h3><p>Leemos tus últimas declaraciones, tu ficha RUC y los libros que tengas.</p><Medio clip="reel-renta" foto decorativo /></li>
+      <li><h3>Te mostramos lo pendiente</h3><p>Recibes una lista con lo urgente, lo que puede esperar y lo que está bien.</p><Medio clip="srv-estados" foto decorativo /></li>
+      <li><h3>Acordamos el alcance</h3><p>Queda por escrito qué hacemos, cuándo y a qué precio. Recién ahí empezamos.</p><Medio clip="srv-constitucion" foto decorativo /></li>
+    </ol>
+  </section>
+  <Cierre titular="¿Empezamos el próximo mes?" />
+</Marco>
+
+<script>
+  import { $, $$, reduce } from '../scripts/util.js';
+  const raiz = $('[data-mes-trabajo]');
+  const orden = ['a', 'b', 'c', 'd'];
+  let actual = 0;
+  const ver = (i: number, dia?: HTMLElement) => {
+    actual = (i + 4) % 4;
+    const id = orden[actual];
+    $$('[data-panel]', raiz).forEach((p: HTMLElement) => (p.hidden = p.dataset.panel !== id));
+    $$('[data-fase]', raiz).forEach((b: HTMLElement) => {
+      b.classList.toggle('en', b.dataset.fase === id);
+      b.setAttribute('aria-pressed', String(b === dia));
+    });
+  };
+   
+  const dias = $$('[data-fase]', raiz) as HTMLElement[];
+  let reloj = 0;
+  const parar = () => clearInterval(reloj);
+  const recorrer = () => {
+    let i = 0;
+    parar();
+    reloj = window.setInterval(() => {
+      if (i >= dias.length) { parar(); return; }
+      ver(orden.indexOf(dias[i].dataset.fase!), dias[i]);
+      i++;
+    }, 210);
+  };
+  if (!reduce) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); recorrer(); } }, { threshold: 0.6 }).observe($('.mes-g', raiz));
+  raiz.addEventListener('click', (e: Event) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (b) parar();
+    if (b && 'toca' in b.dataset) recorrer();
+    if (b?.dataset.fase) ver(orden.indexOf(b.dataset.fase), b);
+    if (b?.dataset.ir) ver(actual + +b.dataset.ir);
+  });
+  ver(0);
+</script>

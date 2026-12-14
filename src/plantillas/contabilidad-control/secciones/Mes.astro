@@ -1,0 +1,27 @@
+---
+ 
+import { ruta } from '../datos/sitio.js';
+import { calcula } from '../datos/mes.js';
+const tiras = [
+  { id: 'ventas', t: 'Vendes', max: 120000, paso: 500, v: 48000 },
+  { id: 'compras', t: 'Compras con factura', max: 120000, paso: 500, v: 26000 },
+  { id: 'planilla', t: 'Pagas en sueldos', max: 60000, paso: 100, v: 7200 },
+];
+const r = calcula({ ventas: 48000, compras: 26000, planilla: 7200 });
+const s = (n: number) => 'S/ ' + Math.round(n).toLocaleString('en-US');
+const p = (n: number) => `${(n / 48000) * 100}%`;
+---
+<section class="mes" id="mes" data-mes data-herramienta>
+  <div class="mes-h"><h2>De lo que vendes, te queda</h2><p>Mueve los tres montos, sin IGV. Estimado para una pequeña empresa, antes de otros gastos y de la renta.</p></div>
+  <output class="mes-n" data-o="queda" aria-live="off">{s(r.queda)}</output>
+  <div class="franja" aria-hidden="true">
+    <i data-b="compras" style={`--p:${p(26000)}`}><span>Compras</span></i><i data-b="planilla" style={`--p:${p(7200)}`}><span>Sueldos</span></i><i data-b="cargas" style={`--p:${p(r.cargas)}`}><span>Cargas</span></i><i data-b="queda" style={`--p:${p(r.queda)}`}><span>Te queda</span></i>
+  </div>
+  <div class="mes-c">
+    {tiras.map((t) => <label class="desl"><span>{t.t}</span><output data-v={t.id}>{s(t.v)}</output><input type="range" min="0" max={t.max} step={t.paso} value={t.v} data-f={t.id} /></label>)}
+  </div>
+  <div class="mes-p"><p><span data-igv-t>IGV que pagarías este mes</span> <b data-o="igv">{s(r.igv)}</b></p><a class="bt" href={ruta('mesa')}>Hacer el cálculo completo</a></div>
+</section>
+<script>
+  import '../scripts/mes.js';
+</script>

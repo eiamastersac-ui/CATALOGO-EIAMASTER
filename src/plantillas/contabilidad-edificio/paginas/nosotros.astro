@@ -1,0 +1,105 @@
+---
+ 
+import Marco from '../componentes/Marco.astro';
+import Volver from '../componentes/Volver.astro';
+import Video from '../componentes/Video.astro';
+import Cierre from '../secciones/Cierre.astro';
+import { media } from '../datos/sitio.js';
+
+export const titulo = 'Nosotros | Cinco Pisos';
+export const descripcion = 'Quién lleva tus cuentas, cómo es un día de trabajo en el estudio y qué reglas seguimos siempre.';
+
+const gente = [
+  { t: 'Director del estudio', cred: 'Contador público colegiado. Aquí va su nombre y su número de colegiatura.', d: 'Revisa y firma los estados financieros. Es quien te explica el cierre del mes.', pide: 'Háblale cuando el banco o un socio te pide números.' },
+  { t: 'Analista contable', cred: 'Aquí van su nombre y sus estudios.', d: 'Registra compras y ventas, concilia el banco y arma el resumen del mes.', pide: 'Te escribe si falta un comprobante.' },
+  { t: 'Especialista en impuestos', cred: 'Aquí van su nombre y su colegiatura.', d: 'Calcula IGV y renta, controla detracciones y responde a SUNAT.', pide: 'Reenvíale cualquier carta o esquela el mismo día.' },
+  { t: 'Encargada de planillas', cred: 'Aquí van su nombre y sus estudios.', d: 'Da de alta a tu personal, calcula boletas y declara el PLAME.', pide: 'Avísale antes de que alguien empiece a trabajar.' },
+  { t: 'Responsable de archivo', cred: 'Aquí va su nombre.', d: 'Digitaliza y ordena cada documento por periodo.', pide: 'Pídele facturas o constancias de años anteriores.' },
+  { t: 'Atención a clientes', cred: 'Aquí va su nombre.', d: 'Recibe tu consulta y la pasa a la persona que la resuelve.', pide: 'Es quien contesta tu primer mensaje.' },
+];
+ 
+const dia = [
+  { h: '8:30', min: 510, t: 'Entra lo de ayer', d: 'Descargamos facturas y estados de cuenta del día anterior y los registramos.', f: 'facturas', alt: 'Reportes impresos sobre una mesa de trabajo' },
+  { h: '11:00', min: 660, t: 'Se cruza con el banco', d: 'Cada abono busca su comprobante. Lo que no cuadra se consulta contigo.', f: 'renta', alt: 'Mano que calcula sobre unos papeles' },
+  { h: '15:00', min: 900, t: 'Se revisan las declaraciones', d: 'Una persona prepara y otra distinta revisa antes de presentar.', f: 'libros', alt: 'Persona con traje que anota sobre una pila de documentos' },
+  { h: '17:30', min: 1050, t: 'Se archiva y se avisa', d: 'La constancia queda guardada y te llega un mensaje con el resultado.', f: 'archivo', alt: 'Manos que ordenan una pila de hojas' },
+];
+---
+
+<Marco pagina="nosotros">
+  <section class="nos">
+    <div class="nos-h"><Volver /><h1>Seis personas responden por tus cuentas</h1></div>
+    <div class="nos-v" data-foco-v><Video clip="sala" alt="Reunión de trabajo frente a una pizarra con gráficos" /><i class="foco luz" aria-hidden="true"></i><i class="foco" data-circulo aria-hidden="true"></i></div>
+  </section>
+
+  <section class="equipo" data-equipo data-herramienta>
+    <h2 class="oculto">El equipo</h2>
+    <div class="roles" role="group" aria-label="Elige una persona">{gente.map((g, i) => <button type="button" data-rol={i} aria-pressed={i === 0 ? 'true' : 'false'}>{g.t}</button>)}</div>
+    <div class="fichas" aria-live="polite">{gente.map((g, i) => <article data-ficha={i}><h3>{g.t}</h3><p class="f-d">{g.d}</p><p>{g.pide}</p><p class="nota">{g.cred}</p></article>)}</div>
+  </section>
+
+  <section class="jornada" data-jornada>
+    <div class="reloj-c">
+      <svg class="reloj" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="200" fill="#ffd000" />
+        {Array.from({ length: 60 }, (_, i) => <path d={i % 5 ? 'M200 10v10' : 'M200 10v26'} stroke="#0a0a0a" stroke-width={i % 5 ? 1.5 : 5} transform={`rotate(${i * 6} 200 200)`} />)}
+        <path data-hora d="M200 220V104" stroke="#0a0a0a" stroke-width="14" transform="rotate(255 200 200)" />
+        <path data-minuto d="M200 228V48" stroke="#0a0a0a" stroke-width="7" transform="rotate(180 200 200)" />
+        <circle cx="200" cy="200" r="11" fill="#0a0a0a" />
+      </svg>
+    </div>
+    <div class="jornada-t">
+      <h2>Un día en el estudio</h2>
+      <ol>{dia.map((d) => <li data-min={d.min}><b>{d.h}</b><h3>{d.t}</h3><p>{d.d}</p><img src={media(`${d.f}.jpg`)} alt={d.alt} loading="lazy" width="720" height="720" /></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="reglas">
+    <h2>Cuatro reglas que no cambian</h2>
+    <dl>
+      <div><dt>Revisan dos personas</dt><dd>Nada se presenta a SUNAT sin que lo vea alguien distinto de quien lo preparó.</dd></div>
+      <div><dt>Tu clave es tuya</dt><dd>Trabajamos con un usuario secundario de clave SOL que puedes cerrar cuando quieras.</dd></div>
+      <div><dt>Todo con sustento</dt><dd>No compramos facturas ni escondemos ventas. Si algo no tiene respaldo, te lo decimos.</dd></div>
+      <div><dt>Puedes irte</dt><dd>Si cambias de estudio, te llevas libros, constancias y archivos completos.</dd></div>
+    </dl>
+  </section>
+  <Cierre titular="Habla con la persona correcta" frase="Cuéntanos el tema y te decimos quién del equipo lo verá." />
+</Marco>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { $, $$, reduce } from '../scripts/util.js';
+  gsap.registerPlugin(ScrollTrigger);
+   
+  const caja = $('[data-foco-v]'), o2 = { x: 24, y: 58 };
+  const enfocar = () => { caja.style.setProperty('--fx', `${o2.x}%`); caja.style.setProperty('--fy', `${o2.y}%`); };
+  if (!reduce) {
+    let mano = false;
+    const ronda = gsap.to(o2, { keyframes: [{ x: 50, y: 48 }, { x: 80, y: 58 }, { x: 24, y: 58 }], duration: 14, repeat: -1, ease: 'sine.inOut', delay: 1.2, onUpdate: enfocar });
+    new IntersectionObserver(([e]) => (e.isIntersecting && !mano ? ronda.play() : ronda.pause())).observe(caja);
+    caja.addEventListener('pointermove', (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      mano = true;
+      ronda.pause();
+      const r = caja.getBoundingClientRect();
+      gsap.to(o2, { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, onUpdate: enfocar, duration: 0.7, ease: 'power3.out', overwrite: true });
+    });
+  }
+  const eq = $('[data-equipo]'), roles = $$('[data-rol]', eq), fichas = $$('[data-ficha]', eq);
+  eq.classList.add('viva');
+  const ver = (i: number, anima = true) => {
+    roles.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    fichas.forEach((f, j) => { f.hidden = i !== j; });
+    if (anima && !reduce) gsap.from(fichas[i].children, { y: 26, opacity: 0, duration: 0.45, stagger: 0.05, ease: 'power3.out', clearProps: 'all' });
+  };
+  roles.forEach((b, i) => b.addEventListener('click', () => ver(i)));
+  ver(0, false);
+  const hora = $('[data-hora]'), minuto = $('[data-minuto]'), o = { m: 510 };
+  const poner = () => { hora.setAttribute('transform', `rotate(${o.m * 0.5} 200 200)`); minuto.setAttribute('transform', `rotate(${o.m * 6} 200 200)`); };
+  $$('[data-min]').forEach((li) => ScrollTrigger.create({ trigger: li, start: 'top 62%', end: 'bottom 62%', onToggle: (s) => {
+    if (!s.isActive) return;
+    $$('[data-min]').forEach((x) => x.classList.toggle('es', x === li));
+    gsap.to(o, { m: +li.dataset.min, duration: reduce ? 0 : 1.3, ease: 'power2.inOut', overwrite: true, onUpdate: poner, onComplete: poner });
+  } }));
+</script>

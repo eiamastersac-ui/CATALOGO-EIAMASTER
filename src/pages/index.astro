@@ -1,51 +1,78 @@
 ---
-/**
- * Catalogo raiz. Este archivo NO crece al agregar plantillas:
- * lee la coleccion `plantillas` (autogenerada desde src/plantillas/*)
- * y pinta todo. Agregar una plantilla no obliga a tocar nada aca.
- */
-import { getCollection } from 'astro:content';
-import CatalogoLayout from '@layouts/CatalogoLayout.astro';
-import CabeceraSitio from '@components/catalogo/CabeceraSitio.astro';
-import BarraFiltros from '@components/catalogo/BarraFiltros.astro';
-import TarjetaPlantilla from '@components/catalogo/TarjetaPlantilla.astro';
+import { getCollection } from "astro:content";
+import CatalogoLayout from "@layouts/CatalogoLayout.astro";
+import CabeceraSitio from "@components/catalogo/CabeceraSitio.astro";
+import BarraFiltros from "@components/catalogo/BarraFiltros.astro";
+import TarjetaPlantilla from "@components/catalogo/TarjetaPlantilla.astro";
+import { RUBROS, rubroDe } from "../lib/rubros";
 
-const entradas = (await getCollection('plantillas')).sort(
-  (a, b) => a.data.orden - b.data.orden || a.data.titulo.localeCompare(b.data.titulo),
+const entradas = (await getCollection("plantillas")).sort(
+  (a, b) =>
+    a.data.orden - b.data.orden || a.data.titulo.localeCompare(b.data.titulo),
 );
 
-const categorias = [...new Set(entradas.map((e) => e.data.categoria))].sort();
+const conteo = new Map<string, number>();
+for (const e of entradas) {
+  const r = rubroDe(e.data);
+  conteo.set(r, (conteo.get(r) ?? 0) + 1);
+}
+const ordenRubros = [...Object.keys(RUBROS), "Otros"];
+const rubros = [...conteo]
+  .map(([nombre, total]) => ({ nombre, total }))
+  .sort((a, b) => {
+    const ia = ordenRubros.indexOf(a.nombre);
+    const ib = ordenRubros.indexOf(b.nombre);
+    return (
+      (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) ||
+      a.nombre.localeCompare(b.nombre)
+    );
+  });
+
+const nombresEstilo = {
+  simple: "Simple",
+  formal: "Formal",
+  moderno: "Moderno",
+} as const;
+const estilos = (Object.keys(nombresEstilo) as (keyof typeof nombresEstilo)[])
+  .map((id) => ({
+    id,
+    nombre: nombresEstilo[id],
+    total: entradas.filter((e) => e.data.estilo === id).length,
+  }))
+  .filter((e) => e.total > 0);
 ---
 
 <CatalogoLayout titulo="Catálogo de Plantillas Web">
   <CabeceraSitio
     titulo="Catálogo de plantillas"
-    subtitulo="Maquetas de e-commerce, cada una basada en el estilo de una tienda real y con marca propia (tienda.com). Cada plantilla es un sitio independiente y aislado: pasa el cursor para ver el preview y haz clic para abrir el diseño real."
+    subtitulo="Sitios web listos para personalizar: tiendas, clínicas, notarías, estudios contables y más. Busca por rubro o por palabra y haz clic en una tarjeta para abrir el diseño completo."
     total={entradas.length}
   />
 
-  <BarraFiltros categorias={categorias} />
+  <BarraFiltros rubros={rubros} estilos={estilos} total={entradas.length} />
 
   <main class="catalogo-wrap">
-    {
-      entradas.length === 0 ? (
-        <p class="catalogo-vacio">
-          Todavia no hay plantillas. Crea una con <code>npm run nueva-plantilla</code>.
+    {entradas.length === 0 ? (
+      <p class="catalogo-vacio">
+        Todavia no hay plantillas. Crea una con{" "}
+        <code>npm run nueva-plantilla</code>.
+      </p>
+    ) : (
+      <>
+        <ul class="catalogo-grid">
+          {entradas.map((e) => (
+            <li>
+              <TarjetaPlantilla id={e.id} ficha={e.data} />
+            </li>
+          ))}
+        </ul>
+        <p class="catalogo-vacio" data-catalogo-vacio hidden>
+          No encontramos plantillas con esa búsqueda.
+          <button type="button" class="catalogo-vacio__btn" data-vacio-limpiar>
+            Ver todas
+          </button>
         </p>
-      ) : (
-        <>
-          <ul class="catalogo-grid">
-            {entradas.map((e) => (
-              <li>
-                <TarjetaPlantilla id={e.id} ficha={e.data} />
-              </li>
-            ))}
-          </ul>
-          <p class="catalogo-vacio" data-catalogo-vacio hidden>
-            No hay plantillas en esta categoria.
-          </p>
-        </>
-      )
-    }
+      </>
+    )}
   </main>
 </CatalogoLayout>

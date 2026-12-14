@@ -1,0 +1,15 @@
+---
+ 
+import Persona from '../componentes/Persona.astro';
+import Medio from '../componentes/Medio.astro';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="portada" data-portada>
+  <h1><span class="r1"><i>Tu contador</i></span> <span class="r2"><i>da la cara</i></span></h1>
+  <div class="p-foto" data-cursor="-14"><Medio clip="monedas" decorativo /></div>
+  <div class="p-quien" data-cursor="10"><Persona clip="director" ancho={586} alto={702} /></div>
+  <div class="p-t">
+    <p>Una sola persona colegiada lleva los libros, los impuestos y la planilla de tu empresa en Lima. Y responde por ellos.</p>
+    <p class="p-b"><a class="bt" href={ruta('contacto')}>Hablar con un contador</a><a class="enl" href="#mes">Calcular mi mes</a></p>
+  </div>
+</section>

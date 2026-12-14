@@ -1,0 +1,33 @@
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url('../fuentes/manrope.woff2') format('woff2')}
+@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;src:url('../fuentes/literata.woff2') format('woff2')}
+@font-face{font-family:"Literata";font-style:italic;font-weight:400;font-display:swap;src:url('../fuentes/literata-italica.woff2') format('woff2')}
+
+.tpl-contabilidad-estudio{min-height:100vh;overflow-x:clip;font-size:clamp(1.125rem,1.125rem + ((1vw - .2rem) * .392),1.375rem);font-weight:300;letter-spacing:-.1px;line-height:1.4}
+:where(.tpl-contabilidad-estudio) :where(h1,h2,h3,h4,p,ul,ol,li,figure,fieldset){margin:0}
+:where(.tpl-contabilidad-estudio) :where(h1,h2,h3,h4,h5,h6){font-weight:400;letter-spacing:-.1px;line-height:1.125}
+:where(.tpl-contabilidad-estudio) :where(h1){font-size:clamp(2.15rem,2.15rem + ((1vw - .2rem) * 1.333),3rem)}
+:where(.tpl-contabilidad-estudio) :where(h2){font-size:clamp(1.75rem,1.75rem + ((1vw - .2rem) * .392),2rem)}
+:where(.tpl-contabilidad-estudio) :where(h3){font-size:clamp(1.125rem,1.125rem + ((1vw - .2rem) * .392),1.375rem)}
+:where(.tpl-contabilidad-estudio) :where(h4){font-size:clamp(1rem,1rem + ((1vw - .2rem) * .196),1.125rem)}
+:where(.tpl-contabilidad-estudio) :where(section,ul,.st-btn,.st-col,.st-cols){box-sizing:border-box}
+:where(.tpl-contabilidad-estudio) :where(.st-tl,.st-ticks)>:where(li){margin-top:8px}
+:where(.tpl-contabilidad-estudio) :where(a){color:currentColor}
+html:has(.tpl-contabilidad-estudio){scroll-behavior:smooth}
+
+.tpl-contabilidad-estudio .st-saltar{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:12px;background:var(--st-ink);color:var(--st-cream);font-size:1rem;font-weight:700;text-decoration:none}
+.tpl-contabilidad-estudio .st-saltar:focus{top:16px}
+
+:where(.tpl-contabilidad-estudio) .st-cols{display:flex;flex-wrap:nowrap}
+:where(.tpl-contabilidad-estudio) .st-col{flex:0 1 var(--w,50%);min-width:0;overflow-wrap:break-word}
+@media (max-width:781px){:where(.tpl-contabilidad-estudio) .st-cols{flex-wrap:wrap}:where(.tpl-contabilidad-estudio) .st-col{flex-basis:100%}}
+
+:where(.tpl-contabilidad-estudio) .st-botones{display:flex;flex-wrap:wrap;align-items:center}
+:where(.tpl-contabilidad-estudio) .st-flujo>*+*{margin-top:1.2rem}
+:where(.tpl-contabilidad-estudio) .st-video video{display:block;width:100%}
+
+:where(.tpl-contabilidad-estudio) .st-band{position:relative;display:flex;justify-content:center}
+:where(.tpl-contabilidad-estudio) .st-band-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+:where(.tpl-contabilidad-estudio) .st-band-velo{position:absolute;inset:0}
+:where(.tpl-contabilidad-estudio) .st-band-in{position:relative}
+
+@media (prefers-reduced-motion:reduce){html:has(.tpl-contabilidad-estudio){scroll-behavior:auto}}

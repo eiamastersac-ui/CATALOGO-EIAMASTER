@@ -1,0 +1,65 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Tapa from '../componentes/Tapa.astro';
+import Medio from '../componentes/Medio.astro';
+import Cierre from '../componentes/Cierre.astro';
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Casos | Triplicado';
+export const descripcion = 'Cuatro situaciones frecuentes en una empresa peruana y cómo se resuelven paso a paso.';
+
+const casos = [
+  {
+    t: 'Llegó una esquela por diferencias en el IGV',
+    antes: 'Las ventas declaradas no coinciden con los comprobantes que SUNAT tiene registrados.',
+    pasos: ['Comparamos lo declarado con el registro de ventas y con el SIRE.', 'Separamos errores de digitación, notas de crédito y ventas omitidas.', 'Respondemos dentro del plazo con el sustento o rectificamos.'],
+    queda: 'Una respuesta presentada, su cargo en el archivo y un control mensual para que no se repita.',
+    s: 'asesoria-tributaria',
+    clip: 'srv-tributacion',
+  },
+  {
+    t: 'Hay dinero en la cuenta de detracciones y nadie lo usa',
+    antes: 'Los clientes depositan cada mes en el Banco de la Nación y el saldo solo crece.',
+    pasos: ['Cruzamos cada depósito con su factura.', 'Usamos el saldo para pagar los tributos del mes.', 'Si corresponde, solicitamos la liberación de lo que sobra.'],
+    queda: 'Un saldo conciliado y un calendario de las fechas en que se puede pedir la liberación.',
+    s: 'contabilidad-mensual',
+    clip: 'promo-regimen',
+  },
+  {
+    t: 'El banco pide estados financieros y no existen',
+    antes: 'La empresa declara todos los meses, pero nunca armó un balance.',
+    pasos: ['Reconstruimos los saldos con bancos, comprobantes e inventario.', 'Corregimos lo que no tiene sustento y documentamos los criterios.', 'Preparamos los estados y te explicamos cada línea antes de la reunión.'],
+    queda: 'Estados firmados por un contador colegiado y los libros listos para continuar mes a mes.',
+    s: 'estados-financieros',
+    clip: 'srv-estados',
+  },
+  {
+    t: 'El primer trabajador entra el lunes',
+    antes: 'La empresa nunca tuvo planilla y no sabe qué presentar ni cuánto cuesta.',
+    pasos: ['Revisamos si conviene inscribirse en el REMYPE.', 'Preparamos el contrato y el alta en el T-Registro antes de que empiece a trabajar.', 'Calculamos la primera boleta y programamos el PLAME.'],
+    queda: 'Un trabajador registrado desde su primer día y un costo mensual conocido.',
+    s: 'planillas',
+    clip: 'reel-planillas',
+  },
+];
+---
+
+<Marco pagina="casos-de-exito">
+  <Tapa lomo="Casos" titular="Cuatro problemas que vemos seguido" frase="Son situaciones típicas, no clientes reales. Cuando tengas casos propios con permiso para contarlos, van aquí." clip="promo-sunat" />
+  <section class="exps">
+    {
+      casos.map((c, i) => (
+        <article class="exp" style={`--i:${i}`}>
+          <h2>{c.t}</h2>
+          <div class="exp-in">
+            <div><div class="exp-m"><Medio clip={c.clip} decorativo /></div><h3>Así llega</h3><p>{c.antes}</p></div>
+            <div><h3>Lo que hacemos</h3><ol>{c.pasos.map((p) => <li>{p}</li>)}</ol></div>
+            <div class="exp-q"><h3>Lo que queda</h3><p>{c.queda}</p><a href={ruta(c.s)}>{servicios.find((s) => s.id === c.s)?.nombre}</a></div>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+  <Cierre titular="¿Se parece a lo tuyo?" frase="Cuéntanos el caso sin adornos. Te decimos por dónde empezar y qué documentos buscar." />
+</Marco>

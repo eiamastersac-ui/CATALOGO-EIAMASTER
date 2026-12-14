@@ -1,0 +1,51 @@
+---
+ 
+const campos = [
+  { n: 'ventas', t: 'Ventas', v: 80000, max: 150000 },
+  { n: 'costo', t: 'Costo de ventas', v: 48000, max: 150000 },
+  { n: 'gastos', t: 'Gastos de administración y venta', v: 20000, max: 80000 },
+];
+---
+
+<div class="res" data-resultado>
+  <div class="res-e">
+    {
+      campos.map((k) => (
+        <label class="desliza">
+          <span>{k.t} <output class="num" data-o={k.n} /></span>
+          <input type="range" name={k.n} min={k.n === 'ventas' ? 10000 : 0} max={k.max} step="1000" value={k.v} />
+        </label>
+      ))
+    }
+  </div>
+  <div class="res-b num">
+    <div data-f="ventas"><span>Ventas</span><i></i><b></b></div>
+    <div data-f="bruta"><span>Utilidad bruta</span><i></i><b></b></div>
+    <div data-f="oper"><span>Utilidad operativa</span><i></i><b></b></div>
+  </div>
+  <p class="pista" aria-live="polite"></p>
+</div>
+
+<script>
+  import { $, $$, soles } from '../scripts/util.js';
+  const raiz = $('[data-resultado]');
+  const pintar = () => {
+    const v = Object.fromEntries($$('input', raiz).map((i: HTMLInputElement) => [i.name, +i.value])) as Record<string, number>;
+    for (const k in v) $(`[data-o=${k}]`, raiz).textContent = soles(v[k]);
+    const bruta = v.ventas - v.costo;
+    const oper = bruta - v.gastos;
+    for (const [k, n] of [['ventas', v.ventas], ['bruta', bruta], ['oper', oper]] as const) {
+      const f = $(`[data-f=${k}]`, raiz);
+      f.classList.toggle('neg', n < 0);
+      $('i', f).style.setProperty('--x', String(Math.min(1, Math.abs(n) / v.ventas)));
+      $('b', f).textContent = n < 0 ? `(${soles(-n)})` : soles(n);
+    }
+    const m = (oper / v.ventas) * 100;
+    $('.pista', raiz).textContent =
+      oper < 0
+        ? 'Pierdes en la operación. Antes de pedir un crédito conviene revisar el costo o los gastos.'
+        : `De cada S/ 100 que vendes te quedan S/ ${m.toFixed(2)} antes de intereses e impuesto a la renta.`;
+  };
+  raiz.addEventListener('input', pintar);
+  pintar();
+</script>

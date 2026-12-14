@@ -1,0 +1,56 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import { ruta } from '../datos/sitio.js';
+import { calcula } from '../datos/mes.js';
+export const titulo = 'Calcula tu mes | Canal 621';
+export const descripcion = 'Mueve ventas, compras y planilla y mira el IGV, los aportes y el resultado estimado del mes.';
+const tiras = [
+  { id: 'ventas', t: 'Ventas', max: 120000, paso: 500, v: 48000, d: 'sin IGV' },
+  { id: 'compras', t: 'Compras', max: 120000, paso: 500, v: 26000, d: 'con factura, sin IGV' },
+  { id: 'planilla', t: 'Planilla', max: 60000, paso: 100, v: 7200, d: 'sueldos brutos' },
+  { id: 'otros', t: 'Otros gastos', max: 40000, paso: 100, v: 3500, d: 'sin IGV que recuperar' },
+];
+const base = { ventas: 48000, compras: 26000, planilla: 7200, otros: 3500 };
+const r = calcula(base);
+const n: Record<string, number> = { ...base, ...r, beneficios: r.cargas - r.essalud };
+const s = (k: string) => 'S/ ' + Math.round(n[k]).toLocaleString('en-US');
+const cols = [['ventas', 'Ventas'], ['compras', 'Compras'], ['planilla', 'Planilla'], ['otros', 'Otros'], ['cargas', 'Cargas'], ['queda', 'Te queda']];
+---
+<Marco pagina="mesa" aviso={false}>
+  <section class="calc" data-calc>
+    <h1>Calcula tu mes</h1>
+    <div class="calc-r">
+      <h2 data-n="queda">Resultado estimado, antes de renta</h2>
+      <output class="calc-n" data-o="queda">{s('queda')}</output>
+      <div class="columnas" aria-hidden="true">{cols.map(([k, t]) => <div data-b={k} style={`--h:${n[k] / base.ventas}`}><b>{s(k)}</b><i></i><span>{t}</span></div>)}</div>
+    </div>
+    <div class="calc-f">
+      {tiras.map((t) => (
+        <div class="desl"><label for={`f-${t.id}`}>{t.t} <small>{t.d}</small></label>
+          <span class="exacto">S/ <input type="text" inputmode="numeric" data-x={t.id} value={t.v.toLocaleString('en-US')} aria-label={`${t.t}, monto exacto en soles`} /></span>
+          <input type="range" id={`f-${t.id}`} min="0" max={t.max} step={t.paso} value={t.v} data-f={t.id} /></div>
+      ))}
+      <fieldset><legend>Régimen de renta</legend><div class="opc">
+        {[['rer', 'RER'], ['rmt', 'MYPE Tributario'], ['general', 'General']].map(([v, t]) => <label><input type="radio" name="reg" value={v} checked={v === 'rmt'} /><span>{t}</span></label>)}
+      </div></fieldset>
+      <fieldset><legend>Gratificación y CTS</legend><div class="opc">
+        {[['micro', 'Microempresa'], ['pequena', 'Pequeña empresa'], ['completo', 'Régimen general']].map(([v, t]) => <label><input type="radio" name="lab" value={v} checked={v === 'pequena'} /><span>{t}</span></label>)}
+      </div></fieldset>
+      <button class="enl" type="button" data-cero>Volver al ejemplo</button>
+    </div>
+  </section>
+  <section class="detalle">
+    <h2 class="oculto">De dónde sale cada número</h2>
+    <dl>
+      <div><dt>IGV <span data-n="igv">por pagar</span></dt><dd><output data-o="igv">{s('igv')}</output><p>18 % de tus ventas menos 18 % de tus compras con factura. Si compras más de lo que vendes, queda crédito para el mes siguiente.</p></dd></div>
+      <div><dt>EsSalud</dt><dd><output data-o="essalud">{s('essalud')}</output><p>9 % de la planilla, lo paga la empresa. El aporte a ONP o AFP sale del sueldo del trabajador, por eso no suma aquí.</p></dd></div>
+      <div><dt>Renta a cuenta</dt><dd><output data-o="renta">{s('renta')}</output><p><span data-n="renta">1</span> % de tus ingresos netos. En el RER es 1.5 %, en el MYPE Tributario 1 % hasta 300 UIT al año y en el General 1.5 % como mínimo. Si tu coeficiente es mayor, se usa ese.</p></dd></div>
+      <div><dt>Gratificación y CTS</dt><dd><output data-o="beneficios">{s('beneficios')}</output><p>Se reparten por mes, con la bonificación de 9 % de la gratificación. La microempresa inscrita en el REMYPE no las paga y la pequeña paga la mitad.</p></dd></div>
+    </dl>
+    <div class="detalle-f"><div class="foto" data-v="40"><Medio clip="calculo" /></div><div><p>Cálculo orientativo: supone que todas tus ventas están gravadas con IGV y que tus compras dan derecho a crédito fiscal. No incluye retenciones, percepciones, saldos a favor anteriores ni el ajuste anual de renta.</p><a class="bt" href={ruta('contacto')}>Revisar mi mes con un contador</a></div></div>
+  </section>
+</Marco>
+<script>
+  import '../scripts/calc.js';
+</script>

@@ -1,0 +1,10 @@
+---
+ 
+import { media } from '../datos/sitio.js';
+interface Props { n: string; clip: string; columnas?: number; ancla?: string; class?: string }
+const { n, clip, columnas = 9, ancla = 'izq', class: clase = '' } = Astro.props;
+---
+<div class:list={['cifra', clase]} data-cifra={n} data-columnas={columnas} data-ancla={ancla} aria-hidden="true">
+  <video data-video muted loop playsinline preload="none" poster={media(`${clip}.jpg`)} src={media(`${clip}.mp4`)} tabindex="-1"></video>
+  <canvas></canvas>
+</div>

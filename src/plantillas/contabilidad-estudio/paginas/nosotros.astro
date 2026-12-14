@@ -1,0 +1,95 @@
+---
+import Marco from '../componentes/Marco.astro';
+import CabeceraPagina from '../componentes/CabeceraPagina.astro';
+import LlamadaFinal from '../componentes/LlamadaFinal.astro';
+import { ruta } from '../datos/sitio.js';
+
+export const titulo = 'Nosotros | Contabilidad';
+export const descripcion = 'Estudio contable que lleva la contabilidad, los impuestos y la planilla de MYPE y medianas empresas en el Perú.';
+---
+
+<Marco>
+  <CabeceraPagina
+    titular="Cuentas claras, <em>a tiempo</em> y explicadas"
+    frase="Somos un estudio contable que lleva la contabilidad, los impuestos y la planilla de MYPE y medianas empresas en el Perú. Desde hace veinte años ayudamos a nuestros clientes a cumplir con SUNAT y a entender sus números."
+    clip="reel-libros"
+    enlace={{ t: 'Conocer al equipo', href: ruta('equipo') }}
+  />
+
+  <section class="st-sec st-alt">
+    <div class="st-cols st-split">
+      <div class="st-col" style="--w:46%">
+        <div class="st-split-l">
+          <h2 class="fx-words">De dos contadores a un estudio con panel propio</h2>
+          <p class="st-lead fx fx-blur fx-up fx-d2">Empezamos como un estudio pequeño, con una idea fija: que cada cliente entendiera lo que firmaba y lo que pagaba. Con los años sumamos especialistas en tributación, planillas y estados financieros.</p>
+          <p class="st-lead fx fx-blur fx-up fx-d3">Hoy combinamos ese oficio con automatizaciones propias que descargan tus comprobantes de SUNAT, los cruzan con tus bancos y te avisan antes de cada vencimiento.</p>
+        </div>
+      </div>
+      <div class="st-col" style="--w:54%">
+        <ul class="st-tl">
+          <li><strong>2006</strong>Fundación del estudio en Lima con dos contadores públicos colegiados.</li>
+          <li><strong>2012</strong>Creación del área laboral para llevar planillas y beneficios sociales.</li>
+          <li><strong>2017</strong>Primeras automatizaciones propias para descargar y cruzar comprobantes electrónicos.</li>
+          <li><strong>2023</strong>Lanzamiento del panel del cliente.</li>
+          <li><strong>2026</strong>Seis servicios con un solo equipo y un panel para cada cliente.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-sec">
+    <div class="st-head">
+      <h2 class="fx-words">Misión, visión y valores</h2>
+    </div>
+    <div class="st-trio fx-stagger fx-up">
+      <div class="st-tri">
+        <h3>Misión</h3>
+        <p>Que cada empresa que atendemos cumpla con SUNAT a tiempo y entienda sus números para decidir mejor.</p>
+      </div>
+      <div class="st-tri">
+        <h3>Visión</h3>
+        <p>Ser el estudio contable de referencia para las MYPE y medianas empresas del Perú, con la tecnología al servicio del criterio del contador.</p>
+      </div>
+      <div class="st-tri">
+        <h3>Valores</h3>
+        <p>Reserva, honestidad, claridad y puntualidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-sec st-dark">
+    <p class="st-say st-read">Te decimos lo que vemos en tus cuentas, aunque no sea lo que esperas oír.</p>
+  </section>
+
+  <section class="st-sec">
+    <div class="st-head">
+      <h2 class="fx-words">Trabajamos con las normas peruanas vigentes</h2>
+      <p class="st-lead fx fx-blur fx-up fx-d2">Las citamos por su nombre para que sepas con qué reglas se lleva tu contabilidad.</p>
+    </div>
+    <div class="st-list fx-stagger fx-up">
+      <div class="st-li">
+        <h3>Código Tributario</h3>
+        <p>TUO aprobado por D.S. N.° 133-2013-EF: obligaciones, plazos, infracciones y la relación con SUNAT.</p>
+      </div>
+      <div class="st-li">
+        <h3>IGV y renta</h3>
+        <p>TUO de la Ley del IGV (D.S. N.° 055-99-EF) y TUO de la Ley del Impuesto a la Renta (D.S. N.° 179-2004-EF).</p>
+      </div>
+      <div class="st-li">
+        <h3>PCGE y NIIF</h3>
+        <p>Plan Contable General Empresarial y NIIF oficializadas por el Consejo Normativo de Contabilidad.</p>
+      </div>
+      <div class="st-li">
+        <h3>Ley N.° 29733</h3>
+        <p>Protección de datos personales: tu información y la de tus trabajadores se trata con reserva.</p>
+      </div>
+    </div>
+  </section>
+
+  <LlamadaFinal
+    titular="Conoce al equipo que llevará tus cuentas"
+    frase="Cada cliente tiene un contador responsable y un equipo estable de un año a otro."
+    boton={{ t: 'Conocer al equipo', href: ruta('equipo') }}
+    clips={[{ clip: 'reel-libros' }]}
+  />
+</Marco>

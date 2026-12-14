@@ -1,0 +1,19 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Tapa from '../componentes/Tapa.astro';
+
+export const titulo = 'Libro de reclamaciones | Triplicado';
+export const descripcion = 'Texto de muestra del libro de reclamaciones.';
+---
+
+<Marco pagina="libro-de-reclamaciones" aviso={false}>
+  <Tapa lomo="Reclamaciones" titular="Libro de reclamaciones" frase="Texto de muestra. Antes de publicar, enlaza aquí el Libro de Reclamaciones virtual de tu estudio." />
+  <section class="sec legal">
+    <h2>Qué es</h2>
+    <p>El Código de Protección y Defensa del Consumidor (Ley N.° 29571) pide a los proveedores contar con un Libro de Reclamaciones, físico o virtual, donde puedes registrar un reclamo o una queja.</p>
+    <h2>Qué debe tener el libro real</h2>
+    <p>Los datos del proveedor y del consumidor, el detalle del reclamo o la queja, el pedido del consumidor y una copia de la hoja para quien la registra, con el formato y los plazos que fijan la ley y su reglamento.</p>
+    <h2>Mientras tanto</h2>
+    <p>Este sitio es de muestra y todavía no recibe reclamos.</p>
+  </section>
+</Marco>

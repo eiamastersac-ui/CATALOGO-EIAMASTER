@@ -1,0 +1,23 @@
+{
+  "titulo": "Triplicado",
+  "categoria": "contabilidad",
+  "descripcion": "Estudio contable en 18 páginas: un estante de archivadores con video que se abren, un color por página y una herramienta para probar cada servicio.",
+  "thumbnail": "/previews/contabilidad-triplicado.jpg",
+  "tags": [
+    "contabilidad",
+    "multipágina",
+    "interactivo",
+    "video",
+    "gsap"
+  ],
+  "paleta": [
+    "#5a1236",
+    "#f7a8c4",
+    "#ffd550",
+    "#9fcdf0"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "moderno",
+  "orden": 3
+}

@@ -1,0 +1,25 @@
+---
+ 
+import Video from '../componentes/Video.astro';
+import Pieza from '../componentes/Pieza.astro';
+import { rasga } from '../dibujo/papel.js';
+const t = [
+  { clip: 'v-caja', h: 'Juntar', p: 'Nos mandas fotos de tus boletas por WhatsApp y nosotros bajamos tus facturas de SUNAT.', n: 'días 1 al 5', alt: 'Mano que ordena monedas junto a una libreta' },
+  { clip: 'v-renta', h: 'Cortar', p: 'Separamos lo que sustenta gasto, lo que da crédito fiscal y lo que es de tu casa.', n: 'días 6 al 10', alt: 'Persona que calcula con un lapicero en la mano' },
+  { clip: 'v-estados', h: 'Pegar', p: 'Cada cosa va a su registro, se declara y te llega una hoja con el resumen.', n: 'antes de vencer', alt: 'Calculadora sobre una hoja con gráficos' },
+];
+---
+
+<section class="oficio" data-grupo>
+  <h2>Contabilidad hecha a mano, declarada en línea</h2>
+  <ol>
+    {t.map((x, i) => (
+      <li data-pega>
+        <i class="cinta" aria-hidden="true"></i>
+        <div class="of-v" style={`clip-path:${rasga(30 + i, 'tblr', 14, 22)}`}><Video clip={x.clip} alt={x.alt} /></div>
+        <h3>{x.h}</h3><p>{x.p}</p><span class="mano">{x.n}</span>
+      </li>
+    ))}
+  </ol>
+  <Pieza id="lapicero" clase="of-l" />
+</section>

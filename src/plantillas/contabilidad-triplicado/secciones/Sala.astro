@@ -1,0 +1,14 @@
+---
+ 
+import Medio from '../componentes/Medio.astro';
+import { ruta } from '../datos/sitio.js';
+---
+
+<section class="sala">
+  <div class="sala-v"><Medio clip="band-oficina" /></div>
+  <div class="sala-t">
+    <h2>El resultado del mes te lo explicamos en persona</h2>
+    <p>Media hora con tus números sobre la mesa: qué vendiste, qué gastaste y qué impuestos vienen.</p>
+    <a class="bt" href={ruta('metodologia')}>Ver cómo trabajamos un mes</a>
+  </div>
+</section>

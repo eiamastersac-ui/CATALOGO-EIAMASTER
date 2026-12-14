@@ -1,0 +1,43 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Medio from '../componentes/Medio.astro';
+import Volver from '../componentes/Volver.astro';
+import { servicios } from '../datos/servicios.js';
+
+export const titulo = 'Servicios | Vuelto';
+export const descripcion = 'Seis servicios contables. Presiona una tecla y sale el detalle: qué recibes, qué necesitamos y cómo trabajamos.';
+---
+<Marco pagina="servicios">
+  <section class="deptos" data-deptos data-ocupa>
+    <div class="dep-i">
+      <Volver />
+      <h1>Presiona un servicio y sale su ticket</h1>
+      <div class="dep-k" role="tablist" aria-label="Servicios">
+        {servicios.map((s, i) => <button class="tecla" type="button" role="tab" id={`k-${s.id}`} aria-controls={`s-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} aria-pressed={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-dep={s.id}>{s.nombre}</button>)}
+      </div>
+    </div>
+    <div class="dep-d">
+      {servicios.map((s, i) => (
+        <article class="papel dep-t" id={`s-${s.id}`} role="tabpanel" aria-labelledby={`k-${s.id}`} data-panel={s.id} data-off={i === 0 ? undefined : ''}>
+          <div class="dep-v"><Medio clip={s.clip} alt={s.alt} /></div>
+          <h2>{s.nombre}</h2>
+          <p class="bajada">{s.corto}</p>
+          <div class="dep-2">
+            <div><h3>Recibes</h3><ul>{s.entrega.map((e) => <li>{e}</li>)}</ul></div>
+            <div><h3>Necesitamos</h3><ul>{s.pide.map((e) => <li>{e}</li>)}</ul></div>
+          </div>
+          <hr class="corte" />
+          <h3>Cómo avanza</h3>
+          <dl>{s.pasos.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+          <hr class="corte" />
+          <h3>{s.duda[0]}</h3>
+          <p>{s.duda[1]}</p>
+          <button class="tecla grande-t" type="button" data-agrega={s.id} aria-pressed="false">Agregar a mi pedido</button>
+        </article>
+      ))}
+    </div>
+  </section>
+</Marco>
+<script>
+  import '../scripts/servicios.js';
+</script>

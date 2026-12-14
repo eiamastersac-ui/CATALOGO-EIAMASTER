@@ -1,0 +1,15 @@
+---
+ 
+import Medio from '../componentes/Medio.astro';
+import { origenes } from '../datos/red.js';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="partida" data-ocupa>
+  <i class="parada" data-via data-via-x="izq" aria-hidden="true"></i>
+  <div class="cont">
+    <h2>¿En qué estación está tu empresa?</h2>
+    <p>Elige una y te trazamos el recorrido con paradas y fechas.</p>
+    <ul>{origenes.map((o) => <li><a href={`${ruta('ruta')}?de=${o.id}`}><b>{o.t}</b><span>{o.d}</span><svg viewBox="0 0 24 20" width="30" aria-hidden="true"><path d="m13 1 9 9-9 9M22 10H1" fill="none" stroke="currentColor" stroke-width="3.2" /></svg></a></li>)}</ul>
+    <div class="ventana"><Medio clip="acuerdo" alt="Dos personas se dan la mano en una oficina" /></div>
+  </div>
+</section>

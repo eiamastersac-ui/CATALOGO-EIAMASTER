@@ -1,0 +1,30 @@
+---
+const banco = [
+  { id: 'a', f: '03 nov', t: 'Abono transferencia', m: '2,360.00' },
+  { id: 'b', f: '07 nov', t: 'Abono transferencia', m: '8,800.00' },
+  { id: 'c', f: '12 nov', t: 'Pago a proveedor', m: '(590.00)' },
+  { id: 'd', f: '30 nov', t: 'Mantenimiento de cuenta', m: '(15.00)' },
+];
+const docs = [
+  { id: 'c', t: 'Factura de compra E001-77', m: '590.00' },
+  { id: 'd', t: 'Estado de cuenta del banco', m: '15.00' },
+  { id: 'b', t: 'Factura de venta F001-482', m: '10,000.00' },
+  { id: 'a', t: 'Factura de venta F001-480', m: '2,360.00' },
+];
+---
+
+<div class="conc" data-conciliar>
+  <div>
+    <h3>Banco</h3>
+    <ul>{banco.map((b) => <li><button type="button" data-b={b.id} aria-pressed="false"><span>{b.f}</span><span>{b.t}</span><b class="num">{b.m}</b></button></li>)}</ul>
+  </div>
+  <div>
+    <h3>Comprobantes</h3>
+    <ul>{docs.map((d) => <li><button type="button" data-d={d.id} aria-pressed="false"><span>{d.t}</span><b class="num">{d.m}</b></button></li>)}</ul>
+  </div>
+  <p class="pista" aria-live="polite">Elige un movimiento del banco y luego su comprobante. Quedan 4 por conciliar.</p>
+</div>
+
+<script>
+  import '../scripts/conciliar.js';
+</script>

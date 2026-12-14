@@ -1,0 +1,18 @@
+---
+ 
+interface Props {
+  nombre: string;
+}
+---
+
+<fieldset class="digitos">
+  <legend class="oculto">Último dígito de tu RUC</legend>
+  {
+    Array.from({ length: 10 }, (_, n) => (
+      <label>
+        <input type="radio" name={Astro.props.nombre} value={n} />
+        <span>{n}</span>
+      </label>
+    ))
+  }
+</fieldset>

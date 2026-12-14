@@ -1,0 +1,12 @@
+{
+  "titulo": "Canal 621",
+  "categoria": "contabilidad",
+  "descripcion": "Estudio contable moderno y sobrio: titulares enormes que cruzan por detrás y por delante de una persona recortada en video, planos que se superponen al bajar y una calculadora que reparte tu mes en vivo.",
+  "thumbnail": "/previews/contabilidad-control.jpg",
+  "tags": ["contabilidad", "multipágina", "interactivo", "video", "gsap"],
+  "paleta": ["#e8e8e9", "#0d0d0d", "#f53b0c", "#ffffff"],
+  "destacada": false,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 7
+}

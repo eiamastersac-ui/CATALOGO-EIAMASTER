@@ -1,0 +1,10 @@
+---
+ 
+import { media } from '../datos/sitio.js';
+const medidas: Record<string, [number, number]> = { lapicero: [598, 650], calculadora: [840, 389], grapadora: [396, 295], apreton: [1020, 426], moneda: [334, 334], moneda2: [273, 230], papeles: [940, 580], senora: [940, 566], senor: [860, 453], hojas: [860, 532], tableta: [860, 606], tecla: [680, 955], notas: [800, 420] };
+interface Props { id: string; alt?: string; clase?: string; estilo?: string; mueve?: boolean; [k: string]: unknown }
+const { id, alt = '', clase = '', estilo, mueve = true, ...r } = Astro.props;
+const [w, h] = medidas[id] ?? [800, 500];
+---
+
+<div class:list={['pz', clase]} style={estilo} {...r}><img src={media(`${id}.webp`)} alt={alt} width={w} height={h} loading="lazy" draggable="false" data-mueve={mueve ? '' : undefined} /></div>

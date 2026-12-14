@@ -1,0 +1,27 @@
+---
+
+import Medio from './Medio.astro';
+import Digitos from './Digitos.astro';
+import { ruta } from '../datos/sitio.js';
+---
+
+<aside class="aviso fuera" data-aviso aria-labelledby="aviso-t">
+  <div class="aviso-m"><Medio clip="promo-sunat" decorativo /></div>
+  <div class="aviso-top">
+    <h2 id="aviso-t">¿Cuándo vence tu próxima declaración?</h2>
+    <button class="aviso-x" type="button" aria-label="Cerrar el aviso">
+      <svg viewBox="0 0 16 16" width="16" fill="none" stroke="currentColor" stroke-width="2.500" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"></path></svg>
+    </button>
+  </div>
+  <div class="aviso-in">
+    <p>Toca el último dígito de tu RUC.</p>
+    <Digitos nombre="ruc-aviso" />
+    <div class="aviso-res" aria-live="polite" hidden></div>
+    <a class="bt" href={ruta('contacto')}>Que la presente un contador</a>
+  </div>
+</aside>
+<button class="aviso-ver" type="button" hidden>Mi vencimiento</button>
+
+<script>
+  import '../scripts/aviso.js';
+</script>

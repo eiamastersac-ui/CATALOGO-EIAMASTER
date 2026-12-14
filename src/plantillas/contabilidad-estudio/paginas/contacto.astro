@@ -1,0 +1,47 @@
+---
+import Marco from '../componentes/Marco.astro';
+import CabeceraPagina from '../componentes/CabeceraPagina.astro';
+import FormularioContacto from '../componentes/FormularioContacto.astro';
+
+export const titulo = 'Contacto | Contabilidad';
+export const descripcion = 'Solicita una propuesta o agenda una reunión con el estudio contable.';
+---
+
+<Marco>
+  <CabeceraPagina
+    titular="Hablemos de tu <em>contabilidad</em>"
+    frase="Cuéntanos qué necesitas y te responderemos en menos de 24 horas laborables con los siguientes pasos."
+  />
+
+  <section class="st-sec st-alt">
+    <div class="st-cols st-contact">
+      <div class="st-col" style="--w:38%">
+        <div class="st-list st-list-stack fx-stagger fx-up">
+          <div class="st-li">
+            <h3>Escríbenos</h3>
+            <p><a href="mailto:contacto@contabilidad.test">contacto@contabilidad.test</a></p>
+          </div>
+          <div class="st-li">
+            <h3>Llámanos</h3>
+            <p>+51 1 000 0000 (número de muestra)</p>
+          </div>
+          <div class="st-li">
+            <h3>Visítanos</h3>
+            <p>Av. de muestra 123, Miraflores, Lima</p>
+          </div>
+          <div class="st-li">
+            <h3>Horario</h3>
+            <p>Lunes a viernes, de 9:00 a 18:00</p>
+          </div>
+        </div>
+      </div>
+      <div class="st-col" style="--w:62%">
+        <div class="st-formcard fx fx-up fx-d2">
+          <h3>Solicita una propuesta</h3>
+          <p>Te responderemos en menos de 24 horas laborables. Los campos con * son obligatorios.</p>
+          <FormularioContacto />
+        </div>
+      </div>
+    </div>
+  </section>
+</Marco>

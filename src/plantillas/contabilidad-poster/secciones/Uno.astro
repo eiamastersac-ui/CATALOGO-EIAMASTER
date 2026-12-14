@@ -1,0 +1,14 @@
+---
+import Cifra from '../componentes/Cifra.astro';
+import Medio from '../componentes/Medio.astro';
+import { ruta } from '../datos/sitio.js';
+---
+<section class="panel p1" data-panel>
+  <div class="p1-m"><Medio clip="reunion" /></div>
+  <Cifra n="1" clip="calculo" columnas={5} />
+  <div class="p1-t">
+    <h2>Un contador con nombre para todo tu caso</h2>
+    <p>Elige día y hora. Te llama la misma persona que luego firma tus declaraciones.</p>
+    <p class="acc"><a class="bot lleno" href={ruta('contacto')}>Elegir una hora</a><a class="bot" href={ruta('nosotros')}>Ver quién hace qué</a></p>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+ 
+import { servicios } from '../datos/servicios.js';
+import { media, ruta } from '../datos/sitio.js';
+import { rasga } from '../dibujo/papel.js';
+---
+
+<section class="tiras">
+  <h2>Seis tiras, escoge la tuya</h2>
+  <ul>
+    {servicios.map((s, i) => (
+      <li><a href={`${ruta('servicios')}#${s.id}`} class={`c-${s.color}`} style={`--ras:${rasga(60 + i, 'r', 24, 16)};--d:${[0, 6, 2, 9, 4, 11][i]}%`}><strong>{s.nombre}</strong><span class="mano">{s.nota}</span><img src={media(`${s.recorte}.webp`)} alt="" loading="lazy" width="260" height="160" /></a></li>
+    ))}
+  </ul>
+</section>

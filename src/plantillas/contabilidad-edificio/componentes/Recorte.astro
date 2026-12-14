@@ -1,0 +1,8 @@
+---
+ 
+import { media } from '../datos/sitio.js';
+interface Props { clip: string; alt: string; w: number; h: number; class?: string }
+const { clip, alt, w, h, class: c } = Astro.props;
+---
+
+<img class:list={['recorte', c]} src={media(`${clip}.webp`)} data-alfa={media(`${clip}.webm`)} alt={alt} width={w} height={h} />

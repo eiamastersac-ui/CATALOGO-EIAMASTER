@@ -1,0 +1,11 @@
+---
+ 
+interface Props { texto: string; tag?: string; clase?: string }
+const { texto, tag: Tag = 'h1', clase = '' } = Astro.props;
+let n = 0;
+---
+
+<Tag class:list={['letras', clase]}>
+  <span class="sr">{texto}</span>
+  <span aria-hidden="true" class="letras-v">{texto.split('|').map((linea) => <span class="linea">{linea.trim().split(' ').map((p) => <span class="pal">{[...p].map((l) => { const k = (n++ * 7) % 11; return <i class={`l l${k}`}>{l}</i>; })}</span>)}</span>)}</span>
+</Tag>

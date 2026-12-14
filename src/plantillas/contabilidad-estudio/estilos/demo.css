@@ -1,0 +1,83 @@
+html.pa-lock,html.pa-lock body{overflow:hidden!important}
+:where(.tpl-contabilidad-estudio) .pa{max-width:none!important;margin:0!important;--ink:#0E1A16;--cream:#F3EEE4;--paper:#FFFDF8;--mut:#68766F;--line:rgba(14,26,22,.1);--mint:#BDEBD3;--apri:#FF9B6A;--jade:#2F8F6F;
+  --ease:cubic-bezier(.22,1,.36,1);--spring:linear(0,.007,.028 2.4%,.113 5.1%,.45 11.6%,.682 16.9%,.837 22.2%,.938 28%,.993 34.5%,1.019 41.4%,1.026 49.5%,1.012 64.5%,1.003 79.6%,1);
+  --serif:"Literata",Georgia,serif;position:fixed;left:0;right:0;bottom:0;top:0px;z-index:99990;
+  font-family:"Manrope",system-ui,sans-serif;color:var(--ink);background:var(--cream);text-align:left}
+:where(.tpl-contabilidad-estudio) .pa *,:where(.tpl-contabilidad-estudio) .pa *::before,:where(.tpl-contabilidad-estudio) .pa *::after{box-sizing:border-box}
+:where(.tpl-contabilidad-estudio) :where(.pa) :is(h1,p,ul){margin:0;padding:0}
+:where(.tpl-contabilidad-estudio) :where(.pa) ul{list-style:none}
+:where(.tpl-contabilidad-estudio) .pa>div{position:absolute;inset:0}
+ 
+:where(.tpl-contabilidad-estudio) .pa-logo{position:relative;display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;letter-spacing:-.04em}
+:where(.tpl-contabilidad-estudio) .pa-mark{width:40px;height:40px;border-radius:50%;flex:none;background:conic-gradient(from 200deg,var(--jade),var(--mint),var(--apri),var(--jade));
+  -webkit-mask:radial-gradient(circle,transparent 40%,#000 43%);mask:radial-gradient(circle,transparent 40%,#000 43%);animation:pa-turn 6s linear infinite}
+@keyframes pa-turn{to{transform:rotate(360deg)}}
+:where(.tpl-contabilidad-estudio) .pa-loader .pa-mark{animation:pa-pop 1s var(--spring) both,pa-turn 6s linear infinite}
+@keyframes pa-pop{from{transform:scale(0) rotate(-90deg)}}
+:where(.tpl-contabilidad-estudio) .pa-word{display:inline-block;clip-path:inset(0 100% 0 0);animation:pa-wipe 1s .35s var(--ease) forwards}
+@keyframes pa-wipe{to{clip-path:inset(0 0 0 0)}}
+:where(.tpl-contabilidad-estudio) .pa-logo-sm{font-size:18px;gap:10px}:where(.tpl-contabilidad-estudio) .pa-logo-sm .pa-mark{width:24px;height:24px}
+
+:where(.tpl-contabilidad-estudio) .pa-loader{display:grid;place-content:center;justify-items:start;gap:30px;background:var(--ink);color:var(--cream);z-index:5;transition:clip-path 1s var(--ease);clip-path:inset(0 0 0 0)}
+:where(.tpl-contabilidad-estudio) .pa-loader>*{position:relative}
+:where(.tpl-contabilidad-estudio) .pa:not([data-state="loading"]) .pa-loader{clip-path:inset(0 0 100% 0);pointer-events:none}
+:where(.tpl-contabilidad-estudio) .pa-bar{width:min(340px,72vw);height:4px;border-radius:4px;background:rgba(243,238,228,.12);overflow:hidden}
+:where(.tpl-contabilidad-estudio) .pa-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--mint),var(--apri));transition:width .6s var(--spring)}
+:where(.tpl-contabilidad-estudio) .pa-steps{display:grid;gap:11px;min-width:min(340px,72vw);font-size:14px;color:rgba(243,238,228,.45)}
+:where(.tpl-contabilidad-estudio) .pa-steps li{display:flex;align-items:center;gap:12px;opacity:.4;transform:translateY(6px);transition:opacity .5s,transform .6s var(--spring),color .5s}
+:where(.tpl-contabilidad-estudio) .pa-steps li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px rgba(243,238,228,.3);transition:background .4s,box-shadow .4s}
+:where(.tpl-contabilidad-estudio) .pa-steps li.is-run{opacity:1;transform:none;color:var(--cream)}
+:where(.tpl-contabilidad-estudio) .pa-steps li.is-run::before{box-shadow:none;border:2px solid var(--mint);border-top-color:transparent;animation:pa-spin .8s linear infinite}
+:where(.tpl-contabilidad-estudio) .pa-steps li.is-ok{opacity:1;transform:none;color:rgba(243,238,228,.7)}
+:where(.tpl-contabilidad-estudio) .pa-steps li.is-ok::before{box-shadow:none;background:var(--mint) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1A16' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='m6 12.5 4 4L18 8'/></svg>") center/12px no-repeat}
+@keyframes pa-spin{to{transform:rotate(360deg)}}
+ 
+:where(.tpl-contabilidad-estudio) .pa-pick{overflow:auto;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+:where(.tpl-contabilidad-estudio) .pa[data-state="pick"] .pa-pick{opacity:1;visibility:visible}
+:where(.tpl-contabilidad-estudio) .pa-top{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:22px clamp(18px,4vw,48px)}
+:where(.tpl-contabilidad-estudio) .pa-chip{font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+:where(.tpl-contabilidad-estudio) .pa-exit{margin-left:auto;font-size:14px;font-weight:700;color:var(--ink)!important;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat,linear-gradient(rgba(14,26,22,.25),rgba(14,26,22,.25)) 0 100%/100% 1px no-repeat;padding-bottom:3px;transition:background-size .5s var(--ease)}
+:where(.tpl-contabilidad-estudio) .pa-exit:hover{background-size:100% 1.5px,100% 1px}
+:where(.tpl-contabilidad-estudio) .pa-pick-in{position:relative;z-index:1;width:min(1220px,92%);margin:clamp(16px,4vh,48px) auto 60px}
+:where(.tpl-contabilidad-estudio) .pa-pick h1{max-width:14em;font-size:clamp(2.4rem,5.4vw,4.6rem);font-weight:800;letter-spacing:-.045em;line-height:1}
+:where(.tpl-contabilidad-estudio) .pa-lead{max-width:36em;margin-top:18px!important;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.6;color:var(--mut)}
+:where(.tpl-contabilidad-estudio) .pa-note{margin-top:28px!important;font-size:13px;color:var(--mut)}
+:where(.tpl-contabilidad-estudio) .pa-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin-top:clamp(28px,5vh,48px)}
+:where(.tpl-contabilidad-estudio) .pa-card{--c:var(--jade);--cs:#D3EFE2;position:relative;display:flex;flex-direction:column;gap:14px;min-height:270px;padding:24px;border-radius:28px;border:0;text-align:left;cursor:pointer;
+  font:inherit;color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),0 24px 44px -36px rgba(14,26,22,.6);
+  overflow:hidden;isolation:isolate;opacity:0;transform:translateY(26px);transition:transform .7s var(--spring),box-shadow .6s var(--ease),color .45s}
+:where(.tpl-contabilidad-estudio) .pa[data-state="pick"] .pa-card{animation:pa-rise .9s var(--ease) forwards;animation-delay:calc(.15s + var(--i) * 90ms)}
+@keyframes pa-rise{to{opacity:1;transform:none}}
+:where(.tpl-contabilidad-estudio) .pa-card.is-shown{opacity:1;transform:none;animation:none!important}
+:where(.tpl-contabilidad-estudio) .pa-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(110% 90% at 100% 0%,color-mix(in srgb,var(--c) 60%,transparent),transparent 60%),var(--ink);clip-path:circle(0% at var(--mx,50%) var(--my,100%));transition:clip-path .75s var(--ease)}
+:where(.tpl-contabilidad-estudio) .pa-card:hover,:where(.tpl-contabilidad-estudio) .pa-card:focus-visible{transform:translateY(-6px);box-shadow:0 34px 56px -32px rgba(14,26,22,.7);color:var(--cream);outline:none}
+:where(.tpl-contabilidad-estudio) .pa-card:hover::before,:where(.tpl-contabilidad-estudio) .pa-card:focus-visible::before{clip-path:circle(150% at var(--mx,50%) var(--my,100%))}
+:where(.tpl-contabilidad-estudio) .pa-card-top{display:flex;align-items:center;justify-content:space-between}
+:where(.tpl-contabilidad-estudio) .pa-card-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:17px;background:var(--cs);color:color-mix(in srgb,var(--c) 70%,#0E1A16);transition:background .45s,color .45s,transform .7s var(--spring)}
+:where(.tpl-contabilidad-estudio) .pa-card:hover .pa-card-ic{background:var(--c);color:#fff;transform:rotate(-8deg) scale(1.05)}
+:where(.tpl-contabilidad-estudio) .pa-card strong{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+:where(.tpl-contabilidad-estudio) .pa-card p{font-size:14px;line-height:1.55;color:var(--mut);transition:color .45s}
+:where(.tpl-contabilidad-estudio) .pa-card:hover p{color:rgba(243,238,228,.7)}
+:where(.tpl-contabilidad-estudio) .pa-card-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px dashed var(--line);transition:border-color .45s}
+:where(.tpl-contabilidad-estudio) .pa-card:hover .pa-card-foot{border-color:rgba(243,238,228,.2)}
+:where(.tpl-contabilidad-estudio) .pa-card-foot b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.02em;line-height:1}
+:where(.tpl-contabilidad-estudio) .pa-card-foot small{display:block;margin-top:4px;font-size:12px;color:var(--mut);transition:color .45s}
+:where(.tpl-contabilidad-estudio) .pa-card:hover .pa-card-foot small{color:rgba(243,238,228,.6)}
+:where(.tpl-contabilidad-estudio) .pa-go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none;background:var(--ink);color:var(--cream);transition:transform .6s var(--spring),background .45s}
+:where(.tpl-contabilidad-estudio) .pa-card:hover .pa-go{background:var(--c);transform:translateX(4px) rotate(-45deg)}
+ 
+:where(.tpl-contabilidad-estudio) .pa-app{overflow:auto;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+:where(.tpl-contabilidad-estudio) .pa[data-state="app"] .pa-app{opacity:1;visibility:visible}
+:where(.tpl-contabilidad-estudio) .pa-app .pc{border-radius:0;min-height:100%;box-shadow:none;padding:clamp(8px,1.4vw,18px)}
+:where(.tpl-contabilidad-estudio) .pa-app .pc-toast{position:fixed}
+:where(.tpl-contabilidad-estudio) .pa-switch{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;border:0;margin-right:8px;transition:transform .5s var(--spring),box-shadow .3s}
+:where(.tpl-contabilidad-estudio) .pa-switch:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--ink)}
+:where(.tpl-contabilidad-estudio) .pa-out{margin-right:6px;padding:0 6px;font-size:12.5px;font-weight:700;white-space:nowrap;color:rgba(243,238,228,.7)!important;text-decoration:none;transition:color .3s}
+:where(.tpl-contabilidad-estudio) .pa-out:hover{color:#F3EEE4!important}
+ 
+:where(.tpl-contabilidad-estudio) .pa>.pa-zoom{inset:auto;display:none;place-items:center;background:var(--ink);color:var(--cream);z-index:6;border-radius:28px;font-size:15px;font-weight:700}
+:where(.tpl-contabilidad-estudio) .pa-zoom span{display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .3s}
+:where(.tpl-contabilidad-estudio) .pa-zoom span::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--mint);border-top-color:transparent;animation:pa-spin .8s linear infinite}
+:where(.tpl-contabilidad-estudio) .pa-zoom.is-on span{opacity:1}
+@media(max-width:600px){:where(.tpl-contabilidad-estudio) .pa-chip{display:none}:where(.tpl-contabilidad-estudio) .pa-switch span{display:none}:where(.tpl-contabilidad-estudio) .pa-switch{padding:0 13px}:where(.tpl-contabilidad-estudio) .pa-out{display:none}}
+@media(prefers-reduced-motion:reduce){:where(.tpl-contabilidad-estudio) .pa *,:where(.tpl-contabilidad-estudio) .pa *::before,:where(.tpl-contabilidad-estudio) .pa *::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}

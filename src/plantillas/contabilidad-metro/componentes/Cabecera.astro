@@ -1,0 +1,20 @@
+---
+ 
+import { marca, menu, ruta } from '../datos/sitio.js';
+interface Props { pagina: string }
+const { pagina } = Astro.props;
+---
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href={ruta()} aria-label={`${marca.nombre}, ir a Inicio`}>
+      <svg viewBox="0 0 54 34" width="54" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="#fff" stroke="#15171a" stroke-width="8" /><circle cx="37" cy="17" r="12" fill="none" stroke="#15171a" stroke-width="8" /><circle cx="37" cy="17" r="12" fill="none" stroke="#ffd200" stroke-width="3.5" /></svg>
+      <span>{marca.nombre}</span>
+    </a>
+    <a class="cab-ini" href={ruta()} aria-current={pagina === '' ? 'page' : undefined}>Inicio</a>
+    <button class="cab-m" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" aria-label="Principal">
+      <ol>{menu.map((m) => <li><a href={ruta(m.id)} aria-current={m.id === pagina ? 'page' : undefined}><span>{m.t}</span><i aria-hidden="true"></i></a></li>)}</ol>
+      <div class="cab-tren" data-cab-tren aria-hidden="true"><svg viewBox="0 0 64 24" width="64"><rect x="1.5" y="1.5" width="61" height="21" rx="7" fill="#15171a" /><path d="M9 7h11v10H9zM25 7h11v10H25zM41 7h11q6 5 0 10H41z" fill="#ffd200" /></svg></div>
+    </nav>
+  </div>
+</header>

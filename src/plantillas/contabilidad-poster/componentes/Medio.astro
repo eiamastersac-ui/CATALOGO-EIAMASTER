@@ -1,0 +1,7 @@
+---
+import { media, alt as textos } from '../datos/sitio.js';
+interface Props { clip: string; decorativo?: boolean }
+const { clip, decorativo = false } = Astro.props;
+const alt = decorativo ? '' : ((textos as Record<string, string>)[clip] ?? '');
+---
+<video class="medio" data-video muted loop playsinline preload="none" poster={media(`${clip}.jpg`)} src={media(`${clip}.mp4`)} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'}></video>

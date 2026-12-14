@@ -1,0 +1,53 @@
+---
+ 
+import { servicios } from '../datos/servicios.js';
+import { ruta } from '../datos/sitio.js';
+---
+
+<form
+  class="st-form-c"
+  aria-label="Solicita una propuesta"
+  data-formulario
+  data-gracias="Formulario de muestra: los datos están bien, pero no se envió ningún mensaje."
+  novalidate
+>
+  <div class="st-form">
+    <label>
+      <span>Nombre *</span>
+      <span class="st-campo"><input type="text" name="nombre" autocomplete="name" maxlength="400" placeholder="Tu nombre" required /></span>
+    </label>
+    <label>
+      <span>Empresa</span>
+      <span class="st-campo"><input type="text" name="empresa" autocomplete="organization" maxlength="400" placeholder="Razón social o nombre comercial" /></span>
+    </label>
+    <label>
+      <span>Correo *</span>
+      <span class="st-campo"><input type="email" name="correo" autocomplete="email" maxlength="400" placeholder="nombre@empresa.pe" required /></span>
+    </label>
+    <label>
+      <span>Servicio</span>
+      <span class="st-campo">
+        <select name="servicio">
+          {servicios.map((s) => <option>{s.nombre}</option>)}
+          <option>Otro</option>
+        </select>
+      </span>
+    </label>
+    <label class="full">
+      <span>Mensaje *</span>
+      <span class="st-campo"><textarea name="mensaje" rows="4" maxlength="2000" placeholder="Cuéntanos qué necesitas: régimen, trabajadores, comprobantes al mes" required></textarea></span>
+    </label>
+    <div class="full st-consent st-campo">
+      <label>
+        <input type="checkbox" name="privacidad" value="1" required />
+        <span>He leído la <a href={ruta('politica-de-privacidad')}>política de privacidad</a> y acepto que usen mis datos para responderme.</span>
+      </label>
+    </div>
+    <div class="full"><button class="st-enviar" type="submit">Enviar solicitud</button></div>
+  </div>
+  <div class="st-respuesta" role="status" hidden></div>
+</form>
+
+<script>
+  import '../scripts/formularios.js';
+</script>

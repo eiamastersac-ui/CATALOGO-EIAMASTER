@@ -1,0 +1,41 @@
+---
+ 
+---
+
+<form class="soc" data-sociedad>
+  <fieldset>
+    <legend>¿Cuántos dueños tendrá?</legend>
+    <label><input type="radio" name="n" value="1" /><span>Solo yo</span></label>
+    <label><input type="radio" name="n" value="2" checked /><span>De 2 a 20</span></label>
+    <label><input type="radio" name="n" value="21" /><span>Más de 20</span></label>
+  </fieldset>
+  <fieldset>
+    <legend>¿Piensas sumar o cambiar socios más adelante?</legend>
+    <label><input type="radio" name="c" value="si" checked /><span>Sí, es probable</span></label>
+    <label><input type="radio" name="c" value="no" /><span>No, quedamos los mismos</span></label>
+  </fieldset>
+  <div class="soc-r" aria-live="polite"><h3></h3><p></p></div>
+</form>
+
+<script>
+  import { $ } from '../scripts/util.js';
+  const f = $('[data-sociedad]');
+  const T: Record<string, [string, string]> = {
+    eirl: ['E.I.R.L.', 'Un solo titular y su patrimonio separado del de la empresa. Si luego entra un socio, hay que transformarla.'],
+    eirlsi: ['E.I.R.L. por ahora', 'Con un solo dueño es la forma directa. Si el socio ya está casi decidido, conviene esperar y constituir una S.A.C. con los dos.'],
+    sac: ['S.A.C.', 'De 2 a 20 accionistas. Las acciones se transfieren y se anotan en la matrícula de acciones, sin escritura pública.'],
+    srl: ['S.R.L. o S.A.C.', 'Las dos sirven de 2 a 20 socios. En la S.R.L. transferir participaciones exige escritura pública e inscripción, y eso protege a un grupo cerrado.'],
+    sa: ['S.A.', 'La S.A.C. y la S.R.L. admiten como máximo 20 socios. Con más, corresponde una sociedad anónima con directorio.'],
+  };
+  const pintar = () => {
+    const d = new FormData(f);
+    const n = d.get('n');
+    const c = d.get('c') === 'si';
+    const k = n === '1' ? (c ? 'eirlsi' : 'eirl') : n === '21' ? 'sa' : c ? 'sac' : 'srl';
+    $('.soc-r h3', f).textContent = T[k][0];
+    $('.soc-r p', f).textContent = T[k][1];
+  };
+  f.addEventListener('change', pintar);
+  f.addEventListener('submit', (e: Event) => e.preventDefault());
+  pintar();
+</script>
