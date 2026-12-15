@@ -1,14 +1,15 @@
 ---
+import Nombre from '../componentes/Nombre.astro';
 import { marca, ruta } from '../datos/sitio.js';
 ---
 <section class="band dark" id="contacto" aria-labelledby="t-ct">
   <div class="wrap ct-grid">
     <div>
       <a class="volver" href={ruta()}><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>Volver a Inicio</a>
+      <p class="nombre"><Nombre /></p>
       <header class="sec-head solo"><h1 id="t-ct" data-h>Agenda un diagnóstico de 30 minutos, sin costo</h1></header>
-      <p class="ct-intro">Revisamos tu situación en SUNAT y te decimos qué falta. Si no te conviene trabajar con nosotros, igual te llevas el diagnóstico.</p>
+      <p class="ct-intro">Revisamos tu situación en SUNAT y te decimos qué falta. Si no te conviene trabajar con nosotros, igual te llevas el diagnóstico. Atendemos en todo el Perú, por videollamada, WhatsApp y correo.</p>
       <ul class="ct-list">
-        <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><small>Oficina</small>{marca.direccion}</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Teléfono y WhatsApp</small><a href={`tel:${marca.tel}`}>{marca.telefono}</a></span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span><small>Correo</small><a href={`mailto:${marca.correo}`}>{marca.correo}</a></span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span><small>Horario</small>{marca.horario}</span></li>

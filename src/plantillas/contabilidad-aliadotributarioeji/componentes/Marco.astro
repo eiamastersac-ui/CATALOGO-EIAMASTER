@@ -3,6 +3,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import '../estilos.css';
 import Iconos from '../secciones/Iconos.astro';
 import Cabecera from '../secciones/Cabecera.astro';
+import Franja from '../secciones/Franja.astro';
 import PiePagina from '../secciones/PiePagina.astro';
 import Anuncio from '../secciones/Anuncio.astro';
 import WhatsApp from '../secciones/WhatsApp.astro';
@@ -13,6 +14,7 @@ const { pagina = '', aviso = true } = Astro.props;
   <Cabecera pagina={pagina} />
   <Iconos />
   <main id="main"><slot /></main>
+  <Franja boton={pagina !== 'contacto'} />
   <PiePagina />
   {aviso && <Anuncio />}
   <WhatsApp />

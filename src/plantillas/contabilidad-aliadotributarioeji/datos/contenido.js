@@ -254,7 +254,7 @@ export const preguntas = [
     respuesta: "Tu número de RUC, un usuario secundario de Clave SOL para tu contador y los comprobantes del último mes. En el diagnóstico te decimos si falta algo más."
   },
   {
-    pregunta: "¿Atienden empresas fuera de Lima?",
+    pregunta: "¿Atienden en todo el Perú?",
     respuesta: "Sí. Trabajamos de forma remota con clientes de todo el Perú: las reuniones son por videollamada y los documentos se comparten en una carpeta privada."
   },
   {

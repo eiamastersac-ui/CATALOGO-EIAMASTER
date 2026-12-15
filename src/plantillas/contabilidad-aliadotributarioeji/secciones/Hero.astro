@@ -1,13 +1,15 @@
 ---
+import Nombre from '../componentes/Nombre.astro';
 import { ruta } from '../datos/sitio.js';
-const titular = 'Llevamos tus libros y declaramos a SUNAT antes de cada vencimiento.'.split(' ');
+const titular = 'Llevamos tus libros y declaramos a SUNAT antes de cada vencimiento, en todo el Perú.'.split(' ');
 ---
 
 <section class="hero" id="inicio">
   <div class="hero-grid">
-    <h1>{titular.map((p, i) => <><span class="w"><span style={`--i:${i}`}>{p}</span></span>{' '}</>)}</h1>
+    <h1 class="marca-g" data-marca><Nombre /></h1>
+    <h2 class="titular">{titular.map((p, i) => <><span class="w"><span style={`--i:${i}`}>{p}</span></span>{' '}</>)}</h2>
     <div class="hero-copy">
-      <p class="lead">Aliado Tributario EJI es el estudio contable para emprendedores y pymes del RER, MYPE Tributario y Régimen General. Un contador colegiado asignado, libros electrónicos al día y tu declaración presentada dos días hábiles antes de la fecha límite.</p>
+      <p class="lead">Somos el estudio contable de emprendedores y pymes peruanas del RER, MYPE Tributario y Régimen General. Un contador colegiado asignado, libros electrónicos al día y tu declaración presentada dos días hábiles antes de la fecha límite.</p>
       <div class="ctas">
         <a class="btn" href={ruta('contacto')}>Agendar diagnóstico gratuito <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn ghost" href={ruta('vencimientos')}>Ver mi fecha de vencimiento</a>

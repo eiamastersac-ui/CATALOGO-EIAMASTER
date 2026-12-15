@@ -1,4 +1,5 @@
 ---
+import Nombre from './Nombre.astro';
 import Video from './Video.astro';
 import { ruta } from '../datos/sitio.js';
 interface Props { titulo: string; clip?: string; solo?: boolean }
@@ -8,6 +9,7 @@ const { titulo, clip, solo = false } = Astro.props;
   <div class="wrap pag-in">
     <div class="pag-t">
       <a class="volver" href={ruta()}><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg>Volver a Inicio</a>
+      <p class="nombre"><Nombre /></p>
       <h1 data-h>{titulo}</h1>
       <div class="pag-p"><slot /></div>
     </div>

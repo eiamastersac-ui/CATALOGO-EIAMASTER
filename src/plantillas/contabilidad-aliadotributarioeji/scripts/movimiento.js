@@ -38,6 +38,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   entrar('.ct-list li', { autoAlpha: 0, y: 24 });
   entrar('.form', { autoAlpha: 0, x: 60 });
 
+  $$('[data-marca]').forEach((e) => gsap.fromTo(e, { clipPath: 'inset(-10% 100% -10% 0%)' }, { clipPath: 'inset(-10% -2% -10% 0%)', duration: 1.1, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: e.parentElement, start: 'top 88%', once: true } }));
   $$('[data-ventana]').forEach((v) => {
     gsap.fromTo(v, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut', scrollTrigger: al(v, 'top 90%') });
     gsap.fromTo(v.firstElementChild, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: v, start: 'top bottom', end: 'bottom top', scrub: 0.4 } });

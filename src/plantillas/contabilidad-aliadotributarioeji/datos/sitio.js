@@ -10,7 +10,9 @@ export const marca = {
   tel: '+51999000000',
   whatsapp: '51999000000',
   correo: 'contacto@example.com',
-  direccion: 'Av. Ejemplo 123, oficina 501, Miraflores, Lima',
+  // Vacía = el mapa muestra el Perú. Con la dirección exacta (calle, distrito y ciudad) el mapa se ubica solo.
+  direccion: '',
+  cobertura: 'Atendemos en todo el Perú',
   horario: 'Lunes a viernes de 9:00 a 18:00, sábados de 9:00 a 13:00',
 };
 export const wa = (texto) => `https://wa.me/${marca.whatsapp}?text=${encodeURIComponent(texto)}`;

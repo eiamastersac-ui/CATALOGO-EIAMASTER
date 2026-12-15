@@ -1,0 +1,13 @@
+---
+import Nombre from '../componentes/Nombre.astro';
+import { ruta } from '../datos/sitio.js';
+interface Props { boton?: boolean }
+const { boton = true } = Astro.props;
+---
+<section class="franja dark" aria-label="Aliado Tributario EJI">
+  <div class="wrap">
+    <p>Tu contabilidad y tus impuestos, en cualquier ciudad del Perú.</p>
+    <p class="marca-g" data-marca><Nombre /></p>
+    {boton && <a class="btn light" href={ruta('contacto')}>Agendar diagnóstico gratuito <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>}
+  </div>
+</section>
