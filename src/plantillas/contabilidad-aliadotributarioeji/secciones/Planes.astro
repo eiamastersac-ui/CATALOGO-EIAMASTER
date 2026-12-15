@@ -1,0 +1,137 @@
+---
+import { ruta } from '../datos/sitio.js';
+import { planes, comparacion } from '../datos/contenido.js';
+---
+
+<section class="band" id="planes" aria-label="Planes y precios">
+  <div class="wrap">
+    <div class="pago">
+        <div class="toggle" role="group" aria-label="Forma de pago">
+          <button type="button" aria-pressed="true" data-anual="0">Pago mensual</button>
+          <button type="button" aria-pressed="false" data-anual="1">Pago anual</button>
+        </div>
+    </div>
+
+    <div class="calc">
+      <div class="calc-in">
+        <div class="rng">
+          <label for="r-comp">Comprobantes al mes (compras y ventas) <output id="o-comp" for="r-comp">120</output></label>
+          <input type="range" id="r-comp" min="10" max="1500" step="10" value="120">
+          <div class="ticks" aria-hidden="true"><span>10</span><span>1,500</span></div>
+        </div>
+        <div class="rng">
+          <label for="r-trab">Trabajadores en planilla <output id="o-trab" for="r-trab">4</output></label>
+          <input type="range" id="r-trab" min="0" max="80" step="1" value="4">
+          <div class="ticks" aria-hidden="true"><span>0</span><span>80</span></div>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div>
+          <small>Te corresponde</small>
+          <div class="pn" id="o-plan">Plan Pyme</div>
+          <div class="pp" id="o-price">S/ 690 al mes</div>
+        </div>
+        <p id="o-why">Cubre hasta 300 comprobantes y 10 trabajadores en planilla.</p>
+        <a class="btn light sm" id="o-pedir" href={ruta('contacto')}>Pedir este plan <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <caption class="sr">Comparación de planes</caption>
+        <thead>
+          <tr>
+            <th scope="col">Qué incluye cada plan</th>
+            {planes.map((p, i) => (
+              <th scope="col" data-p={i}><span class="tag">Tu plan</span><span class="pname" set:html={p.nombreCorte ?? p.nombre} /><span class="price">S/ <b data-m={p.precio}>{p.precio.toLocaleString('en-US')}</b></span><span class="per">al mes</span></th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {comparacion.map((f) => (
+            <tr>
+              <th scope="row">{f.criterio}</th>
+              {f.valores.map((v, i) => (
+                <td data-p={i} class:list={['num', { no: v === 'Ninguno' || v === 'No aplica' }]}>
+                  {v === true ? <svg class="ck" role="img" aria-label="Incluido"><use href="#i-check" /></svg> : v}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr><td></td>{planes.map((p, i) => <td data-p={i}><a class="btn ghost sm" href={ruta('contacto')} data-plan={p.nombre} aria-label={`Elegir plan ${p.nombre}`}>Elegir</a></td>)}</tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="note-anual" id="note-anual" hidden>En pago anual pagas 10 meses y recibes 12.</p>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  import { planes } from '../datos/contenido.js';
+  import { gsap } from 'gsap';
+  import { reduce, $, $$, tween } from '../scripts/base.js';
+  import { int } from '../datos/sunat.js';
+  import { pedido, avisar } from '../scripts/pedido.js';
+
+  const rComp = $('#r-comp'), rTrab = $('#r-trab');
+  let anual = false, planVisto = null, precioVisto = 0, giro = 0;
+  const pickPlan = (c, t) => planes.findIndex(p => c <= p.comprobantes && t <= p.trabajadores);
+  const fillRange = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  function renderCalc() {
+    const c = +rComp.value, t = +rTrab.value;
+    $('#o-comp').textContent = int(c);
+    $('#o-trab').textContent = t;
+    fillRange(rComp); fillRange(rTrab);
+    const p = pickPlan(c, t);
+    $$('.cmp [data-p]').forEach(el => el.classList.toggle('pick', +el.dataset.p === p));
+    const yo = ++giro;
+    if (planVisto !== null && planVisto !== p && !reduce) gsap.fromTo('#o-plan', {autoAlpha: 0, y: 22}, {autoAlpha: 1, y: 0, duration: .4, ease: 'power3.out', overwrite: true});
+    planVisto = p;
+    if (p < 0) {
+      $('#o-plan').textContent = 'A medida';
+      $('#o-price').textContent = 'Cotización según tu volumen';
+      $('#o-why').textContent = 'Con más de 1,000 comprobantes o más de 50 trabajadores armamos una propuesta con tus números.';
+    } else {
+      const m = planes[p].precio;
+      $('#o-plan').textContent = 'Plan ' + planes[p].nombre;
+      const fin = anual ? m * 10 : m, desde = precioVisto || fin;
+      tween(desde, fin, desde === fin ? 0 : 450, v => {
+        if (yo !== giro) return;
+        precioVisto = v;
+        $('#o-price').textContent = 'S/ ' + int(v) + (anual ? ' al año' : ' al mes');
+      });
+      $('#o-why').textContent = 'Cubre hasta ' + int(planes[p].comprobantes) + ' comprobantes y ' + (planes[p].trabajadores ? planes[p].trabajadores + ' trabajadores' : 'ningún trabajador') + ' en planilla.';
+    }
+  }
+  function renderPrices(animate) {
+    $$('.cmp .price b').forEach(el => {
+      const m = +el.dataset.m, to = anual ? m * 10 : m;
+      const from = +(el.dataset.v || m);
+      el.dataset.v = to;
+      tween(from, to, animate ? 500 : 0, v => { el.textContent = int(v); });
+    });
+    $$('.cmp .per').forEach(e => { e.textContent = anual ? 'al año' : 'al mes'; });
+    $('#note-anual').hidden = !anual;
+    renderCalc();
+  }
+  $$('.toggle button').forEach(b => b.addEventListener('click', () => {
+    anual = b.dataset.anual === '1';
+    $$('.toggle button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderPrices(true);
+  }));
+  rComp.addEventListener('input', renderCalc);
+  rTrab.addEventListener('input', renderCalc);
+   
+  const elegirPlan = nombre => { pedido.plan = 'Plan ' + nombre + (anual ? ', pago anual' : ', pago mensual'); avisar(); };
+  $$('.cmp [data-plan]').forEach(a => a.addEventListener('click', () => elegirPlan(a.dataset.plan)));
+  $('#o-pedir').addEventListener('click', () => {
+    const p = pickPlan(+rComp.value, +rTrab.value);
+    if (p >= 0) return elegirPlan(planes[p].nombre);
+    pedido.plan = 'Plan a medida: ' + int(+rComp.value) + ' comprobantes y ' + rTrab.value + ' trabajadores';
+    avisar();
+  });
+  renderPrices(false);
+</script>

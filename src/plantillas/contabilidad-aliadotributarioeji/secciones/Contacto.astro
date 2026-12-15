@@ -1,0 +1,122 @@
+---
+import { marca, ruta } from '../datos/sitio.js';
+---
+<section class="band dark" id="contacto" aria-labelledby="t-ct">
+  <div class="wrap ct-grid">
+    <div>
+      <a class="volver" href={ruta()}><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>Volver a Inicio</a>
+      <header class="sec-head solo"><h1 id="t-ct" data-h>Agenda un diagnóstico de 30 minutos, sin costo</h1></header>
+      <p class="ct-intro">Revisamos tu situación en SUNAT y te decimos qué falta. Si no te conviene trabajar con nosotros, igual te llevas el diagnóstico.</p>
+      <ul class="ct-list">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><small>Oficina</small>{marca.direccion}</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Teléfono y WhatsApp</small><a href={`tel:${marca.tel}`}>{marca.telefono}</a></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span><small>Correo</small><a href={`mailto:${marca.correo}`}>{marca.correo}</a></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span><small>Horario</small>{marca.horario}</span></li>
+      </ul>
+    </div>
+
+    <form class="form" id="form" novalidate>
+      <div class="fbody">
+        <h2>Solicitar diagnóstico</h2>
+        <p class="form-intro">Te escribimos en menos de 24 horas hábiles para coordinar el día y la hora.</p>
+        <div class="pedido" id="pedido" hidden><b>Tu solicitud incluye</b><ul id="pedido-l"></ul></div>
+        <div class="fgrid">
+          <div class="field"><label for="f-nombre">Nombre <i aria-hidden="true">*</i></label><input id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="m-nombre"><span class="msg" id="m-nombre"></span></div>
+          <div class="field"><label for="f-correo">Correo <i aria-hidden="true">*</i></label><input id="f-correo" name="correo" type="email" autocomplete="email" required aria-describedby="m-correo"><span class="msg" id="m-correo"></span></div>
+          <div class="field"><label for="f-tel">Teléfono <span>(opcional)</span></label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="f-ruc">RUC <span>(opcional)</span></label><input id="f-ruc" name="ruc" inputmode="numeric" maxlength="11" aria-describedby="m-ruc"><span class="msg" id="m-ruc"></span></div>
+          <div class="field full"><label for="f-reg">Régimen tributario</label>
+            <select id="f-reg" name="regimen">
+              <option>No lo sé</option><option>Nuevo RUS</option><option>Régimen Especial (RER)</option><option>MYPE Tributario</option><option>Régimen General</option><option>Todavía no tengo RUC</option>
+            </select>
+          </div>
+          <div class="field full"><label for="f-msg">¿Qué necesitas? <span>(opcional)</span></label><textarea id="f-msg" name="mensaje" rows="3"></textarea></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="f-acepto" name="acepto" aria-describedby="m-acepto"> Acepto que usen mis datos solo para responder esta solicitud.</label>
+        <span class="msg" id="m-acepto"></span>
+        <button class="btn send" type="submit">Agendar diagnóstico <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="note">Esta plantilla no envía datos: el formulario solo muestra cómo se vería la constancia.</p>
+      </div>
+      <div class="receipt" id="receipt" tabindex="-1">
+        <div class="rc-top">
+          <div><h2>Solicitud recibida</h2><p class="form-intro" id="rc-msg">Gracias. Te escribiremos en menos de 24 horas hábiles.</p></div>
+          <div class="stamp" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg><span>Recibido<small id="rc-stamp">10 dic 2026</small></span></div>
+        </div>
+        <dl id="rc-list"></dl>
+        <button class="btn ghost sm" type="button" id="rc-new">Enviar otra solicitud</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  import { $, $$ } from '../scripts/base.js';
+  import { pedido, alCambiar, avisar } from '../scripts/pedido.js';
+  import { MESL, cap, today, fLong, fFull, due, grupo, nextPeriod } from '../datos/sunat.js';
+
+  alCambiar(() => {
+    const ul = $('#pedido-l');
+    ul.textContent = '';
+    const poner = (txt, quitar) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Quitar ' + txt);
+      b.addEventListener('click', () => { quitar(); avisar(); });
+      li.append(txt, b);
+      ul.append(li);
+    };
+    if (pedido.plan) poner(pedido.plan, () => { pedido.plan = ''; });
+    pedido.servicios.forEach(s => poner(s, () => pedido.servicios.delete(s)));
+    $('#pedido').hidden = !ul.children.length;
+  });
+
+  const form = $('#form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = form.elements;
+    const bad = [];
+    const check = (el, msgEl, msg) => {
+      msgEl.textContent = msg;
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg) bad.push(el);
+    };
+    const nombre = f.nombre.value.trim();
+    const correo = f.correo.value.trim();
+    const ruc = f.ruc.value.replace(/\D/g, '');
+    check(f.nombre, $('#m-nombre'), nombre ? '' : 'Escribe tu nombre.');
+    check(f.correo, $('#m-correo'), /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) ? '' : 'Escribe un correo válido, por ejemplo ana@empresa.pe.');
+    check(f.ruc, $('#m-ruc'), !f.ruc.value.trim() || /^(10|15|16|17|20)\d{9}$/.test(ruc) ? '' : 'El RUC tiene 11 dígitos y empieza en 10, 15, 16, 17 o 20.');
+    check(f.acepto, $('#m-acepto'), f.acepto.checked ? '' : 'Necesitamos tu autorización para responderte.');
+    if (bad.length) { bad[0].focus(); return; }
+
+    const stamp = new Date();
+    const hh = String(stamp.getHours()).padStart(2, '0') + ':' + String(stamp.getMinutes()).padStart(2, '0');
+    const folio = 'ATE-' + stamp.getFullYear() + String(stamp.getMonth() + 1).padStart(2, '0') + String(stamp.getDate()).padStart(2, '0') + '-' + String(Math.floor(Math.random() * 900) + 100);
+    const items = [['Solicitud', folio], ['Recibida', fFull(today) + ', ' + hh], ['Te escribimos a', correo], ['Régimen', f.regimen.value]];
+    if (pedido.plan) items.push(['Plan', pedido.plan]);
+    if (pedido.servicios.size) items.push(['Servicios', [...pedido.servicios].join(', ')]);
+    if (ruc) {
+      const g = grupo(+ruc.slice(-1)), p = nextPeriod(g);
+      if (p >= 0) items.push(['Tu próximo vencimiento', cap(fLong(due(p, g))) + ' (periodo ' + MESL[p] + ')']);
+    }
+    const dl = $('#rc-list');
+    dl.textContent = '';
+    items.forEach(([k, v]) => {
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      dl.append(dt, dd);
+    });
+    $('#rc-msg').textContent = 'Gracias, ' + nombre.split(' ')[0] + '. Te escribiremos en menos de 24 horas hábiles para coordinar tu diagnóstico.';
+    $('#rc-stamp').textContent = fFull(today);
+    form.classList.add('sent');
+    $('#receipt').focus();
+  });
+  $('#rc-new').addEventListener('click', () => {
+    form.reset();
+    pedido.plan = ''; pedido.servicios.clear(); avisar();
+    $$('[aria-invalid]', form).forEach(el => el.removeAttribute('aria-invalid'));
+    form.classList.remove('sent');
+    $('#f-nombre').focus();
+  });
+</script>

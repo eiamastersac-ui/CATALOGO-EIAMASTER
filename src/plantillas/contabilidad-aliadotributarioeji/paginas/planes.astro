@@ -1,0 +1,13 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Portadilla from '../componentes/Portadilla.astro';
+import Sigue from '../componentes/Sigue.astro';
+import Planes from '../secciones/Planes.astro';
+export const titulo = 'Planes | Aliado Tributario EJI';
+export const descripcion = 'Mueve los controles con los números de tu negocio y te marcamos el plan que corresponde. Precios en soles, IGV incluido.';
+---
+<Marco pagina="planes">
+  <Portadilla titulo="Precio fijo según tus comprobantes y trabajadores"><p>Mueve los controles con los números de tu negocio y te marcamos el plan que corresponde. Precios en soles, IGV incluido.</p></Portadilla>
+  <Planes />
+  <Sigue id="situaciones" />
+</Marco>

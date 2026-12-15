@@ -1,0 +1,12 @@
+{
+  "titulo": "Aliado Tributario EJI",
+  "categoria": "contabilidad",
+  "descripcion": "Sitio de ocho páginas para aliadotributarioeji: servicios, cómo trabajamos, vencimientos SUNAT, planes, situaciones, preguntas y contacto. El plan y los servicios elegidos viajan hasta el formulario.",
+  "thumbnail": "/previews/contabilidad-aliadotributarioeji.jpg",
+  "tags": ["contabilidad", "sunat", "multipágina", "cotizador", "video"],
+  "paleta": ["#143326", "#E7F1E2", "#C2261B", "#FFFFFF"],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 1
+}

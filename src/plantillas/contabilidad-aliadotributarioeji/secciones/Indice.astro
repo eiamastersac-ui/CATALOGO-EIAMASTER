@@ -1,0 +1,20 @@
+---
+import Video from '../componentes/Video.astro';
+import { paginas, ruta } from '../datos/sitio.js';
+import { planes } from '../datos/contenido.js';
+const filas = paginas.filter((p) => p.id);
+const dato: Record<string, string> = { servicios: '6 servicios', 'como-trabajamos': '14 días', planes: `Desde S/ ${planes[0].precio}`, situaciones: '4 casos', preguntas: '5 respuestas', contacto: 'Sin costo' };
+---
+<section class="band indice" aria-labelledby="t-ind">
+  <div class="wrap ind-g">
+    <div class="ind-a"><header class="sec-head solo"><h2 id="t-ind">¿Qué necesitas resolver hoy?</h2></header><div class="ind-v" data-ventana><Video clip="reunion" /></div></div>
+    <ul class="ind-l">{filas.map((p) => <li><a href={ruta(p.id)}><b>{p.t}</b><span>{p.d}</span><em data-dato={p.id}>{dato[p.id] ?? ''}</em><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a></li>)}</ul>
+  </div>
+</section>
+<script>
+  // @ts-nocheck
+  import { $ } from '../scripts/base.js';
+  import { due, fShort, nextPeriod } from '../datos/sunat.js';
+  const f = [0, 1, 2, 3, 4, 5].filter((g) => nextPeriod(g) >= 0).map((g) => due(nextPeriod(g), g)).sort((a, b) => a - b)[0];
+  $('[data-dato="vencimientos"]').textContent = f ? `Próximo: ${fShort(f)}` : 'Ver fechas';
+</script>

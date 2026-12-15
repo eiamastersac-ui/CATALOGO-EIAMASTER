@@ -1,0 +1,23 @@
+---
+import { marca, paginas, ruta, wa } from '../datos/sitio.js';
+const anio = new Date().getFullYear();
+const p = paginas;
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href={ruta()}><svg aria-hidden="true"><use href="#i-logo"/></svg><span><b>Aliado Tributario <i>EJI</i></b><small>{marca.lema}</small></span></a>
+        <p class="foot-about">Contabilidad, impuestos y planilla para emprendedores y pymes, con un contador colegiado asignado a cada empresa.</p>
+      </div>
+      <div><h2>El estudio</h2><ul>{p.slice(0, 4).map((x) => <li><a href={ruta(x.id)}>{x.t}</a></li>)}</ul></div>
+      <div><h2>Para decidir</h2><ul>{p.slice(4).map((x) => <li><a href={ruta(x.id)}>{x.t}</a></li>)}</ul></div>
+      <div><h2>Contacto</h2><ul><li>{marca.direccion}</li><li><a href={`tel:${marca.tel}`}>{marca.telefono}</a></li><li><a href={`mailto:${marca.correo}`}>{marca.correo}</a></li><li><a href={wa('Hola, quiero agendar un diagnóstico')} target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© {anio} {marca.nombre}</span>
+      <button type="button" data-pausa>Pausar los videos</button>
+      <p>Versión de trabajo: teléfono, correo, dirección, precios y plazos son de ejemplo. Fechas de vencimiento según el cronograma oficial de SUNAT 2026, consultado el 10 dic 2026.</p>
+    </div>
+  </div>
+</footer>

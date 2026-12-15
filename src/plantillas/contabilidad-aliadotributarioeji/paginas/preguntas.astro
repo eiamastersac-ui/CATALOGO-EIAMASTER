@@ -1,0 +1,13 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Portadilla from '../componentes/Portadilla.astro';
+import Sigue from '../componentes/Sigue.astro';
+import Preguntas from '../secciones/Preguntas.astro';
+export const titulo = 'Preguntas | Aliado Tributario EJI';
+export const descripcion = 'Cinco respuestas directas sobre cambiar de contador, multas y precios.';
+---
+<Marco pagina="preguntas">
+  <Portadilla titulo="Lo que suelen preguntarnos antes de empezar" clip="acuerdo"><p>Cinco respuestas directas sobre cambiar de contador, multas y precios.</p></Portadilla>
+  <Preguntas />
+  <Sigue id="contacto" />
+</Marco>

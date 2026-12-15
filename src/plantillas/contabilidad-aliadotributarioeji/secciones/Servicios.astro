@@ -1,0 +1,61 @@
+---
+import { ruta } from '../datos/sitio.js';
+import { servicios } from '../datos/contenido.js';
+---
+
+<section class="band" id="servicios" aria-label="Lista de servicios">
+  <div class="wrap">
+    <div class="svc-head" aria-hidden="true"><span>Servicio</span><span>Qué incluye</span><span>Cuándo</span></div>
+    {servicios.map((s) => (
+      <div class="svc">
+        <div><h3>{s.nombre}</h3><p>{s.descripcion}</p></div>
+        <ul>{s.incluye.map((i) => <li>{i}</li>)}</ul>
+        <div class="when"><b>{s.cuando}</b><span>{s.nota}</span><br /><button class="add" type="button" aria-pressed="false" data-svc={s.nombre} aria-label={`Agregar ${s.nombre} a mi solicitud`}><i aria-hidden="true"></i><span data-t>Agregar</span></button></div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<div class="pick-bar" id="pick-bar" role="status" inert>
+  <p><b id="pick-n">0</b> <span id="pick-t">servicios elegidos</span></p>
+  <button type="button" id="pick-x">Quitar todo</button>
+  <a class="btn light sm" href={ruta('contacto')}>Pedir cotización</a>
+</div>
+
+<script>
+  // @ts-nocheck
+  import { gsap } from 'gsap';
+  import { $, $$, reduce } from '../scripts/base.js';
+  import { pedido, alCambiar, avisar } from '../scripts/pedido.js';
+
+  const botones = $$('.add'), barra = $('#pick-bar');
+  let previo = 0;
+  const mostrar = () => {
+    const ver = pedido.servicios.size > 0;
+    barra.classList.toggle('on', ver);
+    barra.inert = !ver;
+    document.body.classList.toggle('con-barra', ver);
+  };
+  botones.forEach(b => b.addEventListener('click', () => {
+    const s = b.dataset.svc;
+    if (!pedido.servicios.delete(s)) pedido.servicios.add(s);
+    avisar();
+  }));
+  $('#pick-x').addEventListener('click', () => { pedido.servicios.clear(); avisar(); });
+  alCambiar(() => {
+    botones.forEach(b => {
+      const on = pedido.servicios.has(b.dataset.svc);
+      b.setAttribute('aria-pressed', String(on));
+      $('[data-t]', b).textContent = on ? 'Agregado' : 'Agregar';
+      b.closest('.svc').classList.toggle('sel', on);
+    });
+    const n = pedido.servicios.size;
+    if (n) {
+      $('#pick-n').textContent = n;
+      $('#pick-t').textContent = n === 1 ? 'servicio elegido' : 'servicios elegidos';
+      if (n !== previo && !reduce) gsap.fromTo('#pick-n', {autoAlpha: 0, y: n > previo ? 12 : -12}, {autoAlpha: 1, y: 0, duration: .3, ease: 'power3.out', overwrite: true});
+    }
+    previo = n;
+    mostrar();
+  });
+</script>

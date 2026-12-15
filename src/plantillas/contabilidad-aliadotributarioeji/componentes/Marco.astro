@@ -1,0 +1,25 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../estilos.css';
+import Iconos from '../secciones/Iconos.astro';
+import Cabecera from '../secciones/Cabecera.astro';
+import PiePagina from '../secciones/PiePagina.astro';
+import Anuncio from '../secciones/Anuncio.astro';
+import WhatsApp from '../secciones/WhatsApp.astro';
+interface Props { pagina?: string; aviso?: boolean }
+const { pagina = '', aviso = true } = Astro.props;
+---
+<div class="tpl-contabilidad-aliadotributarioeji" data-pagina={pagina || 'inicio'}>
+  <Cabecera pagina={pagina} />
+  <Iconos />
+  <main id="main"><slot /></main>
+  <PiePagina />
+  {aviso && <Anuncio />}
+  <WhatsApp />
+  <div class="hoja-t" data-hoja aria-hidden="true"><i></i></div>
+</div>
+
+<script>
+  import '../scripts/marco.js';
+  import '../scripts/movimiento.js';
+</script>

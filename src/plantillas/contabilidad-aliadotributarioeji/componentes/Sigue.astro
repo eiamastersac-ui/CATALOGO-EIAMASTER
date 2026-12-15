@@ -1,0 +1,6 @@
+---
+import { paginas, ruta } from '../datos/sitio.js';
+interface Props { id: string }
+const p = paginas.find((x) => x.id === Astro.props.id)!;
+---
+<nav class="sigue" aria-label="Siguiente página"><a href={ruta(p.id)}><span class="wrap"><small>Sigue con</small><b>{p.t}</b><em>{p.d}</em><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></span></a></nav>

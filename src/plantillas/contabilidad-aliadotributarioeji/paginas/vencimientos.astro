@@ -1,0 +1,13 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Portadilla from '../componentes/Portadilla.astro';
+import Sigue from '../componentes/Sigue.astro';
+import Vencimientos from '../secciones/Vencimientos.astro';
+export const titulo = 'Vencimientos | Aliado Tributario EJI';
+export const descripcion = 'Elige el último dígito de tu RUC. Las fechas salen del cronograma oficial de obligaciones mensuales de SUNAT para 2026.';
+---
+<Marco pagina="vencimientos" aviso={false}>
+  <Portadilla titulo="¿Cuándo vence tu declaración de este mes?"><p>Elige el último dígito de tu RUC. Las fechas salen del cronograma oficial de obligaciones mensuales de SUNAT para 2026.</p></Portadilla>
+  <Vencimientos />
+  <Sigue id="planes" />
+</Marco>

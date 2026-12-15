@@ -1,0 +1,42 @@
+<section class="band proc" id="proceso" aria-label="Pasos">
+  <div class="wrap">
+    <ol class="steps" id="steps">
+      <li class="track" aria-hidden="true"><i id="track"></i></li>
+      <li class="step"><span class="t">Día 1</span><h3>Diagnóstico</h3><p>Revisamos tu ficha RUC, deudas y declaraciones pendientes en SUNAT.</p><p class="give"><b>Tú entregas:</b> un usuario secundario de Clave SOL para tu contador.</p></li>
+      <li class="step"><span class="t">Días 2 a 5</span><h3>Orden de documentos</h3><p>Recibimos comprobantes, extractos bancarios y planillas, y armamos tu plan de cuentas.</p><p class="give"><b>Tú entregas:</b> los XML o PDF de tus comprobantes y tus extractos.</p></li>
+      <li class="step"><span class="t">Días 6 a 14</span><h3>Puesta al día</h3><p>Registramos lo pendiente, conciliamos bancos y regularizamos lo que falte declarar.</p><p class="give"><b>Tú recibes:</b> un informe de situación con los montos a pagar.</p></li>
+      <li class="step"><span class="t">Cada mes</span><h3>Cierre y declaración</h3><p>Cerramos el mes, presentamos el PDT 621 y la PLAME antes del vencimiento y te enviamos tu reporte.</p><p class="give"><b>Tú recibes:</b> la constancia de presentación y tu reporte de resultados.</p></li>
+    </ol>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { $, $$ } from '../scripts/base.js';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const seccion = $('#proceso'), linea = $('#track'), pasos = $$('.step');
+  const marcar = k => pasos.forEach((s, i) => s.classList.toggle('done', k >= i / (pasos.length - 1) - .02));
+  const mm = gsap.matchMedia();
+
+  mm.add('(min-width:861px) and (prefers-reduced-motion:no-preference)', () => {
+    marcar(0);
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, delay: 0.5, scrollTrigger: { trigger: '#steps', start: 'top 88%', once: true }, onUpdate: () => marcar(Math.min(1, tl.time() / 2.4)) });
+    tl.fromTo(linea, { scaleX: 0, scaleY: 1 }, { scaleX: 1, duration: 2.4 }, 0);
+    pasos.forEach((p, i) => tl.from([...p.children], { autoAlpha: 0, y: 26, duration: 0.5, stagger: 0.08, ease: 'power3.out' }, i * 0.7));
+  });
+
+  mm.add('(max-width:860px) and (prefers-reduced-motion:no-preference)', () => {
+    gsap.fromTo(linea, {scaleY: 0, scaleX: 1}, {scaleY: 1, ease: 'none', scrollTrigger: {trigger: '#steps', start: 'top 72%', end: 'bottom 72%', scrub: .3}});
+    pasos.forEach(s => {
+      s.classList.remove('done');
+      gsap.from([...s.children], {autoAlpha: 0, x: 28, duration: .6, stagger: .08, ease: 'power3.out', scrollTrigger: {trigger: s, start: 'top 82%', once: true}});
+      ScrollTrigger.create({trigger: s, start: 'top 72%', onToggle: e => s.classList.toggle('done', e.isActive || e.progress === 1), end: 'max'});
+    });
+  });
+
+  mm.add('(prefers-reduced-motion:reduce)', () => { gsap.set(linea, {scaleX: 1, scaleY: 1}); marcar(1); });
+</script>

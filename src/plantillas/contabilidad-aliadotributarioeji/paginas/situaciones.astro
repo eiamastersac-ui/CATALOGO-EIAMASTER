@@ -1,0 +1,13 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Portadilla from '../componentes/Portadilla.astro';
+import Sigue from '../componentes/Sigue.astro';
+import Situaciones from '../secciones/Situaciones.astro';
+export const titulo = 'Situaciones | Aliado Tributario EJI';
+export const descripcion = 'Elige la que se parece a la tuya y mira qué hacemos, qué recibes y en cuánto tiempo.';
+---
+<Marco pagina="situaciones">
+  <Portadilla titulo="Situaciones que atendemos cada semana" clip="papeles"><p>Elige la que se parece a la tuya y mira qué hacemos, qué recibes y en cuánto tiempo.</p></Portadilla>
+  <Situaciones />
+  <Sigue id="preguntas" />
+</Marco>

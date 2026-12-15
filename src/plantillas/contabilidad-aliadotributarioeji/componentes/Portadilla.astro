@@ -1,0 +1,16 @@
+---
+import Video from './Video.astro';
+import { ruta } from '../datos/sitio.js';
+interface Props { titulo: string; clip?: string; solo?: boolean }
+const { titulo, clip, solo = false } = Astro.props;
+---
+<section class:list={['pag', { 'con-vid': clip, solo }]}>
+  <div class="wrap pag-in">
+    <div class="pag-t">
+      <a class="volver" href={ruta()}><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg>Volver a Inicio</a>
+      <h1 data-h>{titulo}</h1>
+      <div class="pag-p"><slot /></div>
+    </div>
+    {clip && <div class="pag-v" data-ventana><Video clip={clip} /></div>}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Portadilla from '../componentes/Portadilla.astro';
+import Sigue from '../componentes/Sigue.astro';
+import Proceso from '../secciones/Proceso.astro';
+import Compromisos from '../secciones/Compromisos.astro';
+export const titulo = 'Cómo trabajamos | Aliado Tributario EJI';
+export const descripcion = 'Así empieza cualquier cliente, venga de otro contador o de no haber llevado libros.';
+---
+<Marco pagina="como-trabajamos">
+  <Portadilla titulo="En dos semanas dejamos tu contabilidad al día" clip="firma"><p>Así empieza cualquier cliente, venga de otro contador o de no haber llevado libros.</p></Portadilla>
+  <Proceso />
+  <Compromisos />
+  <Sigue id="vencimientos" />
+</Marco>

@@ -1,0 +1,13 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Portadilla from '../componentes/Portadilla.astro';
+import Sigue from '../componentes/Sigue.astro';
+import Servicios from '../secciones/Servicios.astro';
+export const titulo = 'Servicios | Aliado Tributario EJI';
+export const descripcion = 'Marca los que necesitas y los llevamos a tu solicitud. Lo que no entra en tu plan se cotiza antes de empezar.';
+---
+<Marco pagina="servicios">
+  <Portadilla titulo="Llevamos todo lo que SUNAT y tu banco te piden" clip="calculo"><p>Marca los que necesitas y los llevamos a tu solicitud. Lo que no entra en tu plan se cotiza antes de empezar.</p></Portadilla>
+  <Servicios />
+  <Sigue id="como-trabajamos" />
+</Marco>
