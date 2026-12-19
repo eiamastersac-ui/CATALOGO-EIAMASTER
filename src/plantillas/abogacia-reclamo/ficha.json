@@ -1,0 +1,24 @@
+{
+  "titulo": "Reclamo",
+  "categoria": "abogacia",
+  "descripcion": "Defensa del consumidor en menta: un chat sin respuesta se convierte en hoja de reclamación, los 15 días hábiles corren al bajar y una herramienta redacta el reclamo.",
+  "thumbnail": "/previews/abogacia-reclamo.jpg",
+  "tags": [
+    "abogacía",
+    "derecho peruano",
+    "perú",
+    "multipágina",
+    "consumidor",
+    "indecopi"
+  ],
+  "paleta": [
+    "#a5f3d0",
+    "#052e22",
+    "#ffffff",
+    "#e2fbef"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 37
+}

@@ -1,0 +1,9 @@
+---
+import '@fontsource-variable/public-sans/wght.css';
+import Marco from '../componentes/Marco.astro';
+import { defensas } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Cómo defendemos | Extradición';
+export const descripcion = 'Oposición a la extradición, libertad, alertas internacionales y cooperación judicial.';
+---
+<Marco pagina="defensa"><div class="w"><h1>Cinco frentes de defensa</h1><div class="def">{defensas.map(([t, d], i) => <details open={i === 0} name="def"><summary>{t}</summary><p>{d}</p></details>)}</div><p style="margin-top:36px"><a class="btn" href={ruta('contacto')}>Consultar un caso</a></p></div></Marco>

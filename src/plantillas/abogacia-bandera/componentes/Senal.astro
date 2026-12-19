@@ -1,0 +1,11 @@
+---
+/** Banderas del Código Internacional de Señales. */
+interface Props { l: string }
+const { l } = Astro.props;
+---
+<svg viewBox="0 0 40 30" preserveAspectRatio="none" aria-hidden="true">
+  {l === 'L' && <><rect width="40" height="30" fill="#ffd91a" /><path d="M20 0h20v15H20zM0 15h20v15H0z" fill="#111" /></>}
+  {l === 'U' && <><rect width="40" height="30" fill="#fff" /><path d="M0 0h20v15H0zM20 15h20v15H20z" fill="#d8212b" /></>}
+  {l === 'Q' && <rect width="40" height="30" fill="#ffd91a" />}
+  {l === 'K' && <><rect width="20" height="30" fill="#ffd91a" /><rect x="20" width="20" height="30" fill="#0b4da2" /></>}
+</svg>

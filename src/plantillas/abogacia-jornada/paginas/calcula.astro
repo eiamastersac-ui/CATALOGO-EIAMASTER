@@ -1,0 +1,17 @@
+---
+import '@fontsource-variable/sofia-sans';
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Calcula tus horas extra | Jornada';
+export const descripcion = 'Sueldo, horas de más y días: calcula cuánto suman en el mes.';
+---
+<Marco pagina="calcula"><div class="w" data-util data-cal><h1>¿Cuánto suman tus horas?</h1><p class="entra">Mueve los controles. El cálculo usa una jornada de ocho horas.</p>
+  <div class="cal"><div class="e">
+    <label><span>Sueldo al mes (S/)</span><input type="number" min="0" step="50" value="1800" inputmode="numeric" data-sueldo /></label>
+    <label><span>Horas extra por día <output data-o1>3</output></span><input type="range" min="0.5" max="6" step="0.5" value="3" data-horas /></label>
+    <label><span>Días al mes <output data-o2>20</output></span><input type="range" min="1" max="26" step="1" value="20" data-dias /></label>
+  </div><div class="z" aria-live="polite"><span>Te deberían pagar, además del sueldo</span><strong data-total></strong>
+    <div class="sem" aria-hidden="true">{Array.from({ length: 12 }, () => <i></i>)}</div>
+    <dl><div><dt>Valor de tu hora</dt><dd data-hora></dd></div><div><dt data-t1>Horas al 25 %</dt><dd data-v1></dd></div><div><dt data-t2>Horas al 35 %</dt><dd data-v2></dd></div></dl>
+    <a class="btn" href={ruta('contacto')}>Consultar con este cálculo</a><p class="n">Referencial: sueldo entre 30 días y 8 horas. No incluye feriados, jornada nocturna ni otros conceptos.</p></div></div>
+</div></Marco>

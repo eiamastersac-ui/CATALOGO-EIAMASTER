@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { casos } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Casos frecuentes | Reclamo';
+export const descripcion = 'Productos, compras por internet, bancos, viajes, colegios y seguros.';
+---
+<Marco pagina="casos"><div class="w"><h1>Lo que más se reclama</h1><ul class="cfr" data-cfr>{casos.map(([t, d, r]) => <li><h2>{t}</h2><p>{d}</p><small>Guarda: {r.toLowerCase()}</small></li>)}</ul><p style="margin-top:20px"><a class="btn" href={ruta('redacta')}>Redactar el mío</a></p></div></Marco>

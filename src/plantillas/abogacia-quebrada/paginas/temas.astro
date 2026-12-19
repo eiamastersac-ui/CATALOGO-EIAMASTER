@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { temas } from '../datos/contenido.js';
+import { media, ruta } from '../datos/sitio.js';
+export const titulo = 'Qué defendemos | Quebrada';
+export const descripcion = 'Tierra, agua, consulta previa y acuerdos con empresas.';
+---
+<Marco pagina="temas"><div class="w"><h1>Cuatro asuntos, una comunidad</h1><ul class="tem" data-tem>{temas.map(([t, f, a, d]) => <li><img src={media(f)} alt={a} loading="lazy" /><div><h2>{t}</h2><p>{d}</p></div></li>)}</ul><p style="margin-top:40px"><a class="btn" href={ruta('contacto')}>Conversar con un abogado</a></p></div></Marco>

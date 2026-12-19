@@ -1,0 +1,11 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = '¿Congreso o Presidente? | Tratado';
+export const descripcion = 'Guía sobre la aprobación de tratados según los artículos 56 y 57 de la Constitución.';
+const q = ['¿Trata sobre derechos humanos?', '¿Afecta la soberanía, el dominio o la integridad del Estado?', '¿Trata sobre defensa nacional?', '¿Genera obligaciones financieras para el Estado?', '¿Crea, cambia o elimina tributos?', '¿Exige cambiar una ley o aprobar una nueva?'];
+---
+<Marco pagina="aprobacion"><div class="w" data-util data-apr><h1>¿Congreso o Presidente?</h1><p class="entra">Responde seis preguntas. Basta un sí para que el camino cambie.</p>
+  <div class="apr"><ol class="p">{q.map((t) => <li data-q={t}><h2>{t}</h2><div class="ops" role="group" aria-label={t}><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="no" aria-pressed="true">No</button></div></li>)}</ol>
+  <div class="r" aria-live="polite"><div class="m"><strong data-t></strong><p data-d></p><ol data-l></ol><a class="btn" href={ruta('contacto')}>Consultar este caso</a><p style="margin-top:20px;font-size:16px">Guía general según los artículos 56 y 57 de la Constitución.</p></div></div></div>
+</div></Marco>

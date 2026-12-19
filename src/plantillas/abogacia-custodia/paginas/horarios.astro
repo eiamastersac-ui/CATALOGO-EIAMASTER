@@ -1,0 +1,11 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Horas en común entre dos ciudades | Dos Hogares';
+export const descripcion = 'Encuentra cuándo puede hablar un niño con su mamá o papá en otro país.';
+const c = [['Lima', 'America/Lima'], ['Madrid', 'Europe/Madrid'], ['Milán', 'Europe/Rome'], ['Santiago', 'America/Santiago'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'], ['Nueva York', 'America/New_York'], ['Los Ángeles', 'America/Los_Angeles'], ['Tokio', 'Asia/Tokyo']];
+---
+<Marco pagina="horarios"><div class="w" data-util data-hor><h1>Encuentra horas en común</h1>
+  <div class="hor"><div class="dosc">{[['a', '¿Dónde está tu hijo o hija?', 1], ['b', '¿Dónde estás tú?', 0]].map(([k, t, s]) => <fieldset><legend>{t}</legend><div class="ops" data-k={k}>{c.map(([n, z], i) => <button type="button" data-v={z} data-n={n} aria-pressed={i === s ? 'true' : 'false'}>{n}</button>)}</div></fieldset>)}</div>
+  <div class="res"><strong data-t aria-live="polite"></strong><div class="dia"><span data-na></span><div data-da></div></div><div class="dia"><span data-nb></span><div data-db></div></div><p style="margin-bottom:24px">Se marcan las horas en que tu hijo está despierto fuera del horario escolar (de 7 a 8 y de 15 a 20) y tú entre las 7 y las 22. Usa la diferencia horaria de hoy.</p><a class="btn" href={ruta('contacto')}>Incluirlo en un acuerdo</a></div></div>
+</div></Marco>

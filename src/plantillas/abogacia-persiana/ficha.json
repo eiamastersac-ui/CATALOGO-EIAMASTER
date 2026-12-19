@@ -1,0 +1,24 @@
+{
+  "titulo": "Persiana",
+  "categoria": "abogacia",
+  "descripcion": "Derecho para negocios en bermellón: una persiana metálica sube y baja mostrando locales distintos, dos persianas comparan plazos de licencia y una lista la levanta con cada papel listo.",
+  "thumbnail": "/previews/abogacia-persiana.jpg",
+  "tags": [
+    "abogacía",
+    "derecho peruano",
+    "perú",
+    "multipágina",
+    "empresas",
+    "licencias"
+  ],
+  "paleta": [
+    "#ff4326",
+    "#1d0a06",
+    "#ffffff",
+    "#ffe1da"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 39
+}

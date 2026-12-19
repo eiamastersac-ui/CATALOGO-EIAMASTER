@@ -1,0 +1,11 @@
+---
+import Marco from './componentes/Marco.astro';
+import { frases } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero"><div class="par"><div><h1><span data-par="0">Dos Estados,</span> <span data-par="1">dos idiomas,</span> <span data-par="2">un mismo compromiso</span></h1><div><p>Tratado acompaña la negociación, la revisión y la aprobación de acuerdos internacionales desde el Perú.</p><div class="btns"><a class="btn" href={ruta('contacto')}>Consultar un acuerdo</a><a class="btn l" href={ruta('aprobacion')}>¿Quién lo aprueba?</a></div></div></div><div class="en" lang="en"><p class="h"><span data-par="0">Two States,</span> <span data-par="1">two languages,</span> <span data-par="2">one commitment</span></p><p>We advise on the negotiation, review and approval of international agreements from Peru.</p></div><svg class="enl" data-enl aria-hidden="true"><defs><linearGradient id="tr-dos" gradientUnits="userSpaceOnUse" y1="0" y2="0"><stop offset="50%" stop-color="#4a1fc4" /><stop offset="50%" stop-color="#fff" /></linearGradient></defs><path pathLength="1" /><circle r="8" /><circle r="8" /></svg></div></section>
+  <div class="lib"><img src={media('f1.jpg')} alt="Biblioteca con estantes de madera llenos de libros antiguos" width="1800" height="832" data-px /></div>
+  <section class="texto" data-texto><h2>Así avanza un tratado, en las dos columnas a la vez</h2><ol>{frases.map(([a, b, c], i) => <li><button type="button" class="fr" aria-expanded="false" aria-controls={`f${i}`}><span>{a}</span><span lang="en">{b}</span></button><div class="exp" id={`f${i}`}><div><p>{c}</p></div></div></li>)}</ol></section>
+  <section class="arch"><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video><div class="t"><h2>El antecedente también se lee</h2><p>Antes de interpretar una cláusula buscamos las actas, los borradores y los tratados anteriores entre las mismas partes.</p><a class="btn" href={ruta('practica')}>Ver nuestra práctica</a></div></section>
+</Marco>

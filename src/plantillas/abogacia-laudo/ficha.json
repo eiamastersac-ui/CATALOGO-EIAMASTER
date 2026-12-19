@@ -1,0 +1,26 @@
+{
+  "titulo": "Laudo",
+  "categoria": "abogacia",
+  "descripcion": "Firma de arbitraje internacional en rojo carmín: la sala del tribunal se separa en tres paneles al bajar, el expediente avanza por etapas y una herramienta redacta la cláusula arbitral.",
+  "thumbnail": "/previews/abogacia-laudo.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "arbitraje",
+    "cláusula",
+    "internacional"
+  ],
+  "paleta": [
+    "#b5122b",
+    "#ffffff",
+    "#1c0b0e",
+    "#f3e9ea"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 20,
+  "internacional": true
+}

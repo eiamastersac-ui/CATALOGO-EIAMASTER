@@ -1,0 +1,13 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Redacta tu reclamo | Reclamo';
+export const descripcion = 'Arma el texto para el Libro de Reclamaciones y calcula la fecha límite de respuesta.';
+---
+<Marco pagina="redacta"><div class="w" data-util data-red><h1>Tu reclamo, listo para copiar</h1>
+  <div class="red"><div class="e"><fieldset data-g="paso"><legend>¿Qué pasó?</legend><div class="ops"><button type="button" data-v="llegó con fallas" aria-pressed="true">Llegó con fallas</button><button type="button" data-v="no llegó" aria-pressed="false">No llegó</button><button type="button" data-v="no es lo que ofrecieron" aria-pressed="false">No es lo ofrecido</button><button type="button" data-v="me lo cobraron de más" aria-pressed="false">Cobro de más</button></div></fieldset>
+    <div class="par"><label class="campo"><span>Producto o servicio</span><input data-que value="una lavadora" maxlength="60" /></label><label class="campo"><span>Monto (S/)</span><input type="number" min="0" step="10" value="1290" inputmode="numeric" data-monto /></label></div>
+    <fieldset data-g="pide"><legend>¿Qué pides?</legend><div class="ops"><button type="button" data-v="el cambio por uno en buen estado" aria-pressed="true">Cambio</button><button type="button" data-v="la devolución del dinero" aria-pressed="false">Devolución</button><button type="button" data-v="la reparación sin costo" aria-pressed="false">Reparación</button><button type="button" data-v="que se cumpla lo ofrecido" aria-pressed="false">Que cumplan</button></div></fieldset>
+    <label class="campo"><span>¿Qué día registras el reclamo?</span><input type="date" data-dia /></label></div>
+  <div class="z"><h2>Texto del reclamo</h2><p class="tx" data-texto aria-live="polite"></p><p class="li">La empresa debe responder hasta el <span data-lim></span>.</p><div class="bts"><button class="btn" type="button" data-copia>Copiar texto</button><a class="btn l" href={ruta('contacto')}>Que lo revise un abogado</a></div><p class="n">La fecha cuenta de lunes a viernes. Si hay feriados en medio, súmalos.</p></div></div>
+</div></Marco>

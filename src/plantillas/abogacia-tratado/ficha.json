@@ -1,0 +1,26 @@
+{
+  "titulo": "Tratado",
+  "categoria": "abogacia",
+  "descripcion": "Firma de derecho internacional público en violeta: toda la portada se lee en dos columnas, español e inglés, que se enlazan frase a frase, y una guía dice si un tratado va al Congreso.",
+  "thumbnail": "/previews/abogacia-tratado.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "tratados",
+    "bilingüe",
+    "internacional"
+  ],
+  "paleta": [
+    "#4a1fc4",
+    "#ffffff",
+    "#150833",
+    "#e8e0ff"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 26,
+  "internacional": true
+}

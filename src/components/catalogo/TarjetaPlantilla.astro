@@ -34,6 +34,7 @@ const textoBusqueda = normalizar(
   data-tags={ficha.tags.join(" ")}
   data-rubro={rubro}
   data-estilo={ficha.estilo ?? ""}
+  data-internacional={ficha.internacional ? "1" : "0"}
   data-buscar={textoBusqueda}
   data-titulo={ficha.titulo}
   data-orden={ficha.orden}
@@ -52,6 +53,11 @@ const textoBusqueda = normalizar(
           <span class={`tarjeta__estilo tarjeta__estilo--${ficha.estilo}`}>
             {etiquetasEstilo[ficha.estilo]}
           </span>
+        )
+      }
+      {
+        ficha.internacional && (
+          <span class="tarjeta__alcance">Internacional</span>
         )
       }
       <img

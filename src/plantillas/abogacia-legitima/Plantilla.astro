@@ -1,0 +1,14 @@
+---
+import Marco from './componentes/Marco.astro';
+import { familias } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero" data-hero>
+    <div class="casa" data-casa={media('f1.jpg')} role="img" aria-label="Fachada de una casa con balcones, dividida en una parte por heredero">{familias[0][1].map((p, i) => <div class="tro"><img src={media('f1.jpg')} alt="" style={`width:calc(100vw);left:calc(${-i} * 100vw / 3)`} /><div class="e"><b>1/3</b><span>{p}</span></div></div>)}</div>
+    <div class="w aba"><h1><span>La casa es una.</span><span>Los herederos, varios</span></h1><div><p>Elige una familia y mira cómo reparte la ley peruana.</p><div class="ops" data-fam role="group" aria-label="Familia">{familias.slice(0, 4).map(([t], i) => <button type="button" data-v={i} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div></div></div>
+  </section>
+  <section class="tercio" data-tercio><div class="w"><h2>Con hijos o cónyuge, un tercio lo decides tú</h2><div class="barra"><div class="a"><b>2/3</b><p>La legítima. La ley la reserva para los herederos forzosos.</p></div><div class="b"><b>1/3</b><p>Libre disposición: un hijo, un amigo o una obra.</p></div></div><p class="f">Código Civil, artículo 725. Si solo hay padres u otros ascendientes, la parte libre llega a la mitad (artículo 726).</p></div></section>
+  <section class="mitad"><figure><img src={media('f3.jpg')} alt="Manos de varias generaciones apoyadas unas sobre otras" width="1200" height="1800" loading="lazy" data-px /></figure><div class="q"><h2>Antes de repartir se separa lo que ya era de la pareja</h2><ol><li><b>Los bienes comunes</b>La mitad es del cónyuge por gananciales. No es herencia.</li><li><b>La otra mitad y los bienes propios</b>Eso sí se hereda, después de pagar las deudas.</li><li><b>Las partes iguales</b>El cónyuge recibe lo mismo que un hijo.</li></ol><a class="btn" href={ruta('reparto')}>Calcular con mi familia</a></div></section>
+  <section class="via2" data-via2 aria-label="Dos vías"><figure><img src={media('f4.jpg')} alt="Corredor de una casona con columnas de piedra y puertas celestes" width="1350" height="1800" loading="lazy" data-pz /></figure><div class="l"><div><b>Notario</b><p>Si todos los herederos están de acuerdo y tienen sus partidas.</p></div><div><b>Juez</b><p>Si alguien se opone, falta probar un parentesco o hay bienes ocultos.</p></div></div></section>
+</Marco>

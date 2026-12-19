@@ -1,0 +1,11 @@
+---
+import Marco from './componentes/Marco.astro';
+import { lineas, reglas } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero"><div class="w"><div class="i"><h1>Un buen contrato no deja nada a la interpretación</h1><p>Tachamos lo vago y escribimos lo que se puede exigir en cualquier país.</p><a class="btn" href={ruta('contacto')}>Enviar un borrador</a></div>
+    <article class="contr" data-contr aria-label="Ejemplo de contrato corregido"><h2>Contrato de compraventa internacional</h2><ol>{lineas.map((l) => <li><p class="x">{l.a}<del>{l.mal}</del> <ins>{l.bien}{l.f}</ins></p><p class="n">{l.p}</p></li>)}</ol><span class="lapiz" aria-hidden="true"></span><span class="estado" aria-hidden="true">Corrigiendo</span></article></div></section>
+  <section class="firma"><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video><div class="t"><h2>Leemos el borrador como lo leería tu contraparte</h2><p>Entregamos el texto con cambios marcados y una nota breve por cada riesgo, para que sepas qué negociar y qué aceptar.</p><a class="btn" href={ruta('contratos')}>Ver contratos</a></div></section>
+  <section class="mini"><div class="w"><div class="sig">{Object.keys(reglas).map((k) => <a href={ruta('incoterms')} data-sig={k}>{k}</a>)}<div class="tray" aria-hidden="true">{Array.from({ length: 8 }, () => <i></i>)}</div></div><div><h2>Tres letras que mueven miles de dólares</h2><p>Cada Incoterm cambia quién paga el flete, quién hace la aduana y quién pierde si la carga se daña.</p><a class="btn" href={ruta('incoterms')}>Comparar Incoterms</a></div></div></section>
+</Marco>

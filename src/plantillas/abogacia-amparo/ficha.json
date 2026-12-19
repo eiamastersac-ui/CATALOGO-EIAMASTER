@@ -1,0 +1,24 @@
+{
+  "titulo": "Amparo",
+  "categoria": "abogacia",
+  "descripcion": "Estudio constitucional en vino y salmón: una rueda de derechos gira en letra gigante, cuatro garantías se abren como puertas y una guía dice cuál corresponde y cuándo vence.",
+  "thumbnail": "/previews/abogacia-amparo.jpg",
+  "tags": [
+    "abogacía",
+    "derecho peruano",
+    "perú",
+    "multipágina",
+    "constitucional",
+    "derechos"
+  ],
+  "paleta": [
+    "#6d0c2c",
+    "#ffb59e",
+    "#ffffff",
+    "#ffe9e2"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 40
+}

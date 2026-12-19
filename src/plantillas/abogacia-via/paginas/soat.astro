@@ -1,0 +1,12 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { coberturas, UIT } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Qué cubre el SOAT | Vía';
+export const descripcion = 'Coberturas del SOAT por persona en UIT y soles de 2026.';
+---
+<Marco pagina="soat"><div class="w" data-util data-soa><div class="sot"><div class="top"><h1>Toca lo que pasó</h1><p class="to" aria-live="polite"><span>Cobertura, hasta</span><strong data-tot></strong></p></div>
+  <div class="cols" role="group" aria-label="Consecuencias del accidente">{coberturas.map(([t, u, s]) => <button type="button" class="c" style={`--u:${u}`} data-u={u} data-t={t} aria-pressed={s ? 'true' : 'false'}><b>S/ {(u * UIT).toLocaleString('es-PE')}</b><span>{t}</span></button>)}</div>
+  <div class="ab"><label><span>Personas afectadas <output data-o>1</output></span><input type="range" min="1" max="8" value="1" data-p /></label>
+    <fieldset data-g><legend>El vehículo</legend><div class="ops"><button type="button" data-v="si" aria-pressed="true">Tenía SOAT o AFOCAT</button><button type="button" data-v="no" aria-pressed="false">Sin seguro o se fugó</button></div></fieldset>
+    <div class="re" aria-live="polite"><p data-d></p><a class="btn" href={ruta('contacto')}>Revisar mi caso</a><p class="n">UIT 2026: S/ {UIT.toLocaleString('es-PE')}. El monto final depende de los gastos y del grado de la lesión.</p></div></div></div></div></Marco>

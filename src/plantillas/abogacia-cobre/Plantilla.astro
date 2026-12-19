@@ -1,0 +1,12 @@
+---
+import Marco from './componentes/Marco.astro';
+import { capas } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+const f = ['f1.jpg', 'f4.jpg', 'v', 'f2.jpg'];
+const alt = ['Vista amplia de una ciudad peruana entre cerros', 'Capas de mineral vistas desde arriba', '', 'Costa de Lima desde el aire'];
+---
+<Marco>
+  <section class="hero"><div class="cap"><img src={media('f3.jpg')} alt="Camión de carga en los bancos de una mina a tajo abierto" width="1800" height="1200" data-px /><div class="sonda" aria-hidden="true"><i></i><b></b></div></div><div class="w"><div class="bl"><h1>Invertir en el Perú se decide por capas</h1><div class="ln"><p>Veta acompaña a empresas extranjeras en minería, energía e infraestructura. Revisamos todo lo que hay debajo del trato.</p><div class="btns"><a class="btn" href={ruta('contacto')}>Presentar un proyecto</a><a class="btn l" href={ruta('acuerdos')}>Ver acuerdos por país</a></div></div></div></div></section>
+  <ol class="pila">{capas.map((c, i) => <li><div class="w"><div><h2>{c.t}</h2><p>{c.d}</p><ul>{c.l.map((x) => <li>{x}</li>)}</ul></div><figure>{f[i] === 'v' ? <video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video> : <img src={media(f[i])} alt={alt[i]} loading="lazy" data-px />}</figure></div></li>)}</ol>
+  <section class="metal"><figure><img src={media('f5.jpg')} alt="Láminas de cobre enrolladas en espiral" loading="lazy" /></figure><div class="t"><h2>El mejor momento para protegerse es antes de entrar</h2><p>La estructura que eliges el primer día define qué acuerdo te ampara y ante quién puedes reclamar.</p><a class="btn" href={ruta('capas')}>Ver qué revisamos</a></div></section>
+</Marco>

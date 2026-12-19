@@ -1,0 +1,14 @@
+---
+import Marco from './componentes/Marco.astro';
+import { formas, locales } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero" data-hero><div class="loc" data-loc>{locales.map(([t, f, p], i) => <img src={media(f)} alt={`${t} abierta al público`} class={i === 0 ? 'on' : ''} style={`object-position:${p}`} data-t={t} />)}</div><p class="rot" data-rot>{locales[0][0]}</p>
+    <div class="per" data-per><div class="w"><h1>Abre con los papeles listos</h1><div class="f"><a class="btn" href={ruta('abrir')}>Ver qué me falta</a><p>Empresa, contrato de local y licencia, en el orden correcto.</p></div></div></div></section>
+  <section class="sec"><div class="w"><h2>La licencia depende del riesgo, no del tamaño</h2><div class="pla" data-pla>
+    <div style="--h:14"><div class="q"><b>2</b><h3>días hábiles, como máximo</h3><p>Riesgo bajo o medio. Aprobación automática; la inspección viene después.</p></div><div class="per" aria-hidden="true"></div></div>
+    <div style="--h:14"><div class="q"><b>8</b><h3>días hábiles, como máximo</h3><p>Riesgo alto o muy alto. La inspección técnica va antes.</p></div><div class="per" aria-hidden="true"></div></div></div></div></section>
+  <section class="soc" data-soc data-util><div class="w"><h2>¿Cuántos son en el negocio?</h2><div class="ops" role="group" aria-label="Número de socios"><button type="button" data-v="1" aria-pressed="false">Estoy solo</button><button type="button" data-v="2" aria-pressed="true">De 2 a 20</button><button type="button" data-v="3" aria-pressed="false">Más de 20</button></div><ul aria-live="polite">{formas.map(([t, s, , , k]) => <li data-k={k} class={k === 2 ? 'on' : ''}><b>{t}</b><span>{s}</span></li>)}</ul><p style="margin-top:30px"><a class="btn" href={ruta('formas')}>Comparar las cinco</a></p></div></section>
+  <section class="cie"><figure><img src={media('f3.jpg')} alt="Mujer que camina frente a un local con la persiana azul cerrada" width="1800" height="1176" loading="lazy" data-px /></figure><div class="q"><h2>Un local cerrado igual paga alquiler</h2><p>Revisamos la zona y el contrato antes de que firmes, para que los días de renta empiecen cuando puedas vender.</p><a class="btn" href={ruta('contacto')}>Revisar mi contrato</a></div></section>
+</Marco>

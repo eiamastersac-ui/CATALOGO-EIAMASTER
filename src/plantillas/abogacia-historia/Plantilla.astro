@@ -1,0 +1,15 @@
+---
+import Marco from './componentes/Marco.astro';
+import { hojas, linea } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+const L = [4, 26, 60, 82];
+---
+<Marco>
+  <section class="hero"><div class="w t"><h1>Lo que no está escrito también se investiga</h1><div><p>Leemos la historia clínica hora por hora hasta encontrar dónde falta una explicación.</p><a class="btn" href={ruta('linea')}>Armar mi línea</a></div></div>
+    <div class="ban" data-ban role="img" aria-label="Línea de tiempo de ejemplo en un hospital: ingreso, evaluación, un vacío de cuatro horas y veinte minutos, cirugía y recuperación">
+      <div class="lin"><i></i><i></i><span class="pt"></span></div>{linea.map(([h, t], i) => <p class="no" style={`--l:${L[i]}`}><b>{h}</b><span>{t}</span></p>)}
+      <figure><img src={media('f1.jpg')} alt="" /></figure><div class="vac"><b>4 h 20 min</b><span>sin registro</span></div><figure><img src={media('f1.jpg')} alt="" /></figure></div></section>
+  <section class="abn" data-abn><div class="fijo"><h2>Seis documentos cuentan la atención</h2>{hojas.map(([t, d]) => <div class="ho"><h3>{t}</h3><p>{d}</p></div>)}</div></section>
+  <section class="pas" data-pas><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video><div class="q"><h2>No todo mal resultado es una falla</h2><p>Por eso empezamos con una opinión médica independiente. Si no hay caso, te lo decimos antes de gastar en un juicio.</p><a class="btn" href={ruta('pedir')}>Qué documentos pedir</a></div></section>
+  <section class="anos"><div class="w"><h2>El plazo cambia según la vía</h2><div><b data-n="2">2</b><h3>años</h3><p>Responsabilidad extracontractual. Código Civil, artículo 2001, inciso 4.</p></div><div><b data-n="10">10</b><h3>años</h3><p>Acción personal, como el incumplimiento de un contrato con la clínica. Artículo 2001, inciso 1.</p></div></div></section>
+</Marco>

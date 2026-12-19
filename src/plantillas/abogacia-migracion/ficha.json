@@ -1,0 +1,26 @@
+{
+  "titulo": "Residencia",
+  "categoria": "abogacia",
+  "descripcion": "Estudio migratorio en verde vivo con menú flotante: un panel de salidas donde cada motivo muestra su calidad migratoria, video de pista y un buscador de vía en tres toques.",
+  "thumbnail": "/previews/abogacia-migracion.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "migración",
+    "visas",
+    "internacional"
+  ],
+  "paleta": [
+    "#00c46a",
+    "#ffffff",
+    "#04170d",
+    "#e4f8ec"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 24,
+  "internacional": true
+}

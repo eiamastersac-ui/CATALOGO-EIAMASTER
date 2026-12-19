@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../estilos.css';
+import { aviso, marca, paginas, ruta, wa } from '../datos/sitio.js';
+interface Props { pagina?: string }
+const { pagina = '' } = Astro.props;
+---
+<div class="tpl-abogacia-apostilla" data-pagina={pagina || 'inicio'}>
+  <a class="salta" href="#main">Ir al contenido</a>
+  <header class="cab" data-cab>
+    <div class="w cab-in">
+      <a class="marca" href={ruta()} aria-label={`${marca.nombre}, inicio`}><span>{marca.nombre}</span><small>{marca.lema}</small></a>
+      <button type="button" class="menu-b" data-menu aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav class="nav" id="menu" aria-label="Principal"><ul>{paginas.map((p) => <li><a href={ruta(p.id)} aria-current={p.id === pagina ? 'page' : undefined}>{p.t}</a></li>)}</ul></nav>
+    </div>
+  </header>
+  <main id="main" class={pagina ? 'int' : 'ini'}>
+    {pagina && <div class="w"><a class="volver" href={ruta()}>Volver a Inicio</a></div>}
+    <slot />
+  </main>
+  <footer class="pie">
+    <div class="w">
+      <p class="nom">{marca.nombre}</p>
+      <div class="pie-g">
+        <div><h2>{marca.lema}</h2><p>{marca.resumen}</p></div>
+        <nav aria-label="Pie"><h2>Páginas</h2><ul>{paginas.map((p) => <li><a href={ruta(p.id)}>{p.t}</a></li>)}</ul></nav>
+        <div><h2>Contacto</h2><ul><li><a href={`mailto:${marca.correo}`}>{marca.correo}</a></li><li><a href={wa(marca.saludo)} target="_blank" rel="noopener">WhatsApp</a></li><li>{marca.cobertura}</li></ul></div>
+      </div>
+      <p class="nota">Plantilla de muestra: el nombre y los datos de contacto son de ejemplo. La información es general y no reemplaza la revisión de un abogado.</p>
+    </div>
+  </footer>
+  {!['contacto', aviso.pagina].includes(pagina) && <>
+    <aside class="aviso" id="aviso" data-aviso aria-label="Aviso"><h2>{aviso.titulo}</h2><p>{aviso.texto}</p><a href={ruta(aviso.pagina)}>{aviso.boton}</a><button type="button" data-cerrar aria-label="Minimizar el aviso">×</button></aside>
+    <button type="button" class="aviso-m" data-mini aria-controls="aviso" aria-expanded="false">{aviso.corto}</button>
+  </>}
+  <a class="wa" href={wa(marca.saludo)} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp, se abre en una pestaña nueva"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8ZM8.600 7.300c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.100s.9 2.500 1 2.600c.1.2 1.800 2.800 4.400 3.800 2.200.9 2.600.7 3.100.600.5 0 1.500-.600 1.700-1.200.2-.600.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3l-1.800-.900c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.100-.4-2-1.200-.800-.700-1.300-1.500-1.400-1.800-.2-.200 0-.400.1-.500l.4-.500.2-.400v-.4l-.8-1.900c-.200-.500-.4-.4-.600-.4Z"/></svg><span aria-hidden="true">Escríbenos por WhatsApp</span></a>
+  <i class="cortina" data-cortina aria-hidden="true"></i>
+</div>
+<script>
+  import '../scripts/marco.js';
+  import '../scripts/idea.js';
+</script>

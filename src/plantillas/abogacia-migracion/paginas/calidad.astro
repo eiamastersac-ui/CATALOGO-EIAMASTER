@@ -1,0 +1,12 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { motivos } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Encuentra tu vía migratoria | Residencia';
+export const descripcion = 'Tres toques para ubicar la calidad migratoria que te corresponde.';
+const b = [['m', '¿Para qué vienes?', motivos.map((m) => m.m)], ['l', '¿Dónde estás ahora?', ['En el Perú', 'En otro país']], ['n', '¿De dónde es tu pasaporte?', ['Argentina', 'Bolivia', 'Brasil', 'Chile', 'Colombia', 'Ecuador', 'Paraguay', 'Uruguay', 'Otro país']]];
+---
+<Marco pagina="calidad"><div class="w" data-util data-via><h1>Encuentra tu vía en tres toques</h1>
+  <div class="via"><div>{b.map(([k, t, o]) => <fieldset><legend>{t}</legend><div class="ops" data-k={k}>{(o as string[]).map((x, i) => <button type="button" data-v={x} aria-pressed={i === 0 ? 'true' : 'false'}>{x}</button>)}</div></fieldset>)}</div>
+  <div class="res" aria-live="polite"><span>Tu vía probable</span><strong data-c></strong><p data-d></p><ul data-p></ul><a class="btn" href={ruta('contacto')}>Consultar esta vía</a><p style="margin-top:18px;font-size:16px">Orientación general. Migraciones puede pedir otros documentos.</p></div></div>
+</div></Marco>

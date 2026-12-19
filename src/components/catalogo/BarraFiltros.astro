@@ -6,8 +6,9 @@
  *   sin importar mayusculas ni tildes. Atajo: tecla "/".
  * - Rubros: pocas opciones amplias (con conteo) en vez de una por categoria.
  * - Estilo: solo aparece si alguna ficha declara `estilo`.
+ * - Alcance: solo aparece si alguna ficha es `internacional`.
  * - Orden: recomendado, nuevas primero o A-Z.
- * - Los filtros quedan en la URL (?q=&rubro=&estilo=&orden=), asi un enlace
+ * - Los filtros quedan en la URL (?q=&rubro=&estilo=&alcance=&orden=), asi un enlace
  *   comparte exactamente la misma busqueda y el boton atras funciona.
  *
  * Todo corre sobre el HTML ya generado: no hay fetch ni framework.
@@ -15,10 +16,11 @@
 interface Props {
   rubros: { nombre: string; total: number }[];
   estilos: { id: string; nombre: string; total: number }[];
+  internacionales: number;
   total: number;
 }
 
-const { rubros, estilos, total } = Astro.props;
+const { rubros, estilos, internacionales, total } = Astro.props;
 ---
 
 <section class="buscador" aria-label="Buscar plantillas">
@@ -64,6 +66,7 @@ const { rubros, estilos, total } = Astro.props;
       }
     </div>
 
+    <div class="filtros-par">
     {
       estilos.length > 0 && (
         <div class="filtros" role="group" aria-label="Filtrar por estilo">
@@ -79,6 +82,22 @@ const { rubros, estilos, total } = Astro.props;
         </div>
       )
     }
+
+    {
+      internacionales > 0 && (
+        <div class="filtros" role="group" aria-label="Filtrar por alcance">
+          <span class="filtros__label">Alcance</span>
+          <button type="button" class="filtro-btn" data-alcance-btn="" aria-pressed="true">
+            Todos
+          </button>
+          <button type="button" class="filtro-btn" data-alcance-btn="internacional" aria-pressed="false">
+            Internacional <span class="filtro-btn__n">{internacionales}</span>
+          </button>
+        </div>
+      )
+    }
+
+    </div>
 
     <div class="buscador__estado">
       <p aria-live="polite" data-resultado>{total} plantillas</p>
@@ -96,6 +115,7 @@ const { rubros, estilos, total } = Astro.props;
   const selOrden = document.querySelector<HTMLSelectElement>('[data-orden]')!;
   const btnsRubro = [...document.querySelectorAll<HTMLButtonElement>('[data-rubro-btn]')];
   const btnsEstilo = [...document.querySelectorAll<HTMLButtonElement>('[data-estilo-btn]')];
+  const btnsAlcance = [...document.querySelectorAll<HTMLButtonElement>('[data-alcance-btn]')];
   const resultado = document.querySelector<HTMLElement>('[data-resultado]')!;
   const limpiar = document.querySelector<HTMLButtonElement>('[data-limpiar]')!;
   const vacio = document.querySelector<HTMLElement>('[data-catalogo-vacio]');
@@ -107,6 +127,7 @@ const { rubros, estilos, total } = Astro.props;
       i,
       rubro: d.rubro ?? '',
       estilo: d.estilo ?? '',
+      internacional: d.internacional === '1',
       texto: d.buscar ?? '',
       titulo: d.titulo ?? '',
       nuevo: d.nuevo === '1',
@@ -114,13 +135,14 @@ const { rubros, estilos, total } = Astro.props;
   });
   const total = items.length;
 
-  const estado = { q: '', rubro: '', estilo: '', orden: 'recomendado' };
+  const estado = { q: '', rubro: '', estilo: '', alcance: '', orden: 'recomendado' };
 
   function leerUrl() {
     const p = new URLSearchParams(location.search);
     estado.q = p.get('q') ?? '';
     estado.rubro = p.get('rubro') ?? '';
     estado.estilo = p.get('estilo') ?? '';
+    estado.alcance = p.get('alcance') ?? '';
     estado.orden = p.get('orden') ?? 'recomendado';
   }
 
@@ -129,6 +151,7 @@ const { rubros, estilos, total } = Astro.props;
     if (estado.q) p.set('q', estado.q);
     if (estado.rubro) p.set('rubro', estado.rubro);
     if (estado.estilo) p.set('estilo', estado.estilo);
+    if (estado.alcance) p.set('alcance', estado.alcance);
     if (estado.orden !== 'recomendado') p.set('orden', estado.orden);
     const qs = p.toString();
     history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
@@ -142,6 +165,7 @@ const { rubros, estilos, total } = Astro.props;
       const ok =
         (!estado.rubro || it.rubro === estado.rubro) &&
         (!estado.estilo || it.estilo === estado.estilo) &&
+        (estado.alcance !== 'internacional' || it.internacional) &&
         palabras.every((p) => it.texto.includes(p));
       it.li.hidden = !ok;
       if (ok) visibles++;
@@ -156,10 +180,11 @@ const { rubros, estilos, total } = Astro.props;
 
     for (const b of btnsRubro) b.setAttribute('aria-pressed', String(b.dataset.rubroBtn === estado.rubro));
     for (const b of btnsEstilo) b.setAttribute('aria-pressed', String(b.dataset.estiloBtn === estado.estilo));
+    for (const b of btnsAlcance) b.setAttribute('aria-pressed', String(b.dataset.alcanceBtn === estado.alcance));
     if (input.value !== estado.q) input.value = estado.q;
     selOrden.value = estado.orden;
 
-    const filtrando = Boolean(estado.q || estado.rubro || estado.estilo);
+    const filtrando = Boolean(estado.q || estado.rubro || estado.estilo || estado.alcance);
     resultado.textContent = filtrando
       ? `${visibles} de ${total} plantillas`
       : `${total} plantillas`;
@@ -199,10 +224,17 @@ const { rubros, estilos, total } = Astro.props;
       aplicar();
     });
   }
+  for (const b of btnsAlcance) {
+    b.addEventListener('click', () => {
+      estado.alcance = estado.alcance === b.dataset.alcanceBtn ? '' : (b.dataset.alcanceBtn ?? '');
+      aplicar();
+    });
+  }
   const reiniciar = () => {
     estado.q = '';
     estado.rubro = '';
     estado.estilo = '';
+    estado.alcance = '';
     aplicar();
   };
   limpiar.addEventListener('click', reiniciar);

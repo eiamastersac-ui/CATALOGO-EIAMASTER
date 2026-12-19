@@ -1,0 +1,10 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Calcula la alcabala | Predio';
+export const descripcion = 'Impuesto de alcabala con la UIT de 2026.';
+---
+<Marco pagina="alcabala"><div class="w" data-util data-alc><h1>¿Cuánto pagarás de alcabala?</h1><p class="entra">Es el 3 % sobre lo que pasa de 10 UIT. Lo paga quien compra.</p>
+  <div class="alc"><div class="e"><label><span>Precio de compra (S/)</span><input type="number" min="0" step="1000" value="320000" inputmode="numeric" data-precio /></label><label><span>Valor de autoavalúo (S/)</span><input type="number" min="0" step="1000" value="210000" inputmode="numeric" data-auto /></label><div class="ops" role="group" aria-label="Ejemplos de precio"><button type="button" data-v="50000">S/ 50,000</button><button type="button" data-v="180000">S/ 180,000</button><button type="button" data-v="650000">S/ 650,000</button></div></div>
+  <div class="z" aria-live="polite"><span>Alcabala estimada</span><strong data-t></strong><div class="br" aria-hidden="true"><i data-l>No paga</i><b>Paga 3 %</b></div><dl><div><dt>Base: el mayor de los dos valores</dt><dd data-b></dd></div><div><dt>Tramo que no paga (10 UIT)</dt><dd>S/ 55,000</dd></div><div><dt>Parte que paga</dt><dd data-g></dd></div></dl><a class="btn" href={ruta('contacto')}>Consultar esta compra</a><p class="n">UIT 2026: S/ 5,500. Cálculo referencial; lo determina la municipalidad.</p></div></div>
+</div></Marco>

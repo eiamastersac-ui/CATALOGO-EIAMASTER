@@ -45,11 +45,16 @@ const estilos = (Object.keys(nombresEstilo) as (keyof typeof nombresEstilo)[])
 <CatalogoLayout titulo="Catálogo de Plantillas Web">
   <CabeceraSitio
     titulo="Catálogo de plantillas"
-    subtitulo="Sitios web listos para personalizar: tiendas, clínicas, notarías, estudios contables y más. Busca por rubro o por palabra y haz clic en una tarjeta para abrir el diseño completo."
+    subtitulo="Sitios web listos para personalizar: tiendas, clínicas, notarías, estudios contables, abogados y más. Busca por rubro o por palabra y haz clic en una tarjeta para abrir el diseño completo."
     total={entradas.length}
   />
 
-  <BarraFiltros rubros={rubros} estilos={estilos} total={entradas.length} />
+  <BarraFiltros
+    rubros={rubros}
+    estilos={estilos}
+    internacionales={entradas.filter((e) => e.data.internacional).length}
+    total={entradas.length}
+  />
 
   <main class="catalogo-wrap">
     {entradas.length === 0 ? (

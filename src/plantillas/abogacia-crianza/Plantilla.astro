@@ -1,0 +1,16 @@
+---
+import Marco from './componentes/Marco.astro';
+import { martes, rubros } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+const C = [['#fff', '#3a0010'], ['#ffe3ec', '#3a0010'], ['#ffc9da', '#3a0010'], ['#ff9dbb', '#3a0010'], ['#d3002e', '#fff'], ['#8a0320', '#fff']];
+---
+<Marco>
+  <section class="hero">
+    <div class="t"><h1>Criar cuesta todos los días</h1><div><p>Ponemos en orden los gastos de tu hijo y pedimos una pensión que los cubra.</p><a class="btn" href={ruta('cuentas')}>Armar mis cuentas</a></div></div>
+    <div class="torre" data-torre role="group" aria-label="Gastos de un hijo, montos de ejemplo"><div class="tot"><span>Un mes, de ejemplo</span><b data-tot>S/ {rubros.reduce((a, r) => a + Number(r[1]), 0).toLocaleString('es-PE')}</b></div>{rubros.map(([t, m, d], i) => <button type="button" data-v={i} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${C[i][0]};--k:${C[i][1]}`}><b>{t}</b><i>S/ {m}</i><small>{d}</small></button>)}</div>
+    <div class="foto"><img src={media('f1.jpg')} alt="Madre cocinando junto a su hijo pequeño, que sonríe sentado en la mesa" width="1800" height="1200" data-ft /></div>
+  </section>
+  <section class="ley" data-ley><div class="w"><p>La ley llama alimentos al sustento <span class="im"><img src={media('f1.jpg')} alt="" loading="lazy" /></span>, la casa, la ropa, los estudios <span class="im"><img src={media('f3.jpg')} alt="" loading="lazy" /></span>, la salud y también al juego <span class="im"><img src={media('f4.jpg')} alt="" loading="lazy" /></span>.</p><small>Código Civil peruano, artículo 472.</small></div></section>
+  <section class="mar" data-mar><div class="w"><div class="su"><h2>Un martes cualquiera</h2><strong><small>S/</small><span data-suma>52</span></strong><p>Nadie guarda estas boletas. Te enseñamos cuáles sí.</p></div><ol>{martes.map(([h, t, m]) => <li data-m={m}><span>{h}</span><b>{t}</b><i>S/ {m}</i></li>)}</ol></div></section>
+  <section class="dos"><figure><img src={media('f2.jpg')} alt="Niños de espaldas caminando al colegio con mochilas de colores" width="1800" height="1600" loading="lazy" data-px /></figure><div class="q"><h2>También ayudamos a quien paga</h2><p>Depositar a tiempo, guardar constancias y pedir un cambio de monto cuando los ingresos cambian evita deudas y peleas.</p><a class="btn" href={ruta('proceso')}>Ver cómo es el proceso</a></div></section>
+</Marco>

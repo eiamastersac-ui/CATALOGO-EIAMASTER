@@ -1,0 +1,14 @@
+---
+import Marco from './componentes/Marco.astro';
+import { casos, coberturas, momentos, UIT } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero" data-hero><div class="esc"><img class="ci" src={media('cielo.jpg')} alt="Carretera recta que cruza el desierto de la costa hacia los cerros" width="1800" height="1197" /><h1 data-tit><span>Después</span> <span>del choque</span></h1><div class="su" data-su><img src={media('suelo.webp')} alt="" width="1800" height="757" /><canvas width="1800" height="1197" data-linea aria-hidden="true"></canvas></div></div>
+    <div class="dat"><p>Te decimos qué hacer hoy, qué paga el seguro y cuánto más puedes reclamar.</p><a class="btn" href={ruta('soat')}>Ver qué cubre el SOAT</a></div></section>
+  <section class="mom" data-mom aria-label="Qué hacer después de un accidente"><div class="vis" aria-hidden="true"><img src={media('f2.jpg')} alt="" width="1800" height="1200" loading="lazy" data-foto /><p data-cuando>{momentos[0][0]}</p></div><ol>{momentos.map(([c, t, d, z]) => <li data-c={c} data-z={z.join(' ')}><h2>{t}</h2><p>{d}</p></li>)}</ol></section>
+  <section class="col"><div class="w"><h2>Hasta esto paga el SOAT por cada persona</h2><p>No importa quién tuvo la culpa. Son topes: lo que falte se reclama al responsable.</p></div>
+    <ul class="cols" data-cols>{coberturas.map(([t, u]) => <li class="c" style={`--u:${u}`}><b>S/ {(u * UIT).toLocaleString('es-PE')}</b><span>{t}</span><small>{u} UIT</small></li>)}</ul></section>
+  <section class="let" data-let><h2 style={`--ft:url(${media('f4.jpg')})`}>No firmes el mismo día</h2><div class="w"><p>Un golpe que hoy parece leve puede necesitar cirugía en un mes. Espera el diagnóstico completo antes de aceptar un monto.</p><a class="btn" href={ruta('contacto')}>Revisar un acuerdo</a></div></section>
+  <section class="qui" data-qui><figure><img src={media('f3.jpg')} alt="Carretera con curvas cerradas entre árboles, vista desde arriba" width="1800" height="1350" loading="lazy" data-px /></figure><nav class="t" aria-label="A quién ayudamos">{casos.map(([t]) => <a class="p" href={ruta('casos')}>{t}</a>)}</nav></section>
+</Marco>

@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { practica } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Práctica | Tratado';
+export const descripcion = 'Tratados, cooperación, inmunidades, derechos humanos y fronteras.';
+---
+<Marco pagina="practica"><div class="w"><h1>Cinco materias, siempre en dos idiomas</h1><ul class="prac">{practica.map(([a, b, c]) => <li><h2>{a}</h2><span lang="en">{b}</span><p>{c}</p></li>)}</ul><p style="margin-top:36px"><a class="btn" href={ruta('contacto')}>Consultar un acuerdo</a></p></div></Marco>

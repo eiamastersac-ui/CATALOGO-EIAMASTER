@@ -1,0 +1,12 @@
+---
+import Marco from './componentes/Marco.astro';
+import { derechos, garantias } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+const C = [['#ffb59e', '#4a0519'], ['#6d0c2c', '#fff'], ['#ffe9e2', '#4a0519'], ['#b02a52', '#fff']];
+---
+<Marco>
+  <section class="hero" data-hero><div class="w"><div class="t"><h1>Tus derechos también se demandan</h1><p>Si una autoridad o una empresa los vulnera, un juez puede ordenar que pare.</p><a class="btn" href={ruta('garantia')}>Ver qué me corresponde</a></div><div class="rueda" data-rueda aria-hidden="true">{derechos.map((d) => <span>{d}</span>)}</div></div></section>
+  <section class="gar" data-gar role="group" aria-label="Cuatro garantías constitucionales">{garantias.map(([t, d, n], i) => <button type="button" data-v={i} aria-pressed={i === 1 ? 'true' : 'false'} style={`--c:${C[i][0]};--t:${C[i][1]}`}><b>{t}</b><span>{d}<i>{n}</i></span></button>)}</section>
+  <section class="plaza" data-plaza><div class="fijo"><figure><img src={media('f1.jpg')} alt="Catedral y palmeras en la Plaza de Armas de Lima" width="1800" height="1200" loading="lazy" /></figure><div class="q"><h2>Del juzgado al Tribunal Constitucional</h2></div></div></section>
+  <section class="pub"><figure><img src={media('f3.jpg')} alt="Siluetas de personas con los brazos en alto, en blanco y negro" width="1200" height="1800" loading="lazy" data-px /></figure><div class="q"><h2>No solo frente al Estado</h2><p>El amparo procede contra cualquier autoridad, funcionario o persona. Un colegio, una clínica o un empleador también pueden ser demandados. Constitución, artículo 200.</p><a class="btn" href={ruta('como')}>Cómo se presenta</a></div></section>
+</Marco>

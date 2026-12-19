@@ -1,0 +1,11 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Arma tus cuentas | Crianza';
+export const descripcion = 'Suma los gastos de tu hijo por rubro y obtén la lista de papeles para sustentarlos.';
+const R = [['Comida', 420, 'Boletas de mercado y lonchera', '#fff'], ['Casa', 310, 'Contrato de alquiler y recibos de servicios', '#ffdbe7'], ['Ropa', 80, 'Boletas de uniforme y zapatos', '#ffb8d0'], ['Estudios', 260, 'Constancia de matrícula, pensiones y útiles', '#ff8ba5'], ['Salud', 120, 'Recetas, boletas de farmacia e informes', '#8a0320'], ['Cuidado', 0, 'Recibos de quien lo cuida', '#5c0218'], ['Recreación', 90, 'Recibos de talleres o deportes', '#3a0010']];
+---
+<Marco pagina="cuentas"><div class="w" data-util data-arma><h1>La cuenta de un mes</h1><p class="entra">Mueve cada rubro hasta acercarte a lo que gastas en tu hijo.</p>
+  <div class="arma"><div class="e">{R.map(([t, v, p]) => <label data-r={t} data-p={p}><span>{t}</span><input type="range" min="0" max="1500" step="10" value={v} /><output></output></label>)}<label class="quien"><span>Hoy pones tú</span><input type="range" min="0" max="100" step="5" value="80" data-yo /><output></output></label></div>
+  <div class="z" aria-live="polite"><span>Al mes</span><strong data-t></strong><div class="ba" aria-hidden="true">{R.map(([, v, , c]) => <i style={`--v:${v};--c:${c}`}></i>)}</div><p data-f></p><ul data-l></ul><a class="btn" href={ruta('contacto')}>Llevar esta cuenta</a><p class="n">Sirve para ordenar la consulta. El monto lo decide el juez o un acuerdo.</p></div></div>
+</div></Marco>

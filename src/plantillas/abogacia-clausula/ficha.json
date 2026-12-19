@@ -1,0 +1,26 @@
+{
+  "titulo": "Cláusula",
+  "categoria": "abogacia",
+  "descripcion": "Estudio de contratos internacionales en lavanda y negro: la portada es un contrato que se corrige a la vista, con menú inferior y un comparador de Incoterms que muestra costos y riesgo por tramo.",
+  "thumbnail": "/previews/abogacia-clausula.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "contratos",
+    "incoterms",
+    "internacional"
+  ],
+  "paleta": [
+    "#c9b6ff",
+    "#0c0a14",
+    "#ffffff",
+    "#ff4b2b"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 29,
+  "internacional": true
+}

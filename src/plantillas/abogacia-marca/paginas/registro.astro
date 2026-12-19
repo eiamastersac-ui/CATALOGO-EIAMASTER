@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { servicios } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Registro y defensa de marcas | Signo';
+export const descripcion = 'Búsqueda, registro, oposiciones, copias, licencias y derechos de autor.';
+---
+<Marco pagina="registro"><div class="w"><h1>Registrarla, usarla y defenderla</h1><ul class="srv">{servicios.map(([t, d]) => <li><h2>{t}</h2><p>{d}</p></li>)}</ul><p style="margin-top:32px"><a class="btn" href={ruta('contacto')}>Consultar por mi marca</a></p></div></Marco>

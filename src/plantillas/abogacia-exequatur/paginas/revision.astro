@@ -1,0 +1,19 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Revisa tu sentencia | Exequátur';
+export const descripcion = 'Seis preguntas basadas en los requisitos del Código Civil peruano.';
+const qs = [
+  ['¿Tienes la copia completa y certificada de la sentencia?', 'Conseguir la copia certificada en el juzgado de origen'],
+  ['¿Está apostillada o legalizada?', 'Apostillar la sentencia en el país donde se dictó'],
+  ['¿Está en español o tiene traducción oficial?', 'Hacer la traducción oficial al español'],
+  ['¿La sentencia ya es definitiva, sin recursos pendientes?', 'Obtener la constancia de que la sentencia quedó firme'],
+  ['¿La otra parte fue notificada y pudo defenderse?', 'Revisar con un abogado cómo se hizo la notificación'],
+  ['¿Es cierto que no hay un juicio igual abierto antes en el Perú?', 'Ubicar el proceso peruano y analizar su estado'],
+];
+---
+<Marco pagina="revision"><div class="w" data-util data-rev>
+  <h1>Revisa si tu sentencia puede cruzar</h1><p class="entra">Responde sí o no. El recuadro negro muestra lo que falta.</p>
+  <div class="rev"><ol>{qs.map(([q, f]) => <li data-q={f}><h2 >{q}</h2><div class="ops" role="group" aria-label={q}><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></div></li>)}</ol>
+  <div class="fallo" aria-live="polite"><strong data-fallo>Responde la primera pregunta</strong><ul data-falta></ul><a class="btn" href={ruta('contacto')} data-pasa>Consultar con un abogado</a><p style="margin-top:20px;font-size:16px">Orientación general según los artículos 2104 y 2107 del Código Civil. La sala puede pedir más.</p></div></div>
+</div></Marco>

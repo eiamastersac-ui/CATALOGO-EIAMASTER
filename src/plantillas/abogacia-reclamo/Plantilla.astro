@@ -1,0 +1,14 @@
+---
+import Marco from './componentes/Marco.astro';
+import { chat, frases } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+const D = ['L', 'M', 'M', 'J', 'V', 'S', 'D']; let h = 0;
+const dias = Array.from({ length: 21 }, (_, i) => { const f = i % 7 > 4; if (!f) h++; return { d: D[i % 7], f, h: f ? '' : h }; });
+---
+<Marco>
+  <section class="hero"><div class="w"><div class="t"><h1>Que te respondan por escrito</h1><p>Una queja por chat se pierde. Un reclamo bien puesto obliga a la empresa a contestar en 15 días hábiles.</p><div class="bts"><a class="btn" href={ruta('redacta')}>Redactar mi reclamo</a><a class="btn l" href={ruta('casos')}>Ver casos</a></div></div>
+    <div class="ch" data-chat role="img" aria-label="Conversación de ejemplo: el cliente insiste durante tres semanas y la empresa no resuelve. Al final se llena una hoja de reclamación.">{chat.map(([q, t, d]) => <p class={`m ${q}`}>{t}<small>{d}</small></p>)}<div class="hoja" data-hoja><h2>Hoja de reclamación</h2><dl><div><dt>Producto</dt><dd>Lavadora con golpe</dd></div><div><dt>Pedido</dt><dd>Cambio por una nueva</dd></div></dl><p>Respuesta en 15 días hábiles</p></div></div></div></section>
+  <section class="sep" data-sep data-util><div class="w"><h2>¿Es reclamo o es queja? Toca cada frase</h2><div class="fr" data-fr>{frases.map(([t, k]) => <button type="button" data-k={k}>{t}</button>)}</div><div class="dos" aria-live="polite"><div class="r"><h3>Reclamo</h3><p>Falló el producto o el servicio.</p><ul data-c="r"></ul></div><div class="q"><h3>Queja</h3><p>Falló la atención.</p><ul data-c="q"></ul></div></div></div></section>
+  <section class="q15" data-q15><div class="fijo"><div class="w"><div class="c"><h2>Así corren los 15 días</h2><p data-fase>Registras el reclamo y guardas tu copia.</p></div><ol aria-label="Calendario de ejemplo, de lunes a domingo">{dias.map((x) => <li class={`${x.f ? 'f' : ''}${x.h === 15 ? ' fin' : ''}`} data-h={x.h}>{x.h || '·'}<span>{x.d}</span></li>)}</ol></div></div></section>
+  <section class="vid"><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video><div class="g"><h2>Si la caja llega mal, graba antes de abrir</h2><p>Un video de diez segundos vale más que diez llamadas. Te decimos qué guardar en cada caso.</p><a class="btn" href={ruta('contacto')}>Mostrar mis pruebas</a></div></section>
+</Marco>

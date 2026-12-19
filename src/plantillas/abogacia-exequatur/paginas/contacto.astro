@@ -1,0 +1,33 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { contacto } from '../datos/contenido.js';
+import { marca, wa } from '../datos/sitio.js';
+export const titulo = 'Contacto | Exequátur';
+export const descripcion = 'Con el país, el año y el tipo de decisión podemos decirte qué documentos conseguir primero.';
+const hay = marca.direccion.length > 5;
+const q = encodeURIComponent(hay ? `${marca.direccion}, Perú` : 'Perú');
+---
+<Marco pagina="contacto">
+  <div class="w">
+    <div class="cont">
+      <div>
+        <h1>{contacto.titulo}</h1><p class="entra">{contacto.entrada}</p>
+        <dl class="datos"><div><dt>Correo</dt><dd><a href={`mailto:${marca.correo}`}>{marca.correo}</a></dd></div><div><dt>Horario</dt><dd>{marca.horario}</dd></div><div><dt>Atención</dt><dd>{marca.cobertura}</dd></div></dl>
+      </div>
+      <div data-util>
+        <form class="form" data-form novalidate>
+          <h2>{contacto.formulario}</h2>
+          <p class="todo trae" data-trae hidden></p>
+          <label class="campo"><span>Nombre</span><input name="nombre" data-n="tu nombre" autocomplete="name" required /></label>
+          <label class="campo"><span>Correo</span><input name="correo" data-n="un correo válido" type="email" autocomplete="email" required /></label>
+          <fieldset class="todo"><legend>Asunto</legend><div class="ops">{contacto.asuntos.map((a, i) => <label><input type="radio" name="asunto" value={a} checked={i === 0} />{a}</label>)}</div></fieldset>
+          <label class="campo todo"><span>Cuéntanos el caso</span><textarea name="mensaje" placeholder={contacto.ejemplo}></textarea></label>
+          <label class="si todo"><input type="checkbox" name="acepto" data-n="la aceptación del uso de tus datos" required /><span>Acepto que usen mis datos solo para responder esta consulta.</span></label>
+          <div class="todo"><button class="btn" type="submit">{contacto.boton}</button><p class="error" data-error role="alert"></p></div>
+        </form>
+        <div class="form" data-listo tabindex="-1" hidden><h2>Tu consulta está lista</h2><p class="todo trae" data-resumen></p><p class="todo">Esta plantilla todavía no envía el formulario. Puedes mandar el resumen por WhatsApp.</p><p class="todo"><a class="btn" data-wa href={wa('')} target="_blank" rel="noopener">Enviar por WhatsApp</a></p></div>
+      </div>
+    </div>
+    <section class="mapa" aria-labelledby="t-mapa"><div><h2 id="t-mapa">Dónde estamos</h2><p>{hay ? marca.direccion : 'Aquí va la dirección exacta, con distrito y ciudad.'}</p><a class="btn l" href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener">Cómo llegar</a></div><iframe title={hay ? 'Mapa con la oficina' : 'Mapa del Perú'} src={`https://www.google.com/maps?q=${q}&z=${hay ? 17 : 5}&hl=es&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
+  </div>
+</Marco>

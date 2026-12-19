@@ -1,0 +1,26 @@
+{
+  "titulo": "Íntegra",
+  "categoria": "abogacia",
+  "descripcion": "Firma de cumplimiento en grafito y celeste: un organigrama interactivo revela dónde está el riesgo de cada área, y un cuestionario calcula el perfil con las medidas que faltan.",
+  "thumbnail": "/previews/abogacia-integridad.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "compliance",
+    "anticorrupción",
+    "internacional"
+  ],
+  "paleta": [
+    "#22282c",
+    "#46c8ff",
+    "#ffffff",
+    "#dff4ff"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 31,
+  "internacional": true
+}

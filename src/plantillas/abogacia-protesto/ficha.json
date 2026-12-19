@@ -1,0 +1,24 @@
+{
+  "titulo": "Protesto",
+  "categoria": "abogacia",
+  "descripcion": "Cobranzas en petróleo y limón: una letra de cambio se llena, vence y cuenta los días para el protesto, una escalera muestra el camino del cobro y una calculadora fija cada plazo.",
+  "thumbnail": "/previews/abogacia-protesto.jpg",
+  "tags": [
+    "abogacía",
+    "derecho peruano",
+    "perú",
+    "multipágina",
+    "cobranzas",
+    "títulos valores"
+  ],
+  "paleta": [
+    "#005073",
+    "#f4ff6b",
+    "#ffffff",
+    "#e0eff5"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 43
+}

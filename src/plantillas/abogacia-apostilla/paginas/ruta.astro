@@ -1,0 +1,16 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'La ruta de tu documento | Apostilla';
+export const descripcion = 'Elige el sentido, el país y el documento para ver los pasos en orden.';
+const p = [['España', 'a es'], ['Estados Unidos', 'a'], ['Italia', 'a'], ['Chile', 'a es'], ['Japón', 'a'], ['Argentina', 'a es'], ['Canadá', 'a'], ['Emiratos Árabes Unidos', 'l'], ['Egipto', 'l']];
+---
+<Marco pagina="ruta"><div class="w" data-util data-plan>
+  <h1>La ruta de tu documento</h1>
+  <div class="plan">
+    <fieldset><legend>¿En qué sentido va?</legend><div class="ops" data-k="s"><button type="button" data-v="sale" aria-pressed="true">Del Perú a otro país</button><button type="button" data-v="entra" aria-pressed="false">De otro país al Perú</button></div></fieldset>
+    <fieldset><legend>¿Cuál es el otro país?</legend><div class="ops" data-k="p">{p.map(([n, t], i) => <button type="button" data-v={n} data-t={t} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}</div></fieldset>
+    <fieldset><legend>¿Qué documento es?</legend><div class="ops" data-k="d">{['Partida', 'Título de estudios', 'Antecedentes', 'Poder notarial'].map((n, i) => <button type="button" data-v={n} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}</div></fieldset>
+    <div class="r" aria-live="polite"><strong data-tit>Partida para España: apostilla</strong><ol data-pasos></ol><a class="btn" href={ruta('contacto')} data-pasa>Encargar este trámite</a><p style="margin-top:20px;font-size:16px">La entidad que recibe el documento puede pedir requisitos propios. Lo confirmamos antes de empezar.</p></div>
+  </div>
+</div></Marco>

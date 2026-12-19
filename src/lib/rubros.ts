@@ -9,7 +9,7 @@
 export const RUBROS: Record<string, string[]> = {
   Contabilidad: ['contabilidad'],
   'Salud y clínicas': ['salud-dental', 'clinica-multiespecialidad', 'fisioterapia-rehabilitacion'],
-  'Legal y notarías': ['servicios-profesionales', 'notaria'],
+  'Legal y notarías': ['servicios-profesionales', 'notaria', 'abogacia'],
   'Moda y tiendas': [
     'moda', 'moda-departamental', 'deportivo', 'retail', 'multivertical',
     'ecommerce', 'electronica', 'jugueteria', 'floreria',

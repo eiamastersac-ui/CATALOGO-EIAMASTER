@@ -1,0 +1,19 @@
+---
+import Marco from './componentes/Marco.astro';
+import { areas, rastro } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+const de = [[0, 1], [0, 2], [0, 3], [1, 4], [2, 4], [2, 5], [3, 5]];
+---
+<Marco>
+  <section class="hero" data-org data-util><div class="w"><div class="t"><h1>El riesgo casi nunca está donde se mira</h1><p>Toca un área del organigrama y mira qué suele fallar y cómo se previene.</p><a class="btn" href={ruta('perfil')}>Medir mi riesgo</a></div>
+    <div class="org" role="group" aria-label="Organigrama de una empresa"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{de.map(([a, b]) => { const A = areas[a], B = areas[b], m = (A.y + B.y) / 2; return <path data-l={`${a} ${b}`} data-a={a} data-b={b} d={`M${A.x} ${A.y}V${m}H${B.x}V${B.y}`} />; })}</svg>{areas.map((a, i) => <button type="button" data-v={i} style={`--x:${a.x};--y:${a.y}`} aria-pressed={i === 4 ? 'true' : 'false'}>{a.n}</button>)}</div></div></section>
+  <div class="paso" data-paso hidden><i><b data-barra></b></i><button type="button" data-pausa>Pausar recorrido</button></div>
+  <section class="hall" data-hall><div><span>Qué suele fallar</span><strong><span data-r>{areas[4].r}</span></strong></div><div><span>Cómo se previene</span><strong><span data-m>{areas[4].m}</span></strong></div></section>
+  <section class="sala"><div class="w"><figure><img src={media('f3.jpg')} alt="Sala de directorio con mesa larga y ventanales" width="1800" height="1200" loading="lazy" data-px /></figure><div><h2>Un manual guardado no defiende a nadie</h2><p>Probamos el modelo como lo haría un fiscal: preguntamos, pedimos registros y seguimos un pago de principio a fin.</p><a class="btn" href={ruta('modelo')}>Ver los cinco elementos</a></div></div></section>
+  <section class="rastro" data-rastro aria-labelledby="t-rastro"><div class="fijo"><div class="w">
+    <div class="cab-r"><h2 id="t-rastro">Seguimos un pago hasta donde se corta</h2><p class="vere" data-vere><b>Aquí se corta el rastro</b> Sin saber qué se pagó, el dinero ya no tiene explicación.</p></div>
+    <div class="via"><div class="linea" aria-hidden="true"><i></i><span class="monto">US$ 48,000</span></div><ol>{rastro.map(([t, d], i) => <li class={i === 2 ? 'corte' : ''}><h3>{t}</h3><p>{d}</p></li>)}</ol></div>
+    <p class="ej">Caso y monto de ejemplo.</p>
+  </div></div></section>
+  <section class="alto" data-alto><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video><div class="q"><h2>Una casa matriz afuera trae otra ley encima</h2><p>Ordenamos las exigencias de cada país en una sola política que tu equipo pueda cumplir.</p><a class="btn" href={ruta('contacto')}>Conversar con reserva</a></div></section>
+</Marco>

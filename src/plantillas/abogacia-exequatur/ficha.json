@@ -1,0 +1,26 @@
+{
+  "titulo": "Exequátur",
+  "categoria": "abogacia",
+  "descripcion": "Estudio dedicado a reconocer sentencias extranjeras en el Perú: una línea de frontera parte el nombre en dos y lo alinea al cargar, el trámite avanza en horizontal y un revisor detecta lo que falta.",
+  "thumbnail": "/previews/abogacia-exequatur.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "exequátur",
+    "divorcio",
+    "internacional"
+  ],
+  "paleta": [
+    "#ffc61a",
+    "#0d0d0d",
+    "#ffffff",
+    "#e9e9e6"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 21,
+  "internacional": true
+}

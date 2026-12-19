@@ -1,0 +1,13 @@
+---
+import Marco from './componentes/Marco.astro';
+import { capas } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero"><div class="t"><h1>Un sello aquí y tu documento vale en otro país</h1><p>Apostilla revisa, certifica y traduce documentos peruanos para el exterior, y extranjeros para el Perú.</p><div class="btns"><a class="btn" href={ruta('ruta')}>Ver los pasos para mi país</a><a class="btn l" href={ruta('documentos')}>Qué documentos llevamos</a></div></div><div class="f"><img src={media('f1.jpg')} alt="Sello de mano sobre una mesa junto a un sobre" width="1353" height="1800" /><div class="golpes" aria-hidden="true">{[0, 1, 2].map(() => <div><b>Apostilla</b><span></span></div>)}</div></div></section>
+  <section class="mesa" data-mesa><div class="w mesa-g">
+    <div class="pliego" aria-hidden="true" data-pliego><p class="tt">Partida de nacimiento</p><div class="rr">{Array.from({ length: 13 }, () => <i></i>)}</div><div class="cap c1">Firma certificada por la entidad que emite</div><div class="cap c2"><b>APOSTILLE</b>Convention de La Haye du 5 octobre 1961<span>País: Perú</span><span>Certificado en Lima</span></div><div class="cap c3"><b>Traducción</b>Certificado de nacimiento en el idioma del país de destino</div></div>
+    <div><h2>La misma hoja, cuatro capas de confianza</h2><ol class="capas">{capas.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol></div>
+  </div></section>
+  <section class="dos w"><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video><div><h2>El error más caro es el orden equivocado</h2><p>Traducir antes de apostillar, o apostillar una copia que el consulado no acepta, obliga a empezar otra vez.</p><p>Por eso llamamos primero a la entidad que recibirá el documento y recién después movemos el papel.</p><a class="btn" href={ruta('contacto')}>Enviar mi documento</a></div></section>
+</Marco>

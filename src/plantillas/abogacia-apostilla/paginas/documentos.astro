@@ -1,0 +1,12 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { docs } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Documentos que tramitamos | Apostilla';
+export const descripcion = 'Partidas, títulos, antecedentes, poderes, sentencias y documentos de empresa.';
+---
+<Marco pagina="documentos"><div class="w">
+  <h1>Busca tu documento en la lista</h1><p class="entra">Cada uno sale de una entidad distinta, y ahí empieza el trámite.</p>
+  <table class="reg"><thead><tr><th scope="col">Documento</th><th scope="col">Quién lo emite</th><th scope="col">Para qué se pide</th></tr></thead><tbody>{docs.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody></table>
+  <p style="margin:32px 0 0"><a class="btn" href={ruta('ruta')}>Ver los pasos según el país</a></p>
+</div></Marco>

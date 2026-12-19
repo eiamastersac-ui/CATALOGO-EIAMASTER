@@ -1,0 +1,18 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Mide tu riesgo | Íntegra';
+export const descripcion = 'Seis preguntas para ubicar el perfil de riesgo de tu empresa.';
+const q = [
+  ['¿Trata con funcionarios públicos o postula al Estado?', 'si', 'Protocolo para reuniones con funcionarios'],
+  ['¿Usa agentes, gestores o intermediarios?', 'si', 'Debida diligencia de terceros'],
+  ['¿Opera o cobra en más de un país?', 'si', 'Mapa de leyes extranjeras aplicables'],
+  ['¿Tiene un responsable de prevención con autonomía?', 'no', 'Nombramiento del encargado de prevención'],
+  ['¿Cuenta con un canal de denuncias que se usa?', 'no', 'Canal de denuncias y protección al denunciante'],
+  ['¿Capacitó a su personal en el último año?', 'no', 'Plan de capacitación por puesto'],
+];
+---
+<Marco pagina="perfil"><div class="w" data-util data-per><h1>Mide el riesgo de tu empresa</h1><p class="entra">Responde por cómo funciona hoy, no por lo que dice el manual.</p>
+  <div class="per"><ol class="c">{q.map(([t, m, f]) => <li data-q={f} data-malo={m}><h2>{t}</h2><div class="ops" role="group" aria-label={t}><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></div></li>)}</ol>
+  <div class="z" aria-live="polite"><span>Perfil de riesgo</span><strong data-t>Sin medir</strong><div class="me" aria-hidden="true">{q.map(() => <i></i>)}</div><ul data-l></ul><a class="btn" href={ruta('contacto')}>Revisar con un abogado</a><p style="margin-top:18px;font-size:16px">Orientación inicial. No reemplaza la evaluación de riesgos que pide la ley.</p></div></div>
+</div></Marco>

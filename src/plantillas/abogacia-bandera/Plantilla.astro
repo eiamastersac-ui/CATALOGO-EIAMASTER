@@ -1,0 +1,14 @@
+---
+import Marco from './componentes/Marco.astro';
+import Senal from './componentes/Senal.astro';
+import { senales } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero" data-hero><div class="fij"><img src={media('f2.jpg')} alt="Barco portacontenedores visto desde arriba en mar azul" width="1800" height="1197" /><div class="sb"></div><div class="w"><h1>Que la carga llegue y el reclamo también</h1><div class="bl"><div class="izada" aria-hidden="true">{senales.map((s) => <span class="bd"><Senal l={s.l} /></span>)}</div><p>Bandera defiende embarques, naves y contratos en los puertos del Perú.</p><a class="btn" href={ruta('contacto')}>Consultar un embarque</a></div></div></div></section>
+  <section class="sen" data-sen data-util><div class="w"><h2>En el mar, cada bandera dice algo. Aquí también</h2><p>Son señales reales del código internacional. Toca una para ver qué atendemos.</p>
+    <div class="ban" role="group" aria-label="Servicios por señal">{senales.map((s, i) => <button type="button" data-v={i} aria-pressed={i === 0 ? 'true' : 'false'}><span class="bd"><Senal l={s.l} /></span><span class="le">Señal {s.l}: {s.s}</span></button>)}</div>
+    <div class="tx" aria-live="polite"><strong data-t>{senales[0].t}</strong><p data-d>{senales[0].d}</p></div></div></section>
+  <section class="callao"><figure><img src={media('f1.jpg')} alt="Faro y grúas del puerto del Callao" loading="lazy" /></figure><div class="t"><h2>Del muelle al expediente el mismo día</h2><p>La prueba se pierde rápido: un contenedor se vacía, una nave zarpa. Coordinamos al perito mientras la carga sigue en el puerto.</p><a class="btn" href={ruta('senales')}>Ver servicios</a></div></section>
+  <section class="grua"><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video><div class="q"><h2>Cada día extra en el puerto tiene precio</h2><a class="btn" href={ruta('sobrestadia')}>Calcular cuánto</a></div></section>
+</Marco>

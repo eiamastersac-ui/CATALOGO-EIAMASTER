@@ -1,0 +1,12 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { tipos } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Qué sentencias reconocemos | Exequátur';
+export const descripcion = 'Divorcios, herencias, deudas y filiación decididos fuera del Perú.';
+---
+<Marco pagina="sentencias"><div class="w">
+  <h1>Cuatro tipos de sentencia que cruzan la frontera</h1>
+  <ul class="tip">{tipos.map((t) => <li><h2>{t.t}</h2><p>{t.d}</p><b>Para empezar: {t.f.charAt(0).toLowerCase() + t.f.slice(1)}</b></li>)}</ul>
+  <p style="margin:36px 0 24px">Si tu caso no está aquí, cuéntanos. También hay decisiones extranjeras que no necesitan exequátur.</p><a class="btn" href={ruta('revision')}>Revisar mi caso</a>
+</div></Marco>

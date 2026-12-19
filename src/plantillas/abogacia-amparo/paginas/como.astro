@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { pasos } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Cómo se presenta | Amparo';
+export const descripcion = 'Pasos de una demanda constitucional en el Perú.';
+---
+<Marco pagina="como"><div class="w"><h1>Cinco pasos, sin rodeos</h1><ol class="pp" data-pp>{pasos.map(([t, d]) => <li><h2>{t}</h2><p>{d}</p></li>)}</ol><p style="margin-top:34px"><a class="btn" href={ruta('contacto')}>Empezar</a></p></div></Marco>

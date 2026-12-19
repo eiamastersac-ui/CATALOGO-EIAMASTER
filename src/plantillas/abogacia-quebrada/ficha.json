@@ -1,0 +1,24 @@
+{
+  "titulo": "Quebrada",
+  "categoria": "abogacia",
+  "descripcion": "Derecho de comunidades en esmeralda y agua: la portada termina en un río que ondula sobre un valle andino, el cauce recorre las siete etapas de la consulta previa y una guía calcula los 120 días.",
+  "thumbnail": "/previews/abogacia-quebrada.jpg",
+  "tags": [
+    "abogacía",
+    "derecho peruano",
+    "perú",
+    "multipágina",
+    "comunidades",
+    "consulta previa"
+  ],
+  "paleta": [
+    "#00543f",
+    "#8ee6e0",
+    "#ffffff",
+    "#e2f7f4"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 42
+}

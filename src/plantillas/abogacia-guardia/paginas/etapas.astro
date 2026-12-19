@@ -1,0 +1,9 @@
+---
+import '@fontsource-variable/sofia-sans';
+import Marco from '../componentes/Marco.astro';
+import { etapas } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Etapas del caso | Guardia';
+export const descripcion = 'De las diligencias preliminares a los recursos.';
+---
+<Marco pagina="etapas"><div class="w"><h1>De la comisaría al juicio</h1><ol class="eta" data-eta>{etapas.map(([t, d, h]) => <li><h2>{t}</h2><div><p>{d}</p><p>{h}</p></div></li>)}</ol><p style="margin-top:34px"><a class="btn" href={ruta('contacto')}>Contar en qué etapa estoy</a></p></div></Marco>

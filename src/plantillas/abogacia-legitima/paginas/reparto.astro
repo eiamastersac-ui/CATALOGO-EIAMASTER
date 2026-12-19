@@ -1,0 +1,12 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { media, ruta } from '../datos/sitio.js';
+export const titulo = 'Calcula el reparto | Legítima';
+export const descripcion = 'Elige los herederos y el valor de los bienes para ver qué le toca a cada uno.';
+const g = (k: string, n: string, ops: string[][], sel: string) => ({ k, n, ops, sel });
+const G = [g('conyuge', '¿Dejó cónyuge o conviviente reconocido?', [['1', 'Sí'], ['0', 'No']], '1'), g('hijos', '¿Cuántos hijos?', ['0', '1', '2', '3', '4', '5'].map((x) => [x, x]), '2'), g('padres', '¿Cuántos padres vivos?', ['0', '1', '2'].map((x) => [x, x]), '1'), g('comun', '¿Los bienes eran de la pareja?', [['1', 'Sí, de ambos'], ['0', 'No, eran propios']], '1')];
+---
+<Marco pagina="reparto"><div class="w" data-util data-rep><h1>¿Cuánto le toca a cada uno?</h1><p class="entra">Para una herencia sin testamento.</p>
+  <div class="rep"><div class="e">{G.map((q) => <fieldset data-g={q.k}><legend>{q.n}</legend><div class="ops">{q.ops.map(([v, t]) => <button type="button" data-v={v} aria-pressed={v === q.sel ? 'true' : 'false'}>{t}</button>)}</div></fieldset>)}<label><span>Valor de los bienes <output data-o></output></span><input type="range" min="50000" max="2000000" step="10000" value="480000" data-valor /></label></div>
+  <div class="z"><div class="casa" data-casa={media('f1.jpg')} aria-hidden="true"></div><div class="tx" aria-live="polite"><h2 data-t></h2><p data-d></p><a class="btn" href={ruta('contacto')}>Consultar este reparto</a><p class="n">Referencial. No considera testamento, deudas, donaciones previas ni herederos que reciben en lugar de otro.</p></div></div></div>
+</div></Marco>

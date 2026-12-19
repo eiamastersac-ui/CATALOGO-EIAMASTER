@@ -1,0 +1,26 @@
+{
+  "titulo": "Signo",
+  "categoria": "abogacia",
+  "descripcion": "Firma de marcas en magenta vivo: escribes el nombre de tu marca y aparece en la etiqueta del producto, con una ruta de países que se protege al bajar y una calculadora del plazo de prioridad.",
+  "thumbnail": "/previews/abogacia-marca.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "marcas",
+    "indecopi",
+    "internacional"
+  ],
+  "paleta": [
+    "#d1006c",
+    "#ffffff",
+    "#2a0017",
+    "#ffd9ea"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 30,
+  "internacional": true
+}

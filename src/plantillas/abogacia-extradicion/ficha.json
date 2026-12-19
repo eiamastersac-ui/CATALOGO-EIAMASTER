@@ -1,0 +1,26 @@
+{
+  "titulo": "Extradición",
+  "categoria": "abogacia",
+  "descripcion": "Defensa en extradiciones sobre gris acero y naranja: foto a pantalla completa, dos relojes en hora real, un recorrido que cambia según quién pide y una calculadora de 60 días.",
+  "thumbnail": "/previews/abogacia-extradicion.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "extradición",
+    "penal",
+    "internacional"
+  ],
+  "paleta": [
+    "#ff5314",
+    "#c9d1d6",
+    "#0b0d0f",
+    "#ffffff"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 23,
+  "internacional": true
+}

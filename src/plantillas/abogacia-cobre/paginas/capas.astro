@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { capas } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Qué revisamos en un proyecto | Veta';
+export const descripcion = 'El trato, el suelo, los permisos y la protección de la inversión.';
+---
+<Marco pagina="capas"><div class="w"><h1>Cuatro capas, un solo informe</h1><p class="entra">Entregamos un documento con los hallazgos, el riesgo de cada uno y lo que falta para cerrar.</p><ul class="cp">{capas.map((c) => <li><h2>{c.t}</h2><div><p>{c.d}</p><ul>{c.l.map((x) => <li>{x}</li>)}</ul></div></li>)}</ul><p style="margin-top:36px"><a class="btn" href={ruta('contacto')}>Presentar un proyecto</a></p></div></Marco>

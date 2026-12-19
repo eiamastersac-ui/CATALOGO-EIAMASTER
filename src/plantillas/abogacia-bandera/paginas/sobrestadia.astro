@@ -1,0 +1,11 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Calcula la sobrestadía | Bandera';
+export const descripcion = 'Estima el cobro por contenedores que pasan los días libres.';
+const c = [['n', 'Contenedores', 1, 20, 2], ['l', 'Días libres', 0, 21, 7], ['d', 'Días que llevan', 1, 60, 15], ['t', 'Tarifa por día, en dólares', 20, 300, 100]];
+---
+<Marco pagina="sobrestadia"><div class="w" data-util data-sob><h1>Calcula la sobrestadía</h1><p class="entra">Usa los datos de tu conocimiento de embarque o de la naviera.</p>
+  <div class="sob"><div class="c">{c.map(([k, t, a, b, v]) => <label><span>{t}</span><output data-o={k}>{v}</output><input type="range" data-k={k} min={a} max={b} value={v} step={k === 't' ? 5 : 1} /></label>)}</div>
+  <div class="t" aria-live="polite"><span>Cobro estimado</span><strong data-tot></strong><p data-x></p><div class="dd" data-dd aria-hidden="true"></div><a class="btn" href={ruta('contacto')}>Revisar si me corresponde pagar</a><p style="margin-top:18px;font-size:16px">Estimación con tarifa única. Muchas navieras usan tarifas que suben por tramos.</p></div></div>
+</div></Marco>

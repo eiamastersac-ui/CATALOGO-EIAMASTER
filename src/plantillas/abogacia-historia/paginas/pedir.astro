@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { vias } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Qué documentos pedir | Historia';
+export const descripcion = 'De la copia de la historia clínica al acuerdo o la demanda.';
+---
+<Marco pagina="pedir"><div class="w"><h1>Primero la copia, después el reclamo</h1><ol class="doc" data-doc>{vias.map(([t, d, r]) => <li><h2>{t}</h2><p>{d}</p><small>Lleva: {r.toLowerCase()}</small></li>)}</ol><p style="margin-top:34px"><a class="btn" href={ruta('contacto')}>Pedir ayuda con la copia</a></p></div></Marco>

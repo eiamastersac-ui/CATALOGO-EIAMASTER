@@ -33,6 +33,8 @@ const plantillas = defineCollection({
     // Tono visual (opcional). Si falta, la plantilla no aparece en el filtro
     // de estilo ni muestra la etiqueta en la tarjeta.
     estilo: z.enum(['simple', 'formal', 'moderno']).optional(),
+    // Muestra la etiqueta "Internacional" y la incluye en el filtro de alcance.
+    internacional: z.boolean().default(false),
     // Rubro del buscador (opcional). Si falta, se deduce de la categoria
     // con el mapa de src/lib/rubros.ts.
     rubro: z.string().optional(),

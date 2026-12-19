@@ -1,0 +1,13 @@
+---
+import '@fontsource-variable/sofia-sans';
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Detuvieron a alguien | Guardia';
+export const descripcion = 'Qué hacer en las primeras horas de una detención en el Perú.';
+---
+<Marco pagina="detenido"><div class="w" data-util data-det><h1>Respira. Esto es lo que toca</h1>
+  <div class="det"><div class="e"><fieldset data-g="donde"><legend>¿Dónde está?</legend><div class="ops"><button type="button" data-v="comisaria" aria-pressed="true">Comisaría</button><button type="button" data-v="fiscalia" aria-pressed="false">Fiscalía</button><button type="button" data-v="nose" aria-pressed="false">No lo sabemos</button></div></fieldset>
+    <label><span>Horas desde la detención <output data-o>3</output></span><input type="range" min="0" max="48" step="1" value="3" data-h /></label>
+    <fieldset data-g="caso"><legend>¿De qué lo acusan?</legend><div class="ops"><button type="button" data-v="comun" aria-pressed="true">Otro delito o no sabemos</button><button type="button" data-v="largo" aria-pressed="false">Drogas, terrorismo, espionaje u organización criminal</button></div></fieldset></div>
+  <div class="z" aria-live="polite"><span>Como máximo quedan</span><strong data-q></strong><div class="cu" aria-hidden="true">{Array.from({ length: 48 }, () => <i></i>)}</div><p data-m></p><ul data-l></ul><a class="btn" href={ruta('contacto')}>Pasar estos datos</a><p class="n">Orientación general. El plazo exacto depende del acta y de la distancia al juzgado.</p></div></div>
+</div></Marco>

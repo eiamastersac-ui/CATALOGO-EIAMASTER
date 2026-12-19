@@ -1,0 +1,20 @@
+---
+import Marco from './componentes/Marco.astro';
+import { cambios, pasos } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero" data-hero>
+    <div class="pasan" aria-hidden="true">{[['Divorcio', 'Madrid'], ['Herencia', 'Milán'], ['Deuda', 'Santiago'], ['Adopción', 'Miami']].map(([a, b]) => <div><b>{a}</b><span>{b}</span><em>En revisión</em></div>)}</div>
+    <div class="w arriba"><h1>Tu sentencia extranjera también debe valer en el Perú</h1></div>
+    <p class="corte" data-corte aria-hidden="true" style="max-width:none"><span class="a">Exequátur</span><span class="b">Exequátur</span></p>
+    <div class="abajo"><div class="w"><p>Exequátur es el trámite judicial que hace que una sentencia dictada en otro país produzca efectos aquí. Es lo único que hacemos.</p><a class="btn" href={ruta('revision')}>Revisar mi sentencia</a></div></div>
+  </section>
+  <section class="antes"><div class="w"><h2>A un lado de la línea no existe. Al otro, se cumple</h2>
+    <table class="tabla"><thead><tr><th scope="col">En la práctica</th><th scope="col">Sin reconocer</th><th scope="col">Reconocida</th></tr></thead><tbody data-filas>{cambios.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody></table>
+  </div></section>
+  <section class="via" data-via><video class="video" src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="via-in"><div class="w" style="width:min(var(--w),100%)"><h2>El camino tiene cinco tramos</h2></div><ol class="carril" data-carril>{pasos.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol></div>
+  </section>
+  <section class="fin"><div class="t"><h2>Trae la sentencia. Nosotros revisamos si puede cruzar</h2><p>Mándanos el país, el año y el tipo de decisión. Te respondemos qué documentos faltan antes de empezar.</p><a class="btn" href={ruta('contacto')}>Enviar mis datos</a></div><img src={media('f1.jpg')} alt="Mano que firma un documento sobre una mesa de madera" width="1800" height="1202" loading="lazy" /></section>
+</Marco>

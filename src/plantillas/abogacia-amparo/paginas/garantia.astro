@@ -1,0 +1,11 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Qué garantía va | Amparo';
+export const descripcion = 'Elige lo que pasó, pon la fecha y mira qué demanda corresponde y cuándo vence.';
+const O = [['libertad', 'Me detuvieron, me siguen o no me dejan salir'], ['derecho', 'Me negaron salud, trabajo, pensión o trato igual'], ['judicial', 'Una resolución judicial vulneró mis derechos'], ['info', 'Una entidad no me entrega información'], ['datos', 'Usan mal mis datos personales'], ['norma', 'Un funcionario no cumple una ley o resolución']];
+---
+<Marco pagina="garantia"><div class="w" data-util data-gui><h1>¿Qué pasó?</h1>
+  <div class="gui"><div class="e"><fieldset><legend>Elige lo que más se parece</legend><div class="ops">{O.map(([v, t]) => <button type="button" data-v={v} aria-pressed={v === 'derecho' ? 'true' : 'false'}>{t}</button>)}</div></fieldset><label><span>¿Cuándo ocurrió o te notificaron?</span><input type="date" data-dia /></label></div>
+  <div class="z" aria-live="polite"><span>Corresponde evaluar</span><strong data-t></strong><p data-d></p><p class="li" data-l></p><a class="btn" href={ruta('contacto')}>Revisarlo con un abogado</a><p class="n">Fecha referencial: cuenta de lunes a viernes, sin feriados ni días no laborables del Poder Judicial.</p></div></div>
+</div></Marco>

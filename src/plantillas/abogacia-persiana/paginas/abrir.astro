@@ -1,0 +1,10 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { media, ruta } from '../datos/sitio.js';
+export const titulo = 'Lista para abrir | Persiana';
+export const descripcion = 'Marca los papeles que ya tienes para abrir tu local.';
+---
+<Marco pagina="abrir"><div class="w" data-util data-lista><h1>Cada papel sube la persiana</h1>
+  <div class="lista"><div><div class="ops" role="group" aria-label="Nivel de riesgo"><button type="button" data-v="bajo" aria-pressed="true">Riesgo bajo o medio</button><button type="button" data-v="alto" aria-pressed="false">Riesgo alto o muy alto</button></div><ul data-ul></ul><label class="fe">¿Qué día quieres abrir?<input type="date" data-dia /></label></div>
+  <div class="z"><div class="v"><img src={media('f1.jpg')} alt="Dueño de una bodega de pie entre frutas, bebidas y abarrotes" /><div class="per" data-per2 style="--h:100"><strong data-n>0%</strong></div></div><div class="t" aria-live="polite"><p data-m></p><a class="btn" href={ruta('contacto')}>Completar lo que falta</a></div></div></div>
+</div></Marco>

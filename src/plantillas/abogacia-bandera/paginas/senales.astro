@@ -1,0 +1,9 @@
+---
+import Marco from '../componentes/Marco.astro';
+import Senal from '../componentes/Senal.astro';
+import { senales } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Servicios marítimos | Bandera';
+export const descripcion = 'Embargo de naves, carga dañada, aduanas y contratos de transporte.';
+---
+<Marco pagina="senales"><div class="w"><h1>Cuatro señales, cuatro servicios</h1><ul class="sv">{senales.map((s) => <li><span class="bd"><Senal l={s.l} /></span><div><h2>{s.t}</h2><p>{s.d}</p><em>Señal {s.l} del código internacional: {s.s.charAt(0).toLowerCase() + s.s.slice(1)}.</em></div></li>)}</ul><a class="btn" href={ruta('contacto')}>Consultar un embarque</a></div></Marco>

@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { elementos } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'El modelo de prevención | Íntegra';
+export const descripcion = 'Cinco elementos de un modelo de prevención según la ley peruana.';
+---
+<Marco pagina="modelo"><div class="w"><h1>Cinco elementos que se sostienen entre sí</h1><ol class="ele">{elementos.map(([t, d], i) => <li style={`--i:${i}`}><h2>{t}</h2><p>{d}</p></li>)}</ol><p style="margin-top:34px"><a class="btn" href={ruta('perfil')}>Medir mi riesgo</a></p></div></Marco>

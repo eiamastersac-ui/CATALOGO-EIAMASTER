@@ -1,0 +1,11 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Calcula tu plazo de prioridad | Signo';
+export const descripcion = 'Seis meses desde tu primera solicitud para pedir la marca en otros países.';
+const p = ['Colombia', 'Ecuador', 'Bolivia', 'Chile', 'México', 'Estados Unidos', 'Unión Europea', 'China'];
+---
+<Marco pagina="prioridad"><div class="w" data-util data-pla><h1>Calcula tus seis meses</h1><p class="entra">Desde la fecha de tu primera solicitud, puedes pedir la misma marca afuera sin perder esa fecha.</p>
+  <div class="pla"><div class="e"><label><span>Fecha de tu primera solicitud</span><input type="date" data-f /></label><fieldset><legend>¿Dónde vas a vender?</legend><div class="ops">{p.map((x, i) => <label><input type="checkbox" value={x} checked={i === 0} />{x}</label>)}</div></fieldset></div>
+  <div class="s" aria-live="polite"><span>Tienes hasta el</span><strong data-t></strong><div class="bar" aria-hidden="true"><i data-b></i></div><p data-d style="margin-top:14px"></p><ul data-l></ul><a class="btn" href={ruta('contacto')}>Pedir la búsqueda</a><p style="margin-top:18px;font-size:16px">Plazo del Convenio de París para marcas. Si el último día es feriado en la oficina de destino, puede variar.</p></div></div>
+</div></Marco>

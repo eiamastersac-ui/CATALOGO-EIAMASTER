@@ -1,0 +1,13 @@
+---
+import Marco from './componentes/Marco.astro';
+import { planes } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+const M = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
+const [p0] = Object.values(planes);
+---
+<Marco>
+  <section class="hero"><div class="w"><h1>Dos países, la misma infancia</h1><p>Ayudamos a madres y padres que viven lejos a acordar custodia, visitas y alimentos, con reglas que se cumplan en ambos lados.</p><a class="btn" href={ruta('contacto')}>Contar mi caso</a></div><div class="casas" data-casas><figure><img src={media('f4.jpg')} alt="Una niña camina de la mano de un adulto" width="1800" height="1200" /><div class="voz" aria-hidden="true"><b data-z="America/Lima">Lima</b><span></span></div></figure><figure><img src={media('f3.jpg')} alt="Ala de avión vista desde la ventana al atardecer" width="1200" height="1800" /><div class="voz d" aria-hidden="true"><b data-z="Europe/Madrid">Madrid</b><span></span></div></figure></div></section>
+  <section class="anio" data-anio data-util><div class="w"><div class="top"><h2>Doce meses que alcancen para los dos</h2><p data-d aria-live="polite">{p0.d}</p></div><div class="ops" role="group" aria-label="Forma de repartir el año">{Object.keys(planes).map((k, i) => <button type="button" data-v={k} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>)}</div><ol class="meses">{M.map((m, i) => <li style={`--i:${i}`} class={p0.c[i] === 'B' ? 'b' : ''}><i>{m}</i></li>)}</ol><p class="ley"><span style="--k:#3a0f38">Segunda casa</span><span style="--k:#ff7a63">Casa principal</span></p></div></section>
+  <section class="hoy"><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video><div class="t"><h2>Si se lo llevaron sin tu permiso, empieza hoy</h2><ol><li>Guarda mensajes, pasajes y la autorización de viaje.</li><li>No viajes a recogerlo por tu cuenta sin asesoría.</li><li>Pide el retorno por la autoridad central del convenio.</li></ol><a class="btn" href={ruta('casos')}>Ver cómo se pide el retorno</a></div></section>
+  <section class="w mano"><div><h2>La llamada de cada semana también se acuerda</h2><p>Con siete horas de diferencia, “en la noche” no significa lo mismo. Busca un horario en que los dos estén despiertos.</p><a class="btn" href={ruta('horarios')}>Encontrar horas en común</a></div><figure><img src={media('f5.jpg')} alt="Mano pequeña apoyada sobre las manos de un adulto" loading="lazy" /></figure></section>
+</Marco>

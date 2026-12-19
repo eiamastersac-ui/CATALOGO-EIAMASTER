@@ -174,3 +174,13 @@
   .buscador__orden { flex: 1; }
   .buscador__orden select { width: 100%; }
 }
+
+/* Estilo y alcance comparten fila; en celular se desliza de lado. */
+.filtros-par {
+  display: flex;
+  gap: 0 1.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filtros-par::-webkit-scrollbar { display: none; }
+.filtros-par > .filtros { flex: none; overflow: visible; }

@@ -182,6 +182,21 @@
 }
 .tarjeta__estilo--moderno { background: #ff9b6a; color: #16181d; }
 
+.tarjeta__alcance {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  z-index: 2;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: #1457e6;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
 .catalogo-vacio__btn {
   display: block;
   margin: 1rem auto 0;

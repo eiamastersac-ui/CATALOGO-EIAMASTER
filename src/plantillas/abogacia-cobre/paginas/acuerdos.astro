@@ -1,0 +1,11 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { paises, vehiculos } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Acuerdos de inversión por país | Veta';
+export const descripcion = 'Elige tu país y la forma de entrar para ver qué revisar.';
+---
+<Marco pagina="acuerdos"><div class="w" data-util data-ac><h1>Tu país y el Perú</h1><p class="entra">Elige de dónde viene la inversión y cómo quieres entrar.</p>
+  <div class="ac"><div class="izq"><fieldset><legend>¿De dónde viene la inversión?</legend><div class="ops" data-k="p">{paises.map(([n, a], i) => <button type="button" data-v={n} data-a={a} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}</div></fieldset><fieldset><legend>¿Cómo quieres entrar?</legend><div class="ops" data-k="v">{Object.keys(vehiculos).map((n, i) => <button type="button" data-v={n} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}</div></fieldset></div>
+  <div class="der" aria-live="polite"><strong data-t></strong><p data-d></p><h3 data-v2></h3><ul data-l></ul><a class="btn" href={ruta('contacto')}>Consultar con estos datos</a><p style="margin-top:20px;font-size:16px">Antes de estructurar confirmamos que el acuerdo siga vigente y que tu empresa cumpla sus condiciones.</p></div></div>
+</div></Marco>

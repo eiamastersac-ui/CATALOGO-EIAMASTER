@@ -1,0 +1,24 @@
+{
+  "titulo": "Crianza",
+  "categoria": "abogacia",
+  "descripcion": "Estudio de alimentos en rosa y rojo: los gastos de un hijo se apilan en la portada, un martes cualquiera va sumando al bajar y una herramienta arma la cuenta del mes.",
+  "thumbnail": "/previews/abogacia-crianza.jpg",
+  "tags": [
+    "abogacía",
+    "derecho peruano",
+    "perú",
+    "multipágina",
+    "familia",
+    "alimentos"
+  ],
+  "paleta": [
+    "#ffb8d0",
+    "#d3002e",
+    "#3a0010",
+    "#ffffff"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 33
+}

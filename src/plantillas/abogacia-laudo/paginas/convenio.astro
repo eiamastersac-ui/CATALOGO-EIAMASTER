@@ -1,0 +1,17 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Arma tu cláusula arbitral | Laudo';
+export const descripcion = 'Elige sede, árbitros, idioma y ley, y copia el texto base de tu convenio arbitral.';
+const g = [
+  ['sede', 'Ciudad sede', ['Lima, Perú', 'Santiago, Chile', 'Madrid, España', 'París, Francia', 'Nueva York, Estados Unidos']],
+  ['n', 'Número de árbitros', ['un árbitro', 'tres árbitros']],
+  ['idioma', 'Idioma', ['español', 'inglés', 'español e inglés']],
+  ['ley', 'Ley que rige el contrato', ['peruana', 'española', 'inglesa', 'del Estado de Nueva York']],
+];
+---
+<Marco pagina="convenio"><div class="w" data-util data-conv>
+  <h1>Arma tu cláusula arbitral</h1><p class="entra">Toca una opción de cada grupo y el texto cambia al instante.</p>
+  <div class="conv"><div>{g.map(([k, t, o]) => <fieldset><legend>{t}</legend><div class="ops" data-k={k}>{(o as string[]).map((x, i) => <button type="button" data-v={x} aria-pressed={i === (k === 'n' ? 1 : 0) ? 'true' : 'false'}>{x[0].toUpperCase() + x.slice(1)}</button>)}</div></fieldset>)}</div>
+  <div class="hoja" aria-live="polite"><p data-texto>Todo conflicto derivado de este contrato se resolverá de forma definitiva mediante arbitraje de derecho, administrado por la institución que las partes designen. El tribunal estará formado por <mark data-s="n">tres árbitros</mark>. La sede será <mark data-s="sede">Lima, Perú</mark>, y el idioma, <mark data-s="idioma">español</mark>. El contrato se rige por la ley <mark data-s="ley">peruana</mark>.</p><div class="btns"><button type="button" class="btn" data-copia>Copiar texto</button><a class="btn l" href={ruta('contacto')} data-pasa>Pedir que la revisen</a></div><small>Es un texto base. Falta indicar la institución y su reglamento, y debe revisarse según el contrato.</small></div></div>
+</div></Marco>

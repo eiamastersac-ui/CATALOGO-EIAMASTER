@@ -1,0 +1,26 @@
+{
+  "titulo": "Apostilla",
+  "categoria": "abogacia",
+  "descripcion": "Servicio de apostilla y traducción con menú lateral en azul tinta: una hoja se certifica, se sella y se traduce al bajar, y un planificador ordena los pasos según el país.",
+  "thumbnail": "/previews/abogacia-apostilla.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "apostilla",
+    "traducción",
+    "internacional"
+  ],
+  "paleta": [
+    "#1a2fd0",
+    "#ffffff",
+    "#0a1145",
+    "#dfe4ff"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 22,
+  "internacional": true
+}

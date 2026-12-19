@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Cómo cobramos | Protesto';
+export const descripcion = 'De la revisión del título al pago.';
+const P = [['Revisamos el título', 'Firmas, fechas, montos y cláusulas. Un error pequeño puede cerrar la vía ejecutiva.'], ['Ubicamos bienes', 'SUNARP, cuentas y movimientos del deudor. Cobrar sin bienes es gastar dos veces.'], ['Negociamos por escrito', 'Cronograma firmado y con garantía, no una promesa por teléfono.'], ['Demandamos y embargamos', 'Con el título protestado y los bienes ubicados desde el inicio.']];
+---
+<Marco pagina="cobro"><div class="w"><h1>Cobrar empieza por revisar el papel</h1><ol class="cob" data-cob>{P.map(([t, d], i) => <li style={`--i:${i}`}><h2>{t}</h2><p>{d}</p></li>)}</ol><p style="margin-top:34px"><a class="btn" href={ruta('contacto')}>Contar mi caso</a></p></div></Marco>

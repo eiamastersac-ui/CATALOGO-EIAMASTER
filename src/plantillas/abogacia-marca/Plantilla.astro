@@ -1,0 +1,10 @@
+---
+import Marco from './componentes/Marco.astro';
+import { ruta3 } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero" data-hero data-util><div class="w"><div class="t"><h1>Tu marca no viaja sola</h1><p>El registro peruano vale en el Perú. Antes de exportar, hay que protegerla en cada país donde vas a vender.</p><label class="nombre"><span>Escribe el nombre de tu marca</span><input data-nombre maxlength="18" autocomplete="off" placeholder="Tu marca" /><small>Solo se muestra en esta página. No revisa si está disponible.</small></label></div><div class="frasco" data-frasco><img src={media('frasco.webp')} alt="Frasco de producto con etiqueta blanca" width="900" height="1140" /><div class="et"><b data-m>Tu marca</b><i>Hecho en el Perú</i></div></div></div><div class="copia" aria-hidden="true"><img src={media('frasco.webp')} alt="" width="900" height="1140" /><div class="et"><b></b></div><em>Oposición</em></div></section>
+  <section class="viaje"><div class="w"><h2>Cuatro pasos para que nadie la registre antes que tú</h2><ol class="vj" data-vj>{ruta3.map(([t, d]) => <li><div class="mk" aria-hidden="true"><b data-m>Tu marca</b></div><h3>{t}</h3><p>{d}</p></li>)}</ol></div></section>
+  <section class="mund"><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video><div class="q"><h2>Marca los países antes que tu competencia</h2><p>No hace falta registrar en todo el mundo. Elegimos según dónde vendes, dónde fabricas y dónde copian.</p><a class="btn" href={ruta('prioridad')}>Calcular mi plazo</a></div></section>
+</Marco>

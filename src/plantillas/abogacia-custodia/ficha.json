@@ -1,0 +1,26 @@
+{
+  "titulo": "Dos Hogares",
+  "categoria": "abogacia",
+  "descripcion": "Estudio de familia internacional en coral y berenjena: dos fotos que se acercan al bajar, un calendario anual que reparte el tiempo y una herramienta que encuentra horas en común entre dos ciudades.",
+  "thumbnail": "/previews/abogacia-custodia.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "familia",
+    "custodia",
+    "internacional"
+  ],
+  "paleta": [
+    "#ff7a63",
+    "#3a0f38",
+    "#ffffff",
+    "#ffe1da"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 28,
+  "internacional": true
+}

@@ -1,0 +1,10 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { etapas } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Consulta previa por etapas | Quebrada';
+export const descripcion = 'Elige la etapa de la consulta previa y calcula los 120 días calendario.';
+---
+<Marco pagina="etapas"><div class="w" data-util data-eta><h1>¿En qué etapa están?</h1><div class="eta"><div class="ops" role="group" aria-label="Etapas de la consulta previa">{etapas.map(([t, , , , c], i) => <button type="button" data-v={i} class={c ? 'd' : ''} aria-pressed={i === 2 ? 'true' : 'false'}>{t}</button>)}</div><p class="m">La línea celeste de abajo marca las etapas que entran en los 120 días.</p>
+  <div class="z" aria-live="polite"><div><h2 data-t></h2><dl><div><dt>Qué pasa</dt><dd data-d></dd></div><div><dt>Quién la conduce</dt><dd data-q></dd></div><div><dt>Qué pedir</dt><dd data-p></dd></div></dl></div><div class="f"><label>¿Qué día les entregaron la propuesta?<input type="date" data-dia /></label><b data-f></b><p data-r></p><a class="btn" href={ruta('contacto')}>Pedir acompañamiento</a></div></div></div>
+</div></Marco>

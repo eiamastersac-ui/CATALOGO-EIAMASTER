@@ -1,0 +1,26 @@
+{
+  "titulo": "Bandera",
+  "categoria": "abogacia",
+  "descripcion": "Firma marítima sobre turquesa y foto aérea a pantalla completa: los servicios usan las banderas reales del código internacional de señales y una calculadora muestra cuánto suma la sobrestadía.",
+  "thumbnail": "/previews/abogacia-bandera.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "marítimo",
+    "comercio exterior",
+    "internacional"
+  ],
+  "paleta": [
+    "#00c2bd",
+    "#04262b",
+    "#ffffff",
+    "#ffd91a"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 27,
+  "internacional": true
+}

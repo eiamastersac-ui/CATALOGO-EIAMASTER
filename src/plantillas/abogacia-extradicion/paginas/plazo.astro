@@ -1,0 +1,12 @@
+---
+import '@fontsource-variable/public-sans/wght.css';
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Calcula los 60 días | Extradición';
+export const descripcion = 'Fecha límite para que el otro país presente la solicitud formal de extradición.';
+---
+<Marco pagina="plazo"><div class="w" data-util data-calc>
+  <h1>Calcula los 60 días</h1><p class="entra">Es el tiempo que tiene el otro país para presentar la solicitud formal después de la detención.</p>
+  <div class="calc"><div><label><span>Fecha de la detención</span><input type="date" data-f /></label><p style="margin-top:22px;font-size:17px">Artículo 523 del Código Procesal Penal. Un tratado puede fijar otro plazo, así que conviene revisarlo.</p></div>
+  <div class="res" aria-live="polite"><span data-d1>Fecha límite</span><strong class="num" data-d2></strong><div class="dias" aria-hidden="true">{Array.from({ length: 60 }, () => <i></i>)}</div><p data-d3 style="font-size:20px;margin-bottom:24px"></p><a class="btn" href={ruta('contacto')}>Consultar con esta fecha</a></div></div>
+</div></Marco>

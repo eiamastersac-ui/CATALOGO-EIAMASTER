@@ -1,0 +1,26 @@
+{
+  "titulo": "Veta",
+  "categoria": "abogacia",
+  "descripcion": "Firma para inversión extranjera y minería en color cobre: el proyecto se revisa por capas que se apilan al bajar, con fotos de mina y metal, y un buscador de acuerdos de inversión por país.",
+  "thumbnail": "/previews/abogacia-cobre.jpg",
+  "tags": [
+    "abogacía",
+    "derecho internacional",
+    "perú",
+    "multipágina",
+    "inversión",
+    "minería",
+    "internacional"
+  ],
+  "paleta": [
+    "#c4511f",
+    "#ffffff",
+    "#1e0f08",
+    "#f7d9c8"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 25,
+  "internacional": true
+}

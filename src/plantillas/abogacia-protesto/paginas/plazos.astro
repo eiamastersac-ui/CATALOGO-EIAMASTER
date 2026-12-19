@@ -1,0 +1,9 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Calcula tus plazos | Protesto';
+export const descripcion = 'Fechas límite para protestar, presentar y demandar según la Ley 27287.';
+---
+<Marco pagina="plazos"><div class="w" data-util data-plz><h1>¿Hasta cuándo puedes cobrar?</h1><div class="plz"><div class="e"><fieldset><legend>Documento</legend><div class="ops"><button type="button" data-v="letra" aria-pressed="true">Letra de cambio</button><button type="button" data-v="pagare" aria-pressed="false">Pagaré</button><button type="button" data-v="cheque" aria-pressed="false">Cheque</button></div></fieldset><label><span data-l>Fecha de vencimiento</span><input type="date" data-dia /></label></div>
+  <div class="z" aria-live="polite"><ul class="v" data-ul></ul><div class="p"><a class="btn" href={ruta('contacto')}>Actuar antes de la fecha</a><p>Referencial. No considera prórrogas, cláusula “sin protesto” ni vencimientos en día inhábil.</p></div></div></div>
+</div></Marco>

@@ -1,0 +1,10 @@
+---
+import '@fontsource-variable/sofia-sans';
+import Marco from '../componentes/Marco.astro';
+import { casos } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Qué llevamos | Jornada';
+export const descripcion = 'Horas extra, despidos, liquidaciones, trabajo sin planilla y asesoría a empresas.';
+---
+<Marco pagina="casos"><div class="w"><h1>Del primer día a la liquidación</h1><p class="entra">Esto es lo que más nos consultan y lo que conviene traer.</p>
+  <ul class="cas" data-cas>{casos.map(([t, d, r]) => <li><h2>{t}</h2><p>{d}</p><small>Trae: {r.toLowerCase()}</small></li>)}</ul><p style="margin-top:36px"><a class="btn" href={ruta('contacto')}>Contar mi caso</a></p></div></Marco>

@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { tramites } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Trámites migratorios | Residencia';
+export const descripcion = 'Entrar, quedarse y obtener la nacionalidad peruana.';
+---
+<Marco pagina="tramites"><div class="w"><h1>Entrar, quedarse y ser peruano</h1><ul class="tram">{tramites.map(([t, l]) => <li><h2>{t}</h2><ul>{(l as string[][]).map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul></li>)}</ul><p style="margin-top:36px"><a class="btn" href={ruta('calidad')}>Encontrar mi vía</a></p></div></Marco>

@@ -1,0 +1,13 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { reglas, tramos } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Compara Incoterms 2020 | Cláusula';
+export const descripcion = 'Mira qué tramos paga el vendedor y dónde pasa el riesgo.';
+---
+<Marco pagina="incoterms"><div class="w" data-util data-inc><h1>¿Hasta dónde llega el vendedor?</h1>
+  <div class="inc"><div class="ops" role="group" aria-label="Incoterm">{Object.keys(reglas).map((k) => <button type="button" data-v={k} aria-pressed={k === 'FOB' ? 'true' : 'false'}>{k}</button>)}</div>
+  <div class="q" aria-live="polite"><strong data-t></strong><p data-d></p></div>
+  <div class="vias"><span></span>{tramos.map((t) => <span class="h">{t}</span>)}{[['c', 'Costo'], ['r', 'Riesgo']].map(([k, t]) => <><span class="e">{t}</span>{tramos.map((x, i) => <i data-f={k} style={`--i:${i}`} role="img" aria-label={x}></i>)}</>)}</div>
+  <p class="ley"><span style="--k:#0c0a14">Vendedor</span><span style="--k:#c9b6ff">Comprador</span></p><a class="btn" href={ruta('contacto')}>Revisar mi contrato</a><p style="margin-top:18px;font-size:16px">Resumen de Incoterms 2020 para un envío por mar. El lugar exacto que se escribe junto a la sigla puede cambiar el reparto.</p></div>
+</div></Marco>

@@ -1,0 +1,14 @@
+---
+import Marco from './componentes/Marco.astro';
+import { escalera, letra, titulos } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+const C = [['#e0eff5', '#00293b'], ['#8cc3d8', '#00293b'], ['#005073', '#fff'], ['#f4ff6b', '#00293b']];
+---
+<Marco>
+  <section class="hero" data-hero><div class="w t"><h1>Una deuda con fecha se puede cobrar</h1><div><p>Revisamos el título, protestamos a tiempo y cobramos por la vía más corta.</p><a class="btn" href={ruta('plazos')}>Calcular mis plazos</a></div></div>
+    <div class="let" data-let role="img" aria-label="Letra de cambio de ejemplo por 18,000 soles, vencida el 2 de octubre"><div class="c"><b>Letra de cambio</b><span>Documento de ejemplo</span></div><dl>{letra.map(([t, d]) => <div><dt>{t}</dt><dd data-e>{d}</dd></div>)}</dl><div class="se" data-se>Vencida</div></div>
+    <div class="reg" data-reg aria-hidden="true">{Array.from({ length: 15 }, (_, i) => <i>{i + 1}</i>)}<p>Días para el protesto</p></div></section>
+  <section class="esc" data-esc><div class="w"><h2>Se sube un escalón solo si no pagan</h2><ol>{escalera.map(([t, d], i) => <li style={`--i:${i};--c:${C[i][0]};--t:${C[i][1]}`}><h3>{t}</h3><p>{d}</p></li>)}</ol></div></section>
+  <section class="tel" data-tel><img src={media('f1.jpg')} alt="Rollos de tela de colores vistos de frente" width="1800" height="1350" loading="lazy" /><div class="q"><h2>Vendiste a crédito. Que el papel te respalde</h2><p>Preparamos letras, pagarés y contratos de suministro antes de la primera entrega, con garantías que se puedan ejecutar.</p><a class="btn" href={ruta('contacto')}>Revisar mis documentos</a></div></section>
+  <section class="tit"><div class="w"><h2>Qué tienes en la mano</h2><ul data-tit>{titulos.map(([t, d, p]) => <li><h3>{t}</h3><p>{d}</p><b>{p}</b></li>)}</ul></div></section>
+</Marco>

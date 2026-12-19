@@ -1,0 +1,24 @@
+{
+  "titulo": "Legítima",
+  "categoria": "abogacia",
+  "descripcion": "Estudio de herencias en chocolate y celeste: la foto de una casa se parte según la familia que elijas, y una calculadora muestra qué le toca a cada heredero con la ley peruana.",
+  "thumbnail": "/previews/abogacia-legitima.jpg",
+  "tags": [
+    "abogacía",
+    "derecho peruano",
+    "perú",
+    "multipágina",
+    "herencias",
+    "testamento"
+  ],
+  "paleta": [
+    "#3b1c10",
+    "#a9dcff",
+    "#ffffff",
+    "#e3f4ff"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 34
+}

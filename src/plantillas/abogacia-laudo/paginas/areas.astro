@@ -1,0 +1,12 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { areas } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Qué llevamos | Laudo';
+export const descripcion = 'Arbitraje comercial, de inversión, reconocimiento de laudos y medidas cautelares.';
+---
+<Marco pagina="areas"><div class="w">
+  <h1>Del primer reclamo al cobro</h1><p class="entra">Cuatro tipos de encargo. Puedes contratar el caso completo o una sola etapa.</p>
+  <ul class="ar">{areas.map((a) => <li class="a"><h2>{a.t}</h2><p>{a.d}</p><ul>{a.p.map((x) => <li>{x}</li>)}</ul></li>)}</ul>
+  <a class="btn" href={ruta('contacto')}>Consultar un caso</a>
+</div></Marco>

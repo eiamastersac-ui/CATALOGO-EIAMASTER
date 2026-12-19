@@ -1,0 +1,17 @@
+---
+import '@fontsource-variable/sofia-sans';
+import Marco from './componentes/Marco.astro';
+import { derechos, horas } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+const C = [['#fff', '#0b0d0c'], ['#c3cacc', '#0b0d0c'], ['#0b0d0c', '#fff'], ['#00d26a', '#0b0d0c']];
+const A = Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * Math.PI * 2 - Math.PI / 2; return [50 + Math.cos(a) * 45.5, 50 + Math.sin(a) * 45.5, 50 + Math.cos(a) * 49.4, 50 + Math.sin(a) * 49.4].map((n) => n.toFixed(2)); });
+---
+<Marco>
+  <section class="hero" data-hero>
+    <div class="cir"><div class="fo"><img src={media('f1c.webp')} alt="Abogado de abrigo oscuro que mira a un lado con gesto serio" width="1050" height="1550" data-ret /></div><svg viewBox="0 0 100 100" aria-hidden="true">{A.map(([a, b, c, d]) => <line x1={a} y1={b} x2={c} y2={d} class="on" />)}</svg><p class="hr" aria-hidden="true">Hora<b data-hora>48</b></p></div>
+    <div class="w"><h1><span>No declares</span><span>sin abogado</span></h1><div class="d"><p>Las primeras 48 horas definen el caso. Llegamos a la comisaría, revisamos el acta y hablamos por ti.</p><a class="btn" href={ruta('detenido')}>Detuvieron a alguien</a></div></div>
+  </section>
+  <section class="car"><div class="w"><h2>Lo que pasa en 48 horas</h2><ol>{horas.map(([h, t, d], i) => <li style={`--i:${i};--c:${C[i][0]};--t:${C[i][1]}`}><b>{h}<small>h</small></b><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol></div></section>
+  <section class="der" data-der><div class="w"><p class="t">Los derechos del detenido se cumplen desde el primer minuto. Código Procesal Penal, artículo 71.</p><ul>{derechos.map((d) => <li>{d}</li>)}</ul></div></section>
+  <section class="fin"><img src={media('f2.jpg')} alt="Pasillo con ventanales y luz en el piso, en blanco y negro" width="1200" height="1800" loading="lazy" data-px /><div class="q"><h2>También antes de que te citen</h2><p>Si sabes que hay una denuncia, se puede preparar la defensa sin esperar la notificación.</p><a class="btn" href={ruta('etapas')}>Ver las etapas</a></div></section>
+</Marco>

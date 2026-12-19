@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { pasos } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Cómo es el proceso | Crianza';
+export const descripcion = 'Cinco pasos de un proceso de alimentos en el Perú.';
+---
+<Marco pagina="proceso"><div class="w"><h1>De la cuenta al depósito</h1><p class="entra">Cinco pasos. En cada uno te decimos qué toca hacer y qué esperar.</p><ol class="pas" data-pas>{pasos.map(([t, d], i) => <li style={`--i:${i}`}><h2>{t}</h2><p>{d}</p></li>)}</ol><p style="margin-top:34px"><a class="btn" href={ruta('contacto')}>Empezar por el primero</a></p></div></Marco>

@@ -1,0 +1,11 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { linea } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Arma la línea de tiempo | Historia';
+export const descripcion = 'Anota las horas de una atención médica y encuentra el vacío más largo.';
+---
+<Marco pagina="linea"><div class="w" data-util data-mon data-ini={JSON.stringify(linea)}><h1>¿Qué pasó y a qué hora?</h1><p class="entra">Cambia los datos de ejemplo por los tuyos. Nada se guarda en internet.</p>
+  <div class="mon"><div class="tr" data-tr aria-hidden="true"><div class="eje"></div><div class="hu" data-hu></div></div>
+  <div class="g"><div><ol data-ol></ol><div class="ops"><button type="button" data-mas>Agregar un momento</button></div></div><div class="z" aria-live="polite"><span>El vacío más largo</span><strong data-t></strong><p data-d></p><a class="btn" href={ruta('contacto')}>Consultar con esta línea</a></div></div></div>
+</div></Marco>

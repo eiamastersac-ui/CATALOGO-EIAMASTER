@@ -1,0 +1,11 @@
+---
+import Marco from './componentes/Marco.astro';
+import { motivos } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero"><div class="t"><h1>Vive en el Perú con tus papeles en regla</h1><div><p>Encontramos la calidad migratoria que te corresponde y llevamos el trámite hasta que tengas tu carné.</p><p class="pan" aria-hidden="true"><span>Tu vía puede ser</span><b data-pan>Trabajador</b></p><a class="btn" href={ruta('calidad')}>Encontrar mi vía</a></div></div><figure><img src={media('f1.jpg')} alt="Dos viajeros con mochila caminan por un terminal luminoso" width="1800" height="1200" data-zoom /></figure></section>
+  <section class="tabl" data-tabl data-util><h2>¿A qué vienes al Perú?</h2>{motivos.map((m, i) => <div class="fila"><button type="button" aria-expanded="false" aria-controls={`d${i}`}><span>{m.m}</span><b data-flip={m.c}>{m.c}</b><i aria-hidden="true">›</i></button><div class="det" id={`d${i}`}><div><div class="x"><p>{m.d}</p><ul>{m.p.map((x) => <li>{x}</li>)}</ul></div></div></div></div>)}</section>
+  <section class="w frase"><div><h2>La fecha de tu sello decide mucho</h2><p>Un cambio de calidad se pide mientras tu permanencia sigue vigente. Anotamos tus vencimientos desde la primera reunión y te avisamos con tiempo.</p><a class="btn" href={ruta('contacto')}>Revisar mi situación</a></div><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video></section>
+  <section class="emb"><div class="w"><h2>También para empresas que contratan afuera</h2><figure class="g1"><img src={media('f2.jpg')} alt="Pasillo amplio de un aeropuerto" width="1800" height="1200" loading="lazy" /></figure><figure class="g2"><img src={media('f4.jpg')} alt="Pasaporte abierto con sellos" width="1800" height="1200" loading="lazy" /></figure><p class="tx">Revisamos el contrato, los límites de personal extranjero y la fecha en que la persona puede empezar a trabajar.</p></div></section>
+</Marco>

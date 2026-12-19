@@ -1,0 +1,24 @@
+{
+  "titulo": "Vía",
+  "categoria": "abogacia",
+  "descripcion": "Accidentes de tránsito sobre una carretera real del desierto: el titular sale detrás de los cerros, la línea amarilla avanza bajo la cámara y las coberturas del SOAT crecen en columnas.",
+  "thumbnail": "/previews/abogacia-via.jpg",
+  "tags": [
+    "abogacía",
+    "derecho peruano",
+    "perú",
+    "multipágina",
+    "tránsito",
+    "soat"
+  ],
+  "paleta": [
+    "#ffd21f",
+    "#1f2326",
+    "#ffffff",
+    "#9fc4c9"
+  ],
+  "destacada": true,
+  "nuevo": true,
+  "estilo": "formal",
+  "orden": 38
+}

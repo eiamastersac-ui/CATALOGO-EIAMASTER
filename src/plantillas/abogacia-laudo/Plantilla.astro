@@ -1,0 +1,21 @@
+---
+import Marco from './componentes/Marco.astro';
+import { etapas, sillas } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero"><div class="w">
+    <h1>Un conflicto entre dos países, resuelto en una sola mesa</h1>
+    <div class="fila"><p>Laudo lleva arbitrajes internacionales desde el Perú: prepara el caso, interviene en la audiencia y hace cumplir la decisión.</p><div class="btns"><a class="btn" href={ruta('contacto')}>Consultar un caso</a><a class="btn l" href={ruta('convenio')}>Armar la cláusula</a></div></div>
+  </div></section>
+  <section class="sala" aria-labelledby="t-sala"><div class="w">
+    <div class="tri" data-tri role="img" aria-label="Sala de reuniones con una mesa larga y sillas blancas">{[0, 1, 2].map((i) => <div style={`--i:${i}`}><img src={media('f1.jpg')} alt="" width="1800" height="1350" /><b>{sillas[i].t}</b></div>)}</div>
+    <h2 id="t-sala" style="margin-top:clamp(40px,5vw,72px);max-width:18ch">Tres personas deciden. Conviene saber quiénes son</h2>
+    <ul class="sillas">{sillas.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}</ul>
+  </div></section>
+  <section class="exp" data-exp><div class="w exp-in">
+    <div class="exp-i"><h2>El expediente crece hasta el laudo</h2><div class="cinta" aria-hidden="true">{etapas.map((_, i) => <i style={`--n:${i}`}></i>)}</div><p class="cuenta" data-cuenta>Etapa 1 de 6</p></div>
+    <ol>{etapas.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </div></section>
+  <section class="ejec"><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="none" aria-hidden="true"></video><div class="w"><h2>Ganar no basta: el laudo tiene que cobrarse</h2><p>La Convención de Nueva York permite pedir el reconocimiento de un laudo en más de 170 Estados. Ubicamos los bienes y elegimos dónde ejecutar.</p><a class="btn" href={ruta('areas')}>Ver cómo se ejecuta</a></div></section>
+</Marco>

@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { contratos } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Contratos que redactamos | Cláusula';
+export const descripcion = 'Compraventa, distribución, servicios, licencias y alianzas entre países.';
+---
+<Marco pagina="contratos"><div class="w"><h1>Cinco contratos y la pregunta que suele faltar</h1><ul class="ct">{contratos.map(([t, d, q]) => <li><h2>{t}</h2><p>{d}</p><b>{q}</b></li>)}</ul><p style="margin-top:36px"><a class="btn" href={ruta('contacto')}>Enviar un borrador</a></p></div></Marco>

@@ -1,0 +1,8 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { formas } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Qué empresa formar | Persiana';
+export const descripcion = 'Persona natural, E.I.R.L., S.A.C., S.R.L. y S.A. comparadas.';
+---
+<Marco pagina="formas"><div class="w"><h1>Cinco formas de ponerle nombre al negocio</h1><div class="tb" tabindex="0" role="region" aria-label="Comparación de formas de empresa"><table><thead><tr><th>Forma</th><th>Cuántos</th><th>Quién responde por las deudas</th><th>Qué se prepara</th></tr></thead><tbody data-tb>{formas.map(([t, s, r, p]) => <tr><th scope="row">{t}</th><td>{s}</td><td>{r}</td><td>{p}</td></tr>)}</tbody></table></div><p style="margin-top:34px"><a class="btn" href={ruta('contacto')}>Elegir con un abogado</a></p></div></Marco>

@@ -1,0 +1,12 @@
+---
+import Marco from '../componentes/Marco.astro';
+import { listas } from '../datos/contenido.js';
+import { ruta } from '../datos/sitio.js';
+export const titulo = 'Qué revisar antes de comprar | Predio';
+export const descripcion = 'Lista de revisión para departamento, casa, terreno o compra en planos.';
+const k = Object.entries(listas);
+---
+<Marco pagina="revision"><div class="w" data-util data-lis><h1>Marca lo que ya tienes</h1><p class="entra">Cambia según lo que vas a comprar. Lo que quede sin marcar, lo revisamos nosotros.</p>
+  <div class="lis"><div class="ops" role="group" aria-label="Tipo de inmueble">{k.map(([v, [t]], i) => <button type="button" data-v={v} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+  <div class="re"><ul data-ul></ul><div class="z" aria-live="polite"><strong data-n></strong><p data-p></p><a class="btn" href={ruta('contacto')}>Pedir la revisión</a></div></div></div>
+</div></Marco>

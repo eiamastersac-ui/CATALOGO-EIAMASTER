@@ -1,0 +1,23 @@
+---
+import '@fontsource-variable/sofia-sans';
+import Marco from './componentes/Marco.astro';
+import { pruebas, turnos } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero" data-dia>
+    <div class="w"><h1><span>La hora <i><br /></i><b class="ex" data-ex style="font-weight:inherit">extra</b></span><span>se paga</span></h1>
+      <div class="abajo"><p>La ley pone un tope de ocho horas al día. Lo que pasa de ahí tiene precio y se puede reclamar.</p><div class="bts"><a class="btn" href={ruta('calcula')}>Calcular mis horas</a><a class="btn l" href={ruta('casos')}>Qué llevamos</a></div></div></div>
+    <div class="dia" role="img" aria-label="Línea del día: jornada de 8:00 a 17:00 y tres horas y media de sobretiempo, las dos primeras con 25 % más y las siguientes con 35 % más">
+      <div class="esc">{Array.from({ length: 18 }, (_, i) => <i>{i + 6}</i>)}</div>
+      <div class="bl n" style="--a:8;--d:5"><b>Jornada</b></div><div class="bl n" style="--a:14;--d:3"><b>Jornada</b></div>
+      <div class="bl e1" style="--a:17;--d:2"><b>+25 %</b></div><div class="bl e2" style="--a:19;--d:1.5"><b>+35 %</b></div>
+      <div class="ya"><span data-reloj>18:30</span></div>
+    </div>
+  </section>
+  <section class="suma"><div class="w"><h2>Cada hora de más pesa distinto</h2>
+    <ol data-suma><li style="--v:100;--c:#e4e8d6;--t:#12170a"><span>Hora normal</span><strong>100</strong></li><li style="--v:125;--c:#c9f227;--t:#12170a"><span>Las dos primeras horas extra</span><strong>125</strong></li><li style="--v:135;--c:#12170a;--t:#c9f227"><span>Desde la tercera</span><strong>135</strong></li></ol>
+    <p class="f">Porcentaje mínimo sobre el valor de tu hora. Decreto Supremo 007-2002-TR, artículo 10.</p></div></section>
+  <section class="turnos" data-turnos aria-label="Tres turnos"><div class="fijo"><div class="tira">{turnos.map(([h, t, f, a, d]) => <article><img src={media(f)} alt={a} width="1800" height="1200" loading="lazy" /><p class="h">{h}</p><div class="q"><h3>{t}</h3><p>{d}</p></div></article>)}</div></div></section>
+  <section class="junta"><div class="w"><h2>Esto sirve para probarlo</h2><ul data-pruebas>{pruebas.map((p) => <li>{p}</li>)}</ul><a class="btn" href={ruta('contacto')}>Revisar lo que tengo</a></div></section>
+</Marco>

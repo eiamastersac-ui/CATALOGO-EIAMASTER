@@ -1,0 +1,14 @@
+---
+import Marco from './componentes/Marco.astro';
+import { asientos, lotes } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero" data-hero>
+    <div class="vue" data-vue><div class="mapa-a" data-mapa><img src={media('f1.jpg')} alt="Vista aérea de una ciudad con manzanas, casas y un parque" width="1800" height="1013" /><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lotes.map((l, i) => <rect x={l.c[0]} y={l.c[1]} width={l.c[2]} height={l.c[3]} class={i === 0 ? 'on' : ''} />)}</svg></div>
+      <div class="fi" data-ficha><span data-t>{lotes[0].t}</span><b data-e>{lotes[0].e}</b><p data-q>{lotes[0].q}</p></div></div>
+    <div class="pan"><h1>Antes de comprar, mira qué carga</h1><div class="b"><p>Leemos la partida, buscamos hipotecas y embargos, y te decimos si conviene firmar.</p><a class="btn" href={ruta('revision')}>Ver qué revisar</a></div></div>
+  </section>
+  <section class="part" data-part><div class="w"><div class="iz"><h2>La partida cuenta la historia</h2><p>Y a veces calla lo más importante. Baja por una partida de ejemplo.</p><p class="an" data-an aria-hidden="true">{asientos[0][0]}</p></div><ol>{asientos.map(([a, t, d]) => <li data-a={a}><span>{a}</span><h3>{t}</h3><p>{d}</p></li>)}</ol></div></section>
+  <section class="cambia" data-cambia><div class="fijo"><div class="f"><img src={media('f2.jpg')} alt="Edificios de Lima frente al mar" width="1800" height="1013" loading="lazy" /><div class="q"><h2>Departamento en la ciudad</h2><p>Cochera, mantenimiento y reglamento.</p></div></div><div class="f"><img src={media('f3.jpg')} alt="Parcelas de cultivo vistas desde el aire" width="1800" height="1222" loading="lazy" /><div class="q"><h2>Terreno en el campo</h2><p>Linderos, acceso y quién lo ocupa.</p></div></div></div></section>
+</Marco>

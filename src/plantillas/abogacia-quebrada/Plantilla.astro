@@ -1,0 +1,11 @@
+---
+import Marco from './componentes/Marco.astro';
+import { etapas } from './datos/contenido.js';
+import { media, ruta } from './datos/sitio.js';
+---
+<Marco>
+  <section class="hero" data-hero><video src={media('v.mp4')} poster={media('v.jpg')} muted loop playsinline preload="metadata" aria-hidden="true"></video><svg viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V350Q900 250 600 350T0 330Z" /><path d="M0 0H1200V320Q900 220 600 320T0 300Z" /></svg>
+    <div class="w"><h1>El agua y la tierra se consultan antes</h1><div><p>Acompañamos a la comunidad desde la primera asamblea hasta el acuerdo escrito.</p><a class="btn" href={ruta('etapas')}>Ver las siete etapas</a></div></div></section>
+  <section class="rio" data-rio><svg aria-hidden="true"><path class="c" /><path class="a" /></svg><div class="w"><h2 class="t">Siete etapas, un mismo cauce</h2><ol>{etapas.map(([t, d, q, , c]) => <li class={q === 'La comunidad' ? 'com' : ''}><h3>{t}</h3><p>{d}</p>{c && <small>Dentro de los 120 días</small>}</li>)}</ol></div></section>
+  <section class="alp" data-alp><img src={media('f2.jpg')} alt="Mujer y niña con ropa andina de colores caminando por una ladera donde pastan alpacas" width="1800" height="1364" loading="lazy" /><div class="q"><h2>La tierra comunal no prescribe</h2><p>Lo dice el artículo 89 de la Constitución, con la excepción del abandono. Un título inscrito y linderos claros evitan discutirlo después.</p><a class="btn" href={ruta('temas')}>Qué defendemos</a></div></section>
+</Marco>
